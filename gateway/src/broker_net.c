@@ -6,8 +6,11 @@
 #include <errno.h>
 #include <string.h>
 #include <zephyr/net/socket.h>
+#include <zephyr/logging/log.h>
 
 #include "broker_net.h"
+
+LOG_MODULE_REGISTER(broker_net);
 
 static int net_listen(void *ctx, BROKER_SOCKET_T *sock, word16 port, int backlog)
 {
@@ -17,7 +20,8 @@ static int net_listen(void *ctx, BROKER_SOCKET_T *sock, word16 port, int backlog
 
 	ARG_UNUSED(ctx);
 
-	if (fd < 0) {
+	if( fd < 0 ) {
+		LOG_ERR("Broker socket() failed: %d", errno);
 		return MQTT_CODE_ERROR_NETWORK;
 	}
 
@@ -26,8 +30,10 @@ static int net_listen(void *ctx, BROKER_SOCKET_T *sock, word16 port, int backlog
 	addr.sin_family = NET_AF_INET;
 	addr.sin_port = net_htons(port);
 
-	if (zsock_bind(fd, (struct net_sockaddr *)&addr, sizeof(addr)) < 0 ||
-	    zsock_listen(fd, backlog) < 0) {
+	if( zsock_bind(fd, (struct net_sockaddr *)&addr, sizeof(addr)) < 0 ||
+	    zsock_listen(fd, backlog) < 0 ) 
+	{
+		LOG_ERR("Broker bind/listen on port %u failed: %d", port, errno);
 		zsock_close(fd);
 		return MQTT_CODE_ERROR_NETWORK;
 	}
@@ -41,7 +47,7 @@ static int wait_for(int fd, short events, int timeout_ms)
 	struct zsock_pollfd pfd = {.fd = fd, .events = events};
 	int rc = zsock_poll(&pfd, 1, timeout_ms);
 
-	if (rc == 0) {
+	if( rc == 0 ) {
 		return MQTT_CODE_ERROR_TIMEOUT;
 	}
 	return rc < 0 ? MQTT_CODE_ERROR_NETWORK : MQTT_CODE_SUCCESS;
@@ -53,12 +59,14 @@ static int net_accept(void *ctx, BROKER_SOCKET_T listen_sock, BROKER_SOCKET_T *c
 
 	ARG_UNUSED(ctx);
 
-	if (wait_for(listen_sock, ZSOCK_POLLIN, 5) != MQTT_CODE_SUCCESS) {
+	if( wait_for(listen_sock, ZSOCK_POLLIN, 5) != MQTT_CODE_SUCCESS ) {
 		return MQTT_CODE_CONTINUE;
 	}
 
 	fd = zsock_accept(listen_sock, NULL, NULL);
-	if (fd < 0) {
+	if( fd < 0 ) {
+		// usually out of sockets - see CONFIG_NET_MAX_CONTEXTS
+		LOG_ERR("Broker accept() failed: %d", errno);
 		return MQTT_CODE_ERROR_NETWORK;
 	}
 
@@ -68,10 +76,10 @@ static int net_accept(void *ctx, BROKER_SOCKET_T listen_sock, BROKER_SOCKET_T *c
 
 static int transfer_result(int rc)
 {
-	if (rc > 0) {
+	if( rc > 0 ) {
 		return rc;
 	}
-	if (rc < 0 && (errno == EAGAIN || errno == EWOULDBLOCK)) {
+	if( rc < 0 && (errno == EAGAIN || errno == EWOULDBLOCK) ) {
 		return MQTT_CODE_CONTINUE;
 	}
 	return MQTT_CODE_ERROR_NETWORK;
@@ -83,12 +91,12 @@ static int net_read(void *ctx, BROKER_SOCKET_T sock, byte *buf, int buf_len, int
 
 	ARG_UNUSED(ctx);
 
-	if (buf == NULL || buf_len <= 0) {
+	if( buf == NULL || buf_len <= 0 ) {
 		return MQTT_CODE_ERROR_BAD_ARG;
 	}
-	if (timeout_ms > 0) {
+	if( timeout_ms > 0 ) {
 		rc = wait_for(sock, ZSOCK_POLLIN, timeout_ms);
-		if (rc != MQTT_CODE_SUCCESS) {
+		if( rc != MQTT_CODE_SUCCESS ) {
 			return rc;
 		}
 	}
@@ -101,12 +109,12 @@ static int net_write(void *ctx, BROKER_SOCKET_T sock, const byte *buf, int buf_l
 
 	ARG_UNUSED(ctx);
 
-	if (buf == NULL || buf_len <= 0) {
+	if( buf == NULL || buf_len <= 0 ) {
 		return MQTT_CODE_ERROR_BAD_ARG;
 	}
-	if (timeout_ms > 0) {
+	if( timeout_ms > 0 ) {
 		rc = wait_for(sock, ZSOCK_POLLOUT, timeout_ms);
-		if (rc != MQTT_CODE_SUCCESS) {
+		if( rc != MQTT_CODE_SUCCESS ) {
 			return rc;
 		}
 	}
@@ -117,7 +125,7 @@ static int net_close(void *ctx, BROKER_SOCKET_T sock)
 {
 	ARG_UNUSED(ctx);
 
-	if (sock != BROKER_SOCKET_INVALID) {
+	if( sock != BROKER_SOCKET_INVALID ) {
 		zsock_close(sock);
 	}
 	return MQTT_CODE_SUCCESS;

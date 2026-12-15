@@ -1,10 +1,8 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
 /*
- * Template for the final-assignment gateway: hosts the sensor node's
- * Wi-Fi network (AP), joins an internet-connected one (STA), and is
- * both an MQTT broker (for the sensor) and an MQTT client (its own
- * uplink thread, src/uplink.c) at once. See README.md for the full
- * picture and what's deliberately left out of this template.
+ * Gateway: hosts the sensor node's Wi-Fi network (AP), joins an
+ * internet-connected one (STA), and is both an MQTT broker (for the
+ * sensor) and an MQTT client (its own uplink thread, src/uplink.c).
  */
 #include <zephyr/kernel.h>
 #include <zephyr/net/net_if.h>
@@ -28,10 +26,21 @@ static struct net_mgmt_event_callback ipv4_cb;
 static void event_handler(struct net_mgmt_event_callback *cb, uint64_t mgmt_event,
 			   struct net_if *iface)
 {
-	if (mgmt_event == NET_EVENT_WIFI_CONNECT_RESULT) {
-		LOG_INF("Uplink Wi-Fi connected");
+	// the AP raises the same events - only the STA is the uplink
+	if( iface != net_if_get_wifi_sta() ) {
+		return;
 	}
-	if (mgmt_event == NET_EVENT_IPV4_ADDR_ADD) {
+
+	if( mgmt_event == NET_EVENT_WIFI_CONNECT_RESULT ) {
+		const struct wifi_status *status = cb->info;
+
+		if( status->status ) {
+			LOG_ERR("Uplink Wi-Fi connect failed: %d", status->status);
+		} else {
+			LOG_INF("Uplink Wi-Fi connected");
+		}
+	}
+	if( mgmt_event == NET_EVENT_IPV4_ADDR_ADD ) {
 		LOG_INF("Uplink got an IPv4 address");
 	}
 }
@@ -51,10 +60,10 @@ int main(void)
 	 * combo mode rather than switching between the two - and it's
 	 * unconditional: the sensor-facing network and the broker on it
 	 * must come up with no dependency on the uplink even existing.
-	 * That's the whole point of this design - see README.md.
 	 */
 	rc = wifi_ap_enable();
-	if (rc != 0) {
+	if( rc != 0 ) {
+		LOG_ERR("Wi-Fi AP enable failed: %d", rc);
 		return rc;
 	}
 
@@ -71,12 +80,13 @@ int main(void)
 	broker_net_init(&net);
 
 	rc = MqttBroker_Init(&broker, &net);
-	if (rc != MQTT_CODE_SUCCESS) {
+	if( rc != MQTT_CODE_SUCCESS ) {
 		LOG_ERR("Broker init failed: %d", rc);
 		return rc;
 	}
 
 	rc = MqttBroker_Run(&broker);
-	LOG_INF("Broker stopped: %d", rc);
+	// MqttBroker_Run only returns on a fatal error
+	LOG_ERR("Broker stopped: %d", rc);
 	return rc;
 }

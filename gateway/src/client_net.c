@@ -2,8 +2,11 @@
 #include <errno.h>
 #include <string.h>
 #include <zephyr/net/socket.h>
+#include <zephyr/logging/log.h>
 
 #include "client_net.h"
+
+LOG_MODULE_REGISTER(client_net);
 
 /* Always loopback (127.0.0.1) in this app - the gateway only ever uses
  * this to subscribe to its own, local broker - so no DNS/getaddrinfo
@@ -21,7 +24,7 @@ static int wait_for(int fd, short events, int timeout_ms)
 	struct zsock_pollfd pfd = {.fd = fd, .events = events};
 	int rc = zsock_poll(&pfd, 1, timeout_ms);
 
-	if (rc == 0) {
+	if( rc == 0 ) {
 		return MQTT_CODE_ERROR_TIMEOUT;
 	}
 	return rc < 0 ? MQTT_CODE_ERROR_NETWORK : MQTT_CODE_SUCCESS;
@@ -35,18 +38,21 @@ static int client_connect(void *context, const char *host, word16 port, int time
 
 	ARG_UNUSED(timeout_ms);
 
-	if (fd < 0) {
+	if( fd < 0 ) {
+		LOG_ERR("Client socket() failed: %d", errno);
 		return MQTT_CODE_ERROR_NETWORK;
 	}
 
 	addr.sin_family = NET_AF_INET;
 	addr.sin_port = net_htons(port);
-	if (zsock_inet_pton(NET_AF_INET, host, &addr.sin_addr) != 1) {
+	if( zsock_inet_pton(NET_AF_INET, host, &addr.sin_addr) != 1 ) {
+		LOG_ERR("Invalid broker address: %s", host);
 		zsock_close(fd);
 		return MQTT_CODE_ERROR_NETWORK;
 	}
 
-	if (zsock_connect(fd, (struct net_sockaddr *)&addr, sizeof(addr)) < 0) {
+	if( zsock_connect(fd, (struct net_sockaddr *)&addr, sizeof(addr)) < 0 ) {
+		LOG_ERR("Connect to %s:%u failed: %d", host, port, errno);
 		zsock_close(fd);
 		return MQTT_CODE_ERROR_NETWORK;
 	}
@@ -60,18 +66,18 @@ static int client_read(void *context, byte *buf, int buf_len, int timeout_ms)
 	struct client_net_ctx *c = context;
 	int rc;
 
-	if (timeout_ms > 0) {
+	if( timeout_ms > 0 ) {
 		rc = wait_for(c->fd, ZSOCK_POLLIN, timeout_ms);
-		if (rc != MQTT_CODE_SUCCESS) {
+		if( rc != MQTT_CODE_SUCCESS ) {
 			return rc;
 		}
 	}
 
 	rc = zsock_recv(c->fd, buf, buf_len, 0);
-	if (rc == 0) {
+	if( rc == 0 ) {
 		return MQTT_CODE_ERROR_NETWORK; /* broker closed the connection */
 	}
-	if (rc < 0) {
+	if( rc < 0 ) {
 		return (errno == EAGAIN || errno == EWOULDBLOCK)
 			       ? MQTT_CODE_ERROR_TIMEOUT
 			       : MQTT_CODE_ERROR_NETWORK;
@@ -84,9 +90,9 @@ static int client_write(void *context, const byte *buf, int buf_len, int timeout
 	struct client_net_ctx *c = context;
 	int rc;
 
-	if (timeout_ms > 0) {
+	if( timeout_ms > 0 ) {
 		rc = wait_for(c->fd, ZSOCK_POLLOUT, timeout_ms);
-		if (rc != MQTT_CODE_SUCCESS) {
+		if( rc != MQTT_CODE_SUCCESS ) {
 			return rc;
 		}
 	}
@@ -99,7 +105,7 @@ static int client_disconnect(void *context)
 {
 	struct client_net_ctx *c = context;
 
-	if (c->fd >= 0) {
+	if( c->fd >= 0 ) {
 		zsock_close(c->fd);
 		c->fd = -1;
 	}
