@@ -141,7 +141,7 @@ static int sync_clock(void)
 
 // -------- FORWARDING QUEUE --------
 
-enum fwd_kind { FWD_PIR, FWD_TOF, FWD_CMD, FWD_ACK };
+enum fwd_kind { FWD_PIR, FWD_TOF, FWD_CMD, FWD_ACK, FWD_STATUS };
 
 struct fwd_msg {
 	int64_t uptime_ms; // when it reached the gateway
@@ -187,6 +187,12 @@ static void fwd_listener(const struct zbus_channel *chan)
 		m.kind = FWD_ACK;
 		m.a = a->id;
 		m.b = a->period_ms;
+	} else if( chan == &status_chan ) {
+		const struct node_status *st = zbus_chan_const_msg(chan);
+
+		m.kind = FWD_STATUS;
+		m.a = st->online;
+		m.b = st->period_ms;
 	} else {
 		return;
 	}
@@ -199,6 +205,7 @@ ZBUS_CHAN_ADD_OBS(pir_chan, fwd_lis, 4);
 ZBUS_CHAN_ADD_OBS(tof_chan, fwd_lis, 4);
 ZBUS_CHAN_ADD_OBS(cmd_chan, fwd_lis, 4);
 ZBUS_CHAN_ADD_OBS(ack_chan, fwd_lis, 4);
+ZBUS_CHAN_ADD_OBS(status_chan, fwd_lis, 4);
 
 // e.g. "tof,node=fire1 mm=734i,valid=1i,period_ms=100i 1765...\n"
 static int format_line(char *buf, size_t size, const struct fwd_msg *m)
@@ -222,6 +229,9 @@ static int format_line(char *buf, size_t size, const struct fwd_msg *m)
 		case FWD_ACK:
 			n = snprintf(buf, size, "ack,node=" NODE " id=%ui,period_ms=%ui %lld\n",
 				m->a, m->b, ts);
+			break;
+		case FWD_STATUS:
+			n = snprintf(buf, size, "status,node=" NODE " online=%ui %lld\n", m->a, ts);
 			break;
 	}
 

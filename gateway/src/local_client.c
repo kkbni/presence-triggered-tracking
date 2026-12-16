@@ -35,6 +35,7 @@ LOG_MODULE_REGISTER(local_client);
 #define TOPIC_PIR "tracking/" CONFIG_APP_NODE_ID "/pir"
 #define TOPIC_TOF "tracking/" CONFIG_APP_NODE_ID "/tof"
 #define TOPIC_ACK "tracking/" CONFIG_APP_NODE_ID "/ack/tof_period"
+#define TOPIC_STATUS "tracking/" CONFIG_APP_NODE_ID "/status"
 #define TOPIC_CMD "tracking/" CONFIG_APP_NODE_ID "/cmd/tof_period"
 
 static MqttClient client;
@@ -96,6 +97,17 @@ struct ack_json {
 static const struct json_obj_descr ack_descr[] = {
 	JSON_OBJ_DESCR_PRIM(struct ack_json, id, JSON_TOK_NUMBER),
 	JSON_OBJ_DESCR_PRIM(struct ack_json, period_ms, JSON_TOK_NUMBER),
+};
+
+// {"online":1,"state":"MODIFIED","period_ms":100} or {"online":0}
+struct status_json {
+	int32_t online;
+	int32_t period_ms;
+};
+
+static const struct json_obj_descr status_descr[] = {
+	JSON_OBJ_DESCR_PRIM(struct status_json, online, JSON_TOK_NUMBER),
+	JSON_OBJ_DESCR_PRIM(struct status_json, period_ms, JSON_TOK_NUMBER),
 };
 
 static bool topic_is(const char *topic, word16 len, const char *expected)
@@ -162,6 +174,29 @@ static void handle_ack(char *payload, size_t len)
 	if( rc ) LOG_ERR("ack_chan publish failed: %d", rc);
 }
 
+static void handle_status(char *payload, size_t len)
+{
+	struct status_json status = {0};
+
+	// "online" is needed, "period_ms" only comes with online = 1
+	int64_t found = json_obj_parse(payload, len, status_descr, ARRAY_SIZE(status_descr),
+				       &status);
+
+	if( found < 0 || !(found & BIT(0)) ) {
+		LOG_WRN("Ignoring malformed status");
+		return;
+	}
+
+	struct node_status msg = {
+		.online = status.online != 0,
+		.period_ms = status.period_ms,
+	};
+
+	int rc = zbus_chan_pub(&status_chan, &msg, K_MSEC(100));
+
+	if( rc ) LOG_ERR("status_chan publish failed: %d", rc);
+}
+
 static void on_message(const char *topic, word16 topic_len, const byte *payload,
 		       word32 payload_len)
 {
@@ -179,6 +214,7 @@ static void on_message(const char *topic, word16 topic_len, const byte *payload,
 	if( topic_is(topic, topic_len, TOPIC_PIR) ) handle_pir(buf, payload_len);
 	else if( topic_is(topic, topic_len, TOPIC_TOF) ) handle_tof(buf, payload_len);
 	else if( topic_is(topic, topic_len, TOPIC_ACK) ) handle_ack(buf, payload_len);
+	else if( topic_is(topic, topic_len, TOPIC_STATUS) ) handle_status(buf, payload_len);
 }
 
 static int msg_cb(MqttClient *c, MqttMessage *msg, byte msg_new, byte msg_done)

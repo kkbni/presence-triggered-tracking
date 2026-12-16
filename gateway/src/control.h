@@ -30,6 +30,15 @@ struct rate_ack {
 
 ZBUS_CHAN_DECLARE(ack_chan);
 
+// node -> gateway, parsed from tracking/<node>/status
+// sent by the node on every connect, and by the broker as its last will
+struct node_status {
+	bool online;
+	uint32_t period_ms; // only when online
+};
+
+ZBUS_CHAN_DECLARE(status_chan);
+
 // gateway -> node, sent on tracking/<node>/cmd/tof_period
 struct rate_cmd {
 	uint32_t id;

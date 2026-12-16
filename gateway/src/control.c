@@ -32,6 +32,14 @@ ZBUS_CHAN_DEFINE(ack_chan,
 	ZBUS_MSG_INIT(0)
 );
 
+ZBUS_CHAN_DEFINE(status_chan,
+	struct node_status,
+	NULL,
+	NULL,
+	ZBUS_OBSERVERS(control_lis),
+	ZBUS_MSG_INIT(0)
+);
+
 // observed by the local client, which sends it to the node
 ZBUS_CHAN_DEFINE(cmd_chan,
 	struct rate_cmd,
@@ -156,6 +164,26 @@ static void on_ack(const struct rate_ack *ack)
 	LOG_INF("Node confirmed command %u: period %u ms", ack->id, ack->period_ms);
 }
 
+static void on_status(const struct node_status *status)
+{
+	if( !status->online ) {
+		LOG_WRN("Node offline");
+		// no point resending to a node that isn't there
+		waiting_ack = false;
+		k_work_cancel_delayable(&retry_work);
+		return;
+	}
+
+	LOG_INF("Node online, period %u ms", status->period_ms);
+
+	// the node rebooted into NORMAL_RATE while there is motion,
+	// or the gateway rebooted while the node was fast
+	if( status->period_ms != desired_ms ) {
+		LOG_INF("Resync: node runs %u ms, should run %u ms", status->period_ms, desired_ms);
+		send_cmd(desired_ms);
+	}
+}
+
 // runs in the local client's thread, so it must stay short
 static void control_listener(const struct zbus_channel *chan)
 {
@@ -163,6 +191,7 @@ static void control_listener(const struct zbus_channel *chan)
 
 	if( chan == &pir_chan ) on_pir(zbus_chan_const_msg(chan));
 	else if( chan == &ack_chan ) on_ack(zbus_chan_const_msg(chan));
+	else if( chan == &status_chan ) on_status(zbus_chan_const_msg(chan));
 
 	k_mutex_unlock(&lock);
 }
