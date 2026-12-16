@@ -15,6 +15,7 @@
 #include "broker_net.h"
 #include "wifi.h"
 #include "local_client.h"
+#include "uplink.h"
 
 LOG_MODULE_REGISTER(main);
 
@@ -67,6 +68,8 @@ static void event_handler(struct net_mgmt_event_callback *cb, uint64_t mgmt_even
 	}
 	if( mgmt_event == NET_EVENT_IPV4_ADDR_ADD ) {
 		LOG_INF("Uplink got an IPv4 address");
+		// net_mgmt callback - must not block, just wake the uplink thread
+		uplink_net_up();
 	}
 }
 

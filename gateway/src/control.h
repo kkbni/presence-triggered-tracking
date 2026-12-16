@@ -13,6 +13,15 @@ struct pir_msg {
 
 ZBUS_CHAN_DECLARE(pir_chan);
 
+// node -> gateway, parsed from tracking/<node>/tof (only forwarded to InfluxDB)
+struct tof_msg {
+	uint16_t mm;
+	bool valid;
+	uint32_t period_ms;
+};
+
+ZBUS_CHAN_DECLARE(tof_chan);
+
 // node -> gateway, parsed from tracking/<node>/ack/tof_period
 struct rate_ack {
 	uint32_t id;

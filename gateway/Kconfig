@@ -52,3 +52,29 @@ config APP_CMD_MAX_RETRIES
 	range 0 10
 
 endmenu
+
+menu "Uplink (InfluxDB on the laptop)"
+
+config APP_INFLUX_HOST
+	string "InfluxDB address (the laptop on its own hotspot)"
+	default "192.168.137.1"
+
+config APP_INFLUX_PORT
+	int "InfluxDB port"
+	default 8181
+	range 1 65535
+
+config APP_INFLUX_DB
+	string "InfluxDB database"
+	default "tracking"
+
+config APP_SNTP_SERVER
+	string "SNTP server for the timestamps"
+	default "pool.ntp.org"
+
+config APP_UPLINK_BATCH_MS
+	int "Collect this long before each write (ms)"
+	default 1000
+	range 100 10000
+
+endmenu

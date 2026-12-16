@@ -33,6 +33,7 @@ LOG_MODULE_REGISTER(local_client);
 #define WAIT_MS        50
 
 #define TOPIC_PIR "tracking/" CONFIG_APP_NODE_ID "/pir"
+#define TOPIC_TOF "tracking/" CONFIG_APP_NODE_ID "/tof"
 #define TOPIC_ACK "tracking/" CONFIG_APP_NODE_ID "/ack/tof_period"
 #define TOPIC_CMD "tracking/" CONFIG_APP_NODE_ID "/cmd/tof_period"
 
@@ -41,6 +42,15 @@ static MqttNet net;
 static byte tx_buf[256];
 static byte rx_buf[256];
 static word16 packet_id;
+
+// defined here - this client is the only one that publishes it
+ZBUS_CHAN_DEFINE(tof_chan,
+	struct tof_msg,
+	NULL,
+	NULL,
+	ZBUS_OBSERVERS_EMPTY,
+	ZBUS_MSG_INIT(0)
+);
 
 // commands from the control logic, waiting to be sent
 ZBUS_MSG_SUBSCRIBER_DEFINE(cmd_sub);
@@ -62,6 +72,19 @@ struct pir_json {
 
 static const struct json_obj_descr pir_descr[] = {
 	JSON_OBJ_DESCR_PRIM(struct pir_json, motion, JSON_TOK_NUMBER),
+};
+
+// {"mm":734,"valid":1,"period_ms":100}
+struct tof_json {
+	int32_t mm;
+	int32_t valid;
+	int32_t period_ms;
+};
+
+static const struct json_obj_descr tof_descr[] = {
+	JSON_OBJ_DESCR_PRIM(struct tof_json, mm, JSON_TOK_NUMBER),
+	JSON_OBJ_DESCR_PRIM(struct tof_json, valid, JSON_TOK_NUMBER),
+	JSON_OBJ_DESCR_PRIM(struct tof_json, period_ms, JSON_TOK_NUMBER),
 };
 
 // {"id":17,"period_ms":100,"state":"MODIFIED"} - "state" is skipped
@@ -95,6 +118,27 @@ static void handle_pir(char *payload, size_t len)
 	int rc = zbus_chan_pub(&pir_chan, &msg, K_MSEC(100));
 
 	if( rc ) LOG_ERR("pir_chan publish failed: %d", rc);
+}
+
+static void handle_tof(char *payload, size_t len)
+{
+	struct tof_json tof = {0};
+
+	if( json_obj_parse(payload, len, tof_descr, ARRAY_SIZE(tof_descr), &tof) !=
+	    BIT_MASK(ARRAY_SIZE(tof_descr)) ) {
+		LOG_WRN("Ignoring malformed ToF message");
+		return;
+	}
+
+	struct tof_msg msg = {
+		.mm = tof.mm,
+		.valid = tof.valid != 0,
+		.period_ms = tof.period_ms,
+	};
+
+	int rc = zbus_chan_pub(&tof_chan, &msg, K_MSEC(100));
+
+	if( rc ) LOG_ERR("tof_chan publish failed: %d", rc);
 }
 
 static void handle_ack(char *payload, size_t len)
@@ -134,6 +178,7 @@ static void on_message(const char *topic, word16 topic_len, const byte *payload,
 	buf[payload_len] = '\0';
 
 	if( topic_is(topic, topic_len, TOPIC_PIR) ) handle_pir(buf, payload_len);
+	else if( topic_is(topic, topic_len, TOPIC_TOF) ) handle_tof(buf, payload_len);
 	else if( topic_is(topic, topic_len, TOPIC_ACK) ) handle_ack(buf, payload_len);
 }
 

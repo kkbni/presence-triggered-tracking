@@ -28,5 +28,6 @@ target_sources(app PRIVATE
 	src/local_client.c
 	src/control.c
 	src/client_net.c
+	src/uplink.c
 )
 target_include_directories(app PRIVATE src)
