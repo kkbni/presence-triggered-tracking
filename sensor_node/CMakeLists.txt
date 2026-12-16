@@ -8,4 +8,5 @@ target_sources(app PRIVATE
 	src/mqtt_node.c
 	src/pir.c
 	src/tof.c
+	src/rate_sm.c
 )

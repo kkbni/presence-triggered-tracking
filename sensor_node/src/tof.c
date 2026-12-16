@@ -11,9 +11,6 @@
 
 LOG_MODULE_REGISTER(tof);
 
-// one measurement takes ~33 ms, anything faster just merges timer ticks
-#define TOF_PERIOD_MIN_MS 50
-
 ZBUS_CHAN_DEFINE(tof_chan,
 	struct tof_msg,
 	NULL,
@@ -56,7 +53,7 @@ static int tof_read_mm(void)
 
 int tof_set_period(uint32_t new_period_ms)
 {
-	if( new_period_ms < TOF_PERIOD_MIN_MS ) return -EINVAL;
+	if( new_period_ms < TOF_PERIOD_MIN_MS || new_period_ms > TOF_PERIOD_MAX_MS ) return -EINVAL;
 	if( !device_is_ready(tof) ) return -ENODEV;
 
 	atomic_set(&period_ms, new_period_ms);
@@ -75,7 +72,7 @@ int tof_init(void)
 		LOG_ERR("ToF not ready - check the Port A cable and reset");
 		return -ENODEV;
 	}
-	return tof_set_period(atomic_get(&period_ms));
+	return 0;
 }
 
 // -------- TOF THREAD --------

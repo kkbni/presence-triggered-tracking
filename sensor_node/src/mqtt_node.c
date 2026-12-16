@@ -6,11 +6,13 @@
 #include <zephyr/posix/arpa/inet.h>
 #include <zephyr/logging/log.h>
 #include <zephyr/zbus/zbus.h>
+#include <zephyr/data/json.h>
 #include <stdio.h>
 #include <string.h>
 
 #include "mqtt_node.h"
 #include "sensors.h"
+#include "rate.h"
 
 LOG_MODULE_REGISTER(mqtt_node);
 
@@ -20,6 +22,8 @@ LOG_MODULE_REGISTER(mqtt_node);
 
 #define TOPIC_PIR "tracking/" CONFIG_APP_NODE_ID "/pir"
 #define TOPIC_TOF "tracking/" CONFIG_APP_NODE_ID "/tof"
+#define TOPIC_CMD "tracking/" CONFIG_APP_NODE_ID "/cmd/tof_period"
+#define TOPIC_ACK "tracking/" CONFIG_APP_NODE_ID "/ack/tof_period"
 
 #define BUF_SIZE 256
 #define POLL_TIMEOUT_MS 20
@@ -30,7 +34,7 @@ static uint8_t rx_buffer[BUF_SIZE];
 static uint8_t tx_buffer[BUF_SIZE];
 static struct mqtt_client client;
 static struct sockaddr_storage broker;
-static uint16_t msg_id = 1;
+static uint16_t msg_id;
 
 // set and cleared by the event handler, which runs inside mqtt_input()
 // on this same thread - no locking needed
@@ -44,11 +48,13 @@ static K_SEM_DEFINE(net_ready, 0, 1);
 ZBUS_MSG_SUBSCRIBER_DEFINE_WITH_ENABLE(mqtt_sub, false);
 ZBUS_CHAN_ADD_OBS(pir_chan, mqtt_sub, 3);
 ZBUS_CHAN_ADD_OBS(tof_chan, mqtt_sub, 3);
+ZBUS_CHAN_ADD_OBS(rate_ack_chan, mqtt_sub, 3);
 
-// big enough for a message from either channel
-union sensor_msg {
+// big enough for a message from any of those channels
+union outgoing_msg {
 	struct pir_msg pir;
 	struct tof_msg tof;
+	struct rate_ack ack;
 };
 
 void mqtt_node_net_ready(void)
@@ -58,15 +64,22 @@ void mqtt_node_net_ready(void)
 
 // -------- MQTT HELPERS --------
 
-static int publish(const char *topic, const char *payload)
+// QoS 1 needs a non-zero message id
+static uint16_t next_msg_id(void)
+{
+	if( ++msg_id == 0 ) msg_id = 1;
+	return msg_id;
+}
+
+static int publish(const char *topic, const char *payload, enum mqtt_qos qos)
 {
 	struct mqtt_publish_param param = {
 		.message.topic.topic.utf8 = topic,
 		.message.topic.topic.size = strlen(topic),
-		.message.topic.qos = MQTT_QOS_0_AT_MOST_ONCE,
+		.message.topic.qos = qos,
 		.message.payload.data = (uint8_t *)payload,
 		.message.payload.len = strlen(payload),
-		.message_id = msg_id++,
+		.message_id = next_msg_id(),
 	};
 
 	int rc = mqtt_publish(&client, &param);
@@ -78,31 +91,63 @@ static int publish(const char *topic, const char *payload)
 	return 0;
 }
 
-// formats one sensor reading as JSON and publishes it
-static int publish_reading(const struct zbus_channel *chan, const union sensor_msg *msg)
+static int subscribe(void)
+{
+	struct mqtt_topic topic = {
+		.topic = { .utf8 = TOPIC_CMD, .size = strlen(TOPIC_CMD) },
+		.qos = MQTT_QOS_1_AT_LEAST_ONCE,
+	};
+	struct mqtt_subscription_list list = {
+		.list = &topic,
+		.list_count = 1,
+		.message_id = next_msg_id(),
+	};
+
+	int rc = mqtt_subscribe(&client, &list);
+
+	if( rc ) LOG_ERR("mqtt_subscribe to '%s' failed: %d", TOPIC_CMD, rc);
+	return rc;
+}
+
+// formats one outgoing message as JSON and publishes it
+static int publish_outgoing(const struct zbus_channel *chan, const union outgoing_msg *msg)
 {
 	char payload[64];
 
-	if( chan == &pir_chan ) {
+	if( chan == &pir_chan ) 
+	{
 		snprintf(payload, sizeof(payload), "{\"motion\":%d}", msg->pir.motion);
-		return publish(TOPIC_PIR, payload);
+
+		return publish(TOPIC_PIR, payload, MQTT_QOS_0_AT_MOST_ONCE);
 	}
-	if( chan == &tof_chan ) {
-		snprintf(payload, sizeof(payload), "{\"mm\":%u,\"valid\":%d,\"period_ms\":%u}",
+	if( chan == &tof_chan ) 
+	{
+		snprintf(payload, sizeof(payload), 
+			"{\"mm\":%u,\"valid\":%d,\"period_ms\":%u}",
 			msg->tof.mm, msg->tof.valid, msg->tof.period_ms);
-		return publish(TOPIC_TOF, payload);
+
+		return publish(TOPIC_TOF, payload, MQTT_QOS_0_AT_MOST_ONCE);
+	}
+	if( chan == &rate_ack_chan ) 
+	{
+		snprintf(payload, sizeof(payload), 
+			"{\"id\":%u,\"period_ms\":%u,\"state\":\"%s\"}",
+			msg->ack.id, msg->ack.period_ms, msg->ack.modified ? "MODIFIED" : "NORMAL");
+
+		// the gateway must get the confirmation
+		return publish(TOPIC_ACK, payload, MQTT_QOS_1_AT_LEAST_ONCE);
 	}
 	return 0;
 }
 
-// publishes everything the sensors sent since the last call
+// publishes everything queued since the last call
 static int publish_pending(void)
 {
 	const struct zbus_channel *chan;
-	union sensor_msg msg;
+	union outgoing_msg msg;
 
 	while( !zbus_sub_wait_msg(&mqtt_sub, &chan, &msg, K_NO_WAIT) ) {
-		int rc = publish_reading(chan, &msg);
+		int rc = publish_outgoing(chan, &msg);
 
 		if( rc ) return rc;
 	}
@@ -113,9 +158,92 @@ static int publish_pending(void)
 static void drop_pending(void)
 {
 	const struct zbus_channel *chan;
-	union sensor_msg msg;
+	union outgoing_msg msg;
 
 	while( !zbus_sub_wait_msg(&mqtt_sub, &chan, &msg, K_NO_WAIT) );
+}
+
+// -------- INCOMING COMMANDS --------
+
+struct cmd_json {
+	int32_t id;
+	int32_t period_ms;
+};
+
+static const struct json_obj_descr cmd_descr[] = {
+	JSON_OBJ_DESCR_PRIM(struct cmd_json, id, JSON_TOK_NUMBER),
+	JSON_OBJ_DESCR_PRIM(struct cmd_json, period_ms, JSON_TOK_NUMBER),
+};
+
+// reads the whole payload - left unread, it would garble the next packet
+static int read_payload(struct mqtt_client *c, size_t len, char *buf, size_t size)
+{
+	if( len >= size ) {
+		uint8_t junk[16];
+
+		while( len > 0 ) {
+			size_t n = MIN(len, sizeof(junk));
+
+			if( mqtt_readall_publish_payload(c, junk, n) ) return -EIO;
+			len -= n;
+		}
+		return -EMSGSIZE;
+	}
+
+	if( mqtt_readall_publish_payload(c, (uint8_t *)buf, len) ) return -EIO;
+	buf[len] = '\0';
+	return 0;
+}
+
+// parses a command and hands it to the rate state machine
+static void handle_command(char *payload, size_t len)
+{
+	struct cmd_json cmd = {0};
+
+	// returns a bitmask of the fields found - both are required
+	int64_t found = json_obj_parse(payload, len, cmd_descr, ARRAY_SIZE(cmd_descr), &cmd);
+
+	if( found != BIT_MASK(ARRAY_SIZE(cmd_descr)) ) {
+		LOG_WRN("Ignoring malformed command");
+		return;
+	}
+	if( cmd.period_ms < TOF_PERIOD_MIN_MS || cmd.period_ms > TOF_PERIOD_MAX_MS ) {
+		LOG_WRN("Ignoring command %d: period %d ms out of range", cmd.id, cmd.period_ms);
+		return;
+	}
+
+	struct rate_cmd msg = {
+		.id = cmd.id,
+		.period_ms = cmd.period_ms,
+	};
+
+	int rc = zbus_chan_pub(&rate_cmd_chan, &msg, K_MSEC(100));
+
+	if( rc ) LOG_ERR("rate_cmd_chan publish failed: %d", rc);
+}
+
+static void on_publish(struct mqtt_client *c, const struct mqtt_publish_param *p)
+{
+	char payload[64];
+	int rc = read_payload(c, p->message.payload.len, payload, sizeof(payload));
+
+	// QoS 1: confirm receipt, or the broker sends it again
+	if( p->message.topic.qos == MQTT_QOS_1_AT_LEAST_ONCE ) {
+		struct mqtt_puback_param ack = { .message_id = p->message_id };
+
+		mqtt_publish_qos1_ack(c, &ack);
+	}
+
+	if( rc == -EMSGSIZE ) {
+		LOG_WRN("Ignoring command: payload too long (%u B)", p->message.payload.len);
+		return;
+	}
+	if( rc ) {
+		LOG_ERR("Reading command payload failed: %d", rc);
+		return;
+	}
+
+	handle_command(payload, p->message.payload.len);
 }
 
 // -------- MQTT EVENT HANDLER --------
@@ -133,6 +261,15 @@ static void mqtt_event_handler(
 			}
 			connected = true;
 			LOG_INF("MQTT connected to %s:%d as '%s'", BROKER_HOST, BROKER_PORT, CLIENT_ID);
+			break;
+
+		case MQTT_EVT_SUBACK:
+			LOG_INF("Subscribed to '%s'", TOPIC_CMD);
+			break;
+
+		case MQTT_EVT_PUBLISH:
+			// only TOPIC_CMD is subscribed
+			on_publish(c, &evt->param.publish);
 			break;
 
 		case MQTT_EVT_DISCONNECT:
@@ -211,6 +348,12 @@ static void session(void)
 	struct pollfd fds[1] = {
 		{ .fd = client.transport.tcp.sock, .events = POLLIN },
 	};
+
+	if( subscribe() ) {
+		mqtt_abort(&client);
+		connected = false;
+		return;
+	}
 
 	zbus_obs_set_enable(&mqtt_sub, true);
 

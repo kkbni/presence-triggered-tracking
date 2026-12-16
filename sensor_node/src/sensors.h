@@ -25,6 +25,9 @@ struct tof_msg {
 
 ZBUS_CHAN_DECLARE(tof_chan);
 
+#define TOF_PERIOD_MIN_MS 50
+#define TOF_PERIOD_MAX_MS 60000
+
 int tof_init(void);
 int tof_set_period(uint32_t period_ms);
 
