@@ -1,9 +1,8 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
 /*
- * Uplink: writes every node message to InfluxDB on the laptop, over the
- * STA Wi-Fi - HTTP POST of line protocol, about a second of data per
- * request. Timestamps come from SNTP, so 10 Hz samples that arrive in the
- * same request don't overwrite each other.
+ * Uplink: writes every node message to InfluxDB on the laptop over HTTP.
+ * About a second of data goes into one request, each line with its own
+ * SNTP timestamp. Only the CONNECTED state forwards anything.
  */
 #include <zephyr/kernel.h>
 #include <zephyr/net/socket.h>
@@ -14,11 +13,14 @@
 #include <zephyr/sys/atomic.h>
 #include <zephyr/zbus/zbus.h>
 #include <zephyr/logging/log.h>
+#include <zephyr/smf.h>
+
 #include <stdio.h>
 #include <string.h>
 
 #include "control.h"
 #include "uplink.h"
+#include "wifi.h"
 
 LOG_MODULE_REGISTER(uplink);
 
@@ -29,18 +31,42 @@ LOG_MODULE_REGISTER(uplink);
 #define TOKEN_MAX 128
 #define HTTP_TIMEOUT_MS 3000
 #define SNTP_TIMEOUT_MS 3000
-#define RETRY_DELAY K_SECONDS(5)
+#define RETRY_DELAY K_SECONDS(CONFIG_APP_UPLINK_RETRY_S)
+#define STA_RETRY_DELAY K_SECONDS(CONFIG_APP_STA_RETRY_S)
 #define BODY_SIZE 1024
 #define MAX_LINE_LEN 96
 
-static K_SEM_DEFINE(net_up, 0, 1);
+ZBUS_CHAN_DEFINE(uplink_state_chan,
+	struct uplink_state_msg,
+	NULL,
+	NULL,
+	ZBUS_OBSERVERS_EMPTY,
+	ZBUS_MSG_INIT(.state = UPLINK_DISCONNECTED)
+);
+
+// -------- EVENTS --------
+
+enum uplink_evt { EVT_NONE, EVT_NET_UP, EVT_NET_DOWN };
+
+K_MSGQ_DEFINE(evt_q, sizeof(int), 8, 4);
+
+// called from the net_mgmt callback, so it only queues the event
+static void post_event(int evt)
+{
+	if( k_msgq_put(&evt_q, &evt, K_NO_WAIT) ) LOG_WRN("Uplink event queue full");
+}
 
 void uplink_net_up(void)
 {
-	k_sem_give(&net_up);
+	post_event(EVT_NET_UP);
 }
 
-// -------- TOKEN (Settings + shell) --------
+void uplink_net_down(void)
+{
+	post_event(EVT_NET_DOWN);
+}
+
+// -------- TOKEN --------
 
 // written by the shell thread, read by the uplink thread
 static K_MUTEX_DEFINE(token_lock);
@@ -88,7 +114,7 @@ static int cmd_token(const struct shell *sh, size_t argc, char **argv)
 	return 0;
 }
 
-// -------- CLOCK (SNTP) --------
+// -------- CLOCK --------
 
 static int64_t clock_offset_ms; // epoch ms = uptime ms + offset
 static atomic_t clock_synced;
@@ -123,15 +149,14 @@ struct fwd_msg {
 	uint8_t kind;
 };
 
-// own bounded queue: a slow or dead uplink never takes buffers
-// from the node <-> gateway path (M1)
+// own queue, so a dead uplink can't hold up the node <-> gateway side
 K_MSGQ_DEFINE(fwd_q, sizeof(struct fwd_msg), 64, 8);
 
-static atomic_t forwarding; // only queue once there is somewhere to send it
+static atomic_t forwarding; // on only in CONNECTED
 static atomic_t written;
 static atomic_t dropped;
 
-// runs in the publisher's thread - never blocks, drops when the queue is full
+// runs in the publisher's thread, so it never waits and drops data when the queue is full
 static void fwd_listener(const struct zbus_channel *chan)
 {
 	if( !atomic_get(&forwarding) ) return;
@@ -175,7 +200,7 @@ ZBUS_CHAN_ADD_OBS(tof_chan, fwd_lis, 4);
 ZBUS_CHAN_ADD_OBS(cmd_chan, fwd_lis, 4);
 ZBUS_CHAN_ADD_OBS(ack_chan, fwd_lis, 4);
 
-// one line of line protocol, e.g. "tof,node=fire1 mm=734i,valid=1i,period_ms=100i 1765...\n"
+// e.g. "tof,node=fire1 mm=734i,valid=1i,period_ms=100i 1765...\n"
 static int format_line(char *buf, size_t size, const struct fwd_msg *m)
 {
 	long long ts = m->uptime_ms + clock_offset_ms;
@@ -200,7 +225,7 @@ static int format_line(char *buf, size_t size, const struct fwd_msg *m)
 			break;
 	}
 
-	// didn't fit - skip the line rather than send half of it
+	// skip a line that doesn't fit
 	return (n > 0 && (size_t)n < size) ? n : 0;
 }
 
@@ -212,8 +237,13 @@ static int response_cb(struct http_response *rsp, enum http_final_call final, vo
 	return 0;
 }
 
-static int influx_write(const char *body, size_t len)
-{
+// one request per connection, returns the HTTP status or a negative error
+static int influx_request(
+	enum http_method method, 
+	const char *url, 
+	const char *body,
+	size_t len
+) {
 	static uint8_t recv_buf[256];
 	char auth[TOKEN_MAX + 32];
 
@@ -240,7 +270,7 @@ static int influx_write(const char *body, size_t len)
 		return -errno;
 	}
 
-	// a fresh connection per request - simple, and nothing to keep alive
+	// gives up after 3 s (CONFIG_NET_SOCKETS_CONNECT_TIMEOUT)
 	if( zsock_connect(sock, (struct net_sockaddr *)&addr, sizeof(addr)) < 0 ) {
 		LOG_ERR("Cannot connect to InfluxDB at %s:%d: %d", CONFIG_APP_INFLUX_HOST,
 			CONFIG_APP_INFLUX_PORT, errno);
@@ -250,12 +280,12 @@ static int influx_write(const char *body, size_t len)
 
 	int status = 0;
 	struct http_request req = {
-		.method = HTTP_POST,
-		.url = WRITE_URL,
+		.method = method,
+		.url = url,
 		.host = CONFIG_APP_INFLUX_HOST,
 		.protocol = "HTTP/1.1",
 		.header_fields = headers,
-		.content_type_value = "text/plain; charset=utf-8",
+		.content_type_value = body ? "text/plain; charset=utf-8" : NULL,
 		.payload = body,
 		.payload_len = len,
 		.response = response_cb,
@@ -271,13 +301,198 @@ static int influx_write(const char *body, size_t len)
 		LOG_ERR("HTTP request failed: %d", rc);
 		return rc;
 	}
-	// 204 = stored
-	if( status != 204 ) {
-		LOG_ERR("InfluxDB returned HTTP %d%s", status,
-			status == 401 ? " - wrong token (uplink token <token>)" : "");
+	return status;
+}
+
+static void log_status(const char *what, int status)
+{
+	LOG_ERR("%s: InfluxDB returned HTTP %d%s", what, status,
+		status == 401 ? " - wrong token (uplink token <token>)" :
+		status == 404 ? " - does database '" CONFIG_APP_INFLUX_DB "' exist?" : "");
+}
+
+// 200 when InfluxDB is reachable and accepts the token
+static int influx_health(void)
+{
+	int status = influx_request(HTTP_GET, "/health", NULL, 0);
+
+	if( status < 0 ) return status;
+	if( status != 200 ) {
+		log_status("Health check", status);
 		return -EIO;
 	}
 	return 0;
+}
+
+// writes up to BATCH_MS of data, returns 0 also when there was nothing
+static int write_batch(void)
+{
+	static char body[BODY_SIZE];
+	struct fwd_msg m;
+	size_t len = 0;
+	int lines = 0;
+
+	// nothing to send, let the thread loop check for events
+	if( k_msgq_get(&fwd_q, &m, K_MSEC(CONFIG_APP_UPLINK_BATCH_MS)) ) return 0;
+
+	len += format_line(body + len, sizeof(body) - len, &m);
+	lines++;
+
+	// whatever arrives in the next BATCH_MS goes into the same request
+	int64_t deadline = k_uptime_get() + CONFIG_APP_UPLINK_BATCH_MS;
+
+	while( len < sizeof(body) - MAX_LINE_LEN ) {
+		int64_t left = deadline - k_uptime_get();
+
+		if( left <= 0 || k_msgq_get(&fwd_q, &m, K_MSEC(left)) ) break;
+
+		len += format_line(body + len, sizeof(body) - len, &m);
+		lines++;
+	}
+
+	int status = influx_request(HTTP_POST, WRITE_URL, body, len);
+
+	if( status < 0 ) return status;
+	// 204 = stored
+	if( status != 204 ) {
+		log_status("Write", status);
+		return -EIO;
+	}
+
+	atomic_add(&written, lines);
+	return 0;
+}
+
+// -------- STATE MACHINE --------
+
+enum uplink_sm_state { DISCONNECTED, CONNECTING, CONNECTED };
+
+struct uplink_sm {
+	struct smf_ctx ctx;
+
+	int evt; // EVT_NONE when the wait timed out
+	k_timeout_t wait; // how long the thread waits for an event in this state
+};
+
+static const struct smf_state uplink_states[];
+static struct uplink_sm sm;
+
+static void publish_state(enum uplink_state state)
+{
+	struct uplink_state_msg msg = { .state = state };
+
+	int rc = zbus_chan_pub(&uplink_state_chan, &msg, K_MSEC(100));
+
+	if( rc ) LOG_ERR("uplink_state_chan publish failed: %d", rc);
+}
+
+// -------- DISCONNECTED --------
+
+static void disconnected_entry(void *obj)
+{
+	struct uplink_sm *s = obj;
+
+	s->wait = STA_RETRY_DELAY;
+	LOG_WRN("Uplink DISCONNECTED - the node <-> gateway side keeps working");
+	publish_state(UPLINK_DISCONNECTED);
+}
+
+static enum smf_state_result disconnected_run(void *obj)
+{
+	struct uplink_sm *s = obj;
+
+	if( s->evt == EVT_NET_UP ) {
+		smf_set_state(SMF_CTX(s), &uplink_states[CONNECTING]);
+	} else if( s->evt == EVT_NONE ) {
+		// try to rejoin the hotspot
+		wifi_sta_reconnect();
+	}
+	return SMF_EVENT_HANDLED;
+}
+
+// -------- CONNECTING --------
+
+static void connecting_entry(void *obj)
+{
+	struct uplink_sm *s = obj;
+
+	// first attempt right away
+	s->wait = K_NO_WAIT;
+	LOG_INF("Uplink CONNECTING to http://%s:%d", CONFIG_APP_INFLUX_HOST,
+		CONFIG_APP_INFLUX_PORT);
+	publish_state(UPLINK_CONNECTING);
+}
+
+static enum smf_state_result connecting_run(void *obj)
+{
+	struct uplink_sm *s = obj;
+
+	if( s->evt == EVT_NET_DOWN ) {
+		smf_set_state(SMF_CTX(s), &uplink_states[DISCONNECTED]);
+		return SMF_EVENT_HANDLED;
+	}
+
+	// further attempts every RETRY_DELAY
+	s->wait = RETRY_DELAY;
+
+	if( !token[0] ) {
+		LOG_WRN("No InfluxDB token - set it with: uplink token <token>");
+		return SMF_EVENT_HANDLED;
+	}
+	if( !atomic_get(&clock_synced) && sync_clock() != 0 ) return SMF_EVENT_HANDLED;
+	if( influx_health() != 0 ) return SMF_EVENT_HANDLED;
+
+	smf_set_state(SMF_CTX(s), &uplink_states[CONNECTED]);
+	return SMF_EVENT_HANDLED;
+}
+
+// -------- CONNECTED --------
+
+static void connected_entry(void *obj)
+{
+	struct uplink_sm *s = obj;
+
+	// the batching itself paces the loop
+	s->wait = K_NO_WAIT;
+	atomic_set(&forwarding, 1);
+	LOG_INF("Uplink CONNECTED - writing to database '%s'", CONFIG_APP_INFLUX_DB);
+	publish_state(UPLINK_CONNECTED);
+}
+
+static enum smf_state_result connected_run(void *obj)
+{
+	struct uplink_sm *s = obj;
+
+	if( s->evt == EVT_NET_DOWN ) {
+		smf_set_state(SMF_CTX(s), &uplink_states[DISCONNECTED]);
+	} else if( write_batch() != 0 ) {
+		// InfluxDB stopped answering
+		smf_set_state(SMF_CTX(s), &uplink_states[CONNECTING]);
+	}
+	return SMF_EVENT_HANDLED;
+}
+
+static void connected_exit(void *obj)
+{
+	ARG_UNUSED(obj);
+
+	// data already queued is still sent later, with its original timestamps
+	atomic_set(&forwarding, 0);
+}
+
+static const struct smf_state uplink_states[] = {
+	[DISCONNECTED] = SMF_CREATE_STATE(disconnected_entry, disconnected_run, NULL, NULL, NULL),
+	[CONNECTING] = SMF_CREATE_STATE(connecting_entry, connecting_run, NULL, NULL, NULL),
+	[CONNECTED] = SMF_CREATE_STATE(connected_entry, connected_run, connected_exit, NULL, NULL),
+};
+
+static const char *state_name(void)
+{
+	const struct smf_state *cur = SMF_CTX(&sm)->current;
+
+	if( cur == &uplink_states[CONNECTED] ) return "CONNECTED";
+	if( cur == &uplink_states[CONNECTING] ) return "CONNECTING";
+	return "DISCONNECTED";
 }
 
 // -------- -------- UPLINK THREAD -------- --------
@@ -291,50 +506,19 @@ static void uplink_thread(void *p1, void *p2, void *p3)
 	ARG_UNUSED(p2);
 	ARG_UNUSED(p3);
 
-	static char body[BODY_SIZE];
-
 	settings_subsys_init();
 	settings_load_subtree_direct(TOKEN_KEY, token_load_cb, NULL);
 
 	if( !token[0] ) LOG_WRN("No InfluxDB token - set it with: uplink token <token>");
 
-	// wait for the laptop hotspot
-	k_sem_take(&net_up, K_FOREVER);
-
-	while( sync_clock() != 0 ) k_sleep(RETRY_DELAY);
-
-	atomic_set(&forwarding, 1);
-	LOG_INF("Writing to InfluxDB at http://%s:%d, database '%s'", CONFIG_APP_INFLUX_HOST,
-		CONFIG_APP_INFLUX_PORT, CONFIG_APP_INFLUX_DB);
+	smf_set_initial(SMF_CTX(&sm), &uplink_states[DISCONNECTED]);
 
 	while(1)
 	{
-		struct fwd_msg m;
-		size_t len = 0;
-		int lines = 0;
+		// EVT_NONE if nothing came within the state's wait time
+		if( k_msgq_get(&evt_q, &sm.evt, sm.wait) ) sm.evt = EVT_NONE;
 
-		k_msgq_get(&fwd_q, &m, K_FOREVER);
-		len += format_line(body + len, sizeof(body) - len, &m);
-		lines++;
-
-		// whatever arrives in the next BATCH_MS goes into the same request
-		int64_t deadline = k_uptime_get() + CONFIG_APP_UPLINK_BATCH_MS;
-
-		while( len < sizeof(body) - MAX_LINE_LEN ) {
-			int64_t left = deadline - k_uptime_get();
-
-			if( left <= 0 || k_msgq_get(&fwd_q, &m, K_MSEC(left)) ) break;
-
-			len += format_line(body + len, sizeof(body) - len, &m);
-			lines++;
-		}
-
-		if( !token[0] ) {
-			LOG_WRN("No InfluxDB token - dropping %d lines (uplink token <token>)", lines);
-			continue;
-		}
-
-		if( influx_write(body, len) == 0 ) atomic_add(&written, lines);
+		smf_run_state(SMF_CTX(&sm));
 	}
 }
 
@@ -353,6 +537,7 @@ static int cmd_show(const struct shell *sh, size_t argc, char **argv)
 	ARG_UNUSED(argc);
 	ARG_UNUSED(argv);
 
+	shell_print(sh, "State:    %s", state_name());
 	shell_print(sh, "InfluxDB: http://%s:%d, database '%s'", CONFIG_APP_INFLUX_HOST,
 		    CONFIG_APP_INFLUX_PORT, CONFIG_APP_INFLUX_DB);
 	shell_print(sh, "Token:    %s", token[0] ? "set" : "NOT SET (uplink token <token>)");
@@ -365,7 +550,8 @@ static int cmd_show(const struct shell *sh, size_t argc, char **argv)
 SHELL_STATIC_SUBCMD_SET_CREATE(uplink_cmds,
 	SHELL_CMD_ARG(token, NULL, "Set and save the InfluxDB token: uplink token <token>",
 		      cmd_token, 2, 0),
-	SHELL_CMD(show, NULL, "Show the uplink settings (never the token itself)", cmd_show),
+	SHELL_CMD(show, NULL, "Show the uplink state and settings (never the token itself)",
+		  cmd_show),
 	SHELL_SUBCMD_SET_END
 );
 

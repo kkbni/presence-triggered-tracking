@@ -14,4 +14,7 @@ int wifi_ap_enable(void);
  */
 int wifi_sta_connect(void);
 
+/* Same, but quiet for retrying while the uplink is down. */
+int wifi_sta_reconnect(void);
+
 #endif

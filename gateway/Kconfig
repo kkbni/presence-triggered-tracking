@@ -72,6 +72,16 @@ config APP_SNTP_SERVER
 	string "SNTP server for the timestamps"
 	default "pool.ntp.org"
 
+config APP_UPLINK_RETRY_S
+	int "CONNECTING: seconds between attempts to reach InfluxDB"
+	default 5
+	range 1 300
+
+config APP_STA_RETRY_S
+	int "DISCONNECTED: seconds between attempts to rejoin the hotspot"
+	default 10
+	range 1 300
+
 config APP_UPLINK_BATCH_MS
 	int "Collect this long before each write (ms)"
 	default 1000

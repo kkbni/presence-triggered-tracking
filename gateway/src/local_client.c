@@ -43,7 +43,7 @@ static byte tx_buf[256];
 static byte rx_buf[256];
 static word16 packet_id;
 
-// defined here - this client is the only one that publishes it
+// published only by this client
 ZBUS_CHAN_DEFINE(tof_chan,
 	struct tof_msg,
 	NULL,
@@ -87,7 +87,7 @@ static const struct json_obj_descr tof_descr[] = {
 	JSON_OBJ_DESCR_PRIM(struct tof_json, period_ms, JSON_TOK_NUMBER),
 };
 
-// {"id":17,"period_ms":100,"state":"MODIFIED"} - "state" is skipped
+// {"id":17,"period_ms":100,"state":"MODIFIED"}, "state" is ignored
 struct ack_json {
 	int32_t id;
 	int32_t period_ms;
@@ -145,7 +145,7 @@ static void handle_ack(char *payload, size_t len)
 {
 	struct ack_json ack = {0};
 
-	// bitmask of the fields found - both are required
+	// returns a bitmask of the fields found, both are needed
 	if( json_obj_parse(payload, len, ack_descr, ARRAY_SIZE(ack_descr), &ack) !=
 	    BIT_MASK(ARRAY_SIZE(ack_descr)) ) {
 		LOG_WRN("Ignoring malformed ack");
@@ -165,8 +165,7 @@ static void handle_ack(char *payload, size_t len)
 static void on_message(const char *topic, word16 topic_len, const byte *payload,
 		       word32 payload_len)
 {
-	// printk, not LOG: LOG prints later from its own thread, and these
-	// point into rx_buf, which the next message overwrites
+	// printk because LOG prints later, when rx_buf may hold the next message
 	printk("local: received on '%.*s': %.*s\n", (int)topic_len, topic, (int)payload_len,
 	       payload);
 
@@ -213,7 +212,7 @@ static int publish_cmd(const struct rate_cmd *cmd)
 		 cmd->period_ms);
 
 	pub.topic_name = TOPIC_CMD;
-	// QoS 1 - the broker confirms it, and holds it for the node
+	// QoS 1, so the broker confirms it
 	pub.qos = MQTT_QOS_1;
 	pub.packet_id = next_packet_id();
 	pub.buffer = (byte *)payload;

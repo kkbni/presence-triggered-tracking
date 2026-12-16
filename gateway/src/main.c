@@ -25,8 +25,7 @@ static MqttBrokerNet net;
 static struct net_mgmt_event_callback wifi_cb;
 static struct net_mgmt_event_callback ipv4_cb;
 
-// printed a few seconds after boot - on the XIAO the USB console only
-// comes back once the host has re-attached after a reset
+// printed a few seconds after boot, once the XIAO's USB console is back
 static void reset_cause_work_handler(struct k_work *work)
 {
 	ARG_UNUSED(work);
@@ -44,7 +43,7 @@ static void reset_cause_work_handler(struct k_work *work)
 	else if( cause & RESET_SOFTWARE ) LOG_WRN("Last reset: software (crash or reboot)");
 	else if( cause & RESET_PIN ) LOG_INF("Last reset: reset button / USB");
 	else if( cause & RESET_POR ) LOG_INF("Last reset: power on");
-	// e.g. a reset over USB by the flasher - not a crash, watchdog or brownout
+	// e.g. a reset by the flasher over USB
 	else LOG_INF("Last reset: normal (cause 0x%x)", cause);
 }
 static K_WORK_DELAYABLE_DEFINE(reset_cause_work, reset_cause_work_handler);
@@ -52,7 +51,7 @@ static K_WORK_DELAYABLE_DEFINE(reset_cause_work, reset_cause_work_handler);
 static void event_handler(struct net_mgmt_event_callback *cb, uint64_t mgmt_event,
 			   struct net_if *iface)
 {
-	// the AP raises the same events - only the STA is the uplink
+	// only the STA, the AP raises the same events
 	if( iface != net_if_get_wifi_sta() ) {
 		return;
 	}
@@ -64,11 +63,17 @@ static void event_handler(struct net_mgmt_event_callback *cb, uint64_t mgmt_even
 			LOG_ERR("Uplink Wi-Fi connect failed: %d", status->status);
 		} else {
 			LOG_INF("Uplink Wi-Fi connected");
+			// a rejoin may keep the old IP and send no IPV4_ADDR_ADD
+			uplink_net_up();
 		}
 	}
+	if( mgmt_event == NET_EVENT_WIFI_DISCONNECT_RESULT ) {
+		LOG_WRN("Uplink Wi-Fi disconnected");
+		uplink_net_down();
+	}
+	// uplink_net_up/down only queue an event, this callback must not block
 	if( mgmt_event == NET_EVENT_IPV4_ADDR_ADD ) {
 		LOG_INF("Uplink got an IPv4 address");
-		// net_mgmt callback - must not block, just wake the uplink thread
 		uplink_net_up();
 	}
 }
@@ -79,7 +84,8 @@ int main(void)
 
 	LOG_INF("MqttBroker uses %zu bytes of RAM", sizeof(broker));
 
-	net_mgmt_init_event_callback(&wifi_cb, event_handler, NET_EVENT_WIFI_CONNECT_RESULT);
+	net_mgmt_init_event_callback(&wifi_cb, event_handler,
+		NET_EVENT_WIFI_CONNECT_RESULT | NET_EVENT_WIFI_DISCONNECT_RESULT);
 	net_mgmt_add_event_callback(&wifi_cb);
 	net_mgmt_init_event_callback(&ipv4_cb, event_handler, NET_EVENT_IPV4_ADDR_ADD);
 	net_mgmt_add_event_callback(&ipv4_cb);

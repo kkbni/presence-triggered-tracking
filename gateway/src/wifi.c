@@ -95,3 +95,17 @@ int wifi_sta_connect(void)
 	}
 	return rc;
 }
+
+int wifi_sta_reconnect(void)
+{
+	struct net_if *sta_iface = net_if_get_wifi_sta();
+	size_t cred_count = 0;
+
+	if( sta_iface == NULL ) return -ENODEV;
+
+	wifi_credentials_for_each_ssid(count_ssid, &cred_count);
+	if( cred_count == 0 ) return -ENOENT;
+
+	// an attempt already in progress returns an error
+	return net_mgmt(NET_REQUEST_WIFI_CONNECT_STORED, sta_iface, NULL, 0);
+}

@@ -1,8 +1,7 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
 /*
- * Sensor A -> Sensor B: motion switches the node's ToF to the fast period,
- * HOLD_TIME without motion switches it back. Every command must be
- * confirmed by the node's ack, or it is sent again.
+ * Motion switches the node's ToF to the fast period, HOLD_TIME without
+ * motion switches it back. A command without an ack is sent again.
  */
 #include <zephyr/kernel.h>
 #include <zephyr/zbus/zbus.h>
@@ -44,8 +43,7 @@ ZBUS_CHAN_DEFINE(cmd_chan,
 
 // -------- STATE --------
 
-// used by the listener (local client thread) and both work items
-// (system workqueue) - so always under this lock
+// shared by the listener and both work items, so always under this lock
 static K_MUTEX_DEFINE(lock);
 
 static bool motion;
@@ -62,7 +60,7 @@ static K_WORK_DELAYABLE_DEFINE(retry_work, retry_work_handler);
 
 // -------- COMMANDS --------
 
-// (re)sends the pending command and waits for its ack - lock held
+// (re)sends the pending command, call with the lock held
 static void publish_pending(void)
 {
 	LOG_INF("Command %u: period %u ms%s", pending.id, pending.period_ms,
@@ -75,7 +73,7 @@ static void publish_pending(void)
 	k_work_reschedule(&retry_work, ACK_TIMEOUT);
 }
 
-// a new command, with a new id - lock held
+// a new command with a new id, call with the lock held
 static void send_cmd(uint32_t period_ms)
 {
 	desired_ms = period_ms;
@@ -140,7 +138,7 @@ static void on_pir(const struct pir_msg *msg)
 			send_cmd(ACTIVE_MS);
 		}
 	} else if( was ) {
-		// motion just ended - slow down once HOLD_TIME passes without new motion
+		// motion ended, slow down after HOLD_TIME without new motion
 		k_work_schedule(&hold_work, HOLD_TIME);
 	}
 }
@@ -158,7 +156,7 @@ static void on_ack(const struct rate_ack *ack)
 	LOG_INF("Node confirmed command %u: period %u ms", ack->id, ack->period_ms);
 }
 
-// runs in the publisher's thread (the local client) - short, never blocks long
+// runs in the local client's thread, so it must stay short
 static void control_listener(const struct zbus_channel *chan)
 {
 	k_mutex_lock(&lock, K_FOREVER);
