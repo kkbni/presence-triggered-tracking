@@ -13,11 +13,6 @@ config APP_BROKER_PORT
 	default 1883
 	range 1 65535
 
-config APP_PUBLISH_INTERVAL_MS
-	int "Test counter publish interval (ms)"
-	default 1000
-	range 100 60000
-
 config APP_TOF_PERIOD_IDLE_MS
 	int "ToF sampling period with nobody around (ms)"
 	default 5000

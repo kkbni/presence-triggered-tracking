@@ -5,10 +5,12 @@
 #include <zephyr/posix/poll.h>
 #include <zephyr/posix/arpa/inet.h>
 #include <zephyr/logging/log.h>
+#include <zephyr/zbus/zbus.h>
 #include <stdio.h>
 #include <string.h>
 
 #include "mqtt_node.h"
+#include "sensors.h"
 
 LOG_MODULE_REGISTER(mqtt_node);
 
@@ -16,10 +18,11 @@ LOG_MODULE_REGISTER(mqtt_node);
 #define BROKER_PORT CONFIG_APP_BROKER_PORT
 #define CLIENT_ID CONFIG_APP_NODE_ID
 
-#define TEST_TOPIC "tracking/" CONFIG_APP_NODE_ID "/test"
+#define TOPIC_PIR "tracking/" CONFIG_APP_NODE_ID "/pir"
+#define TOPIC_TOF "tracking/" CONFIG_APP_NODE_ID "/tof"
 
 #define BUF_SIZE 256
-#define POLL_TIMEOUT_MS 100
+#define POLL_TIMEOUT_MS 20
 #define CONNACK_TIMEOUT_MS 5000
 #define RECONNECT_DELAY K_SECONDS(2)
 
@@ -34,6 +37,19 @@ static uint16_t msg_id = 1;
 static bool connected;
 
 static K_SEM_DEFINE(net_ready, 0, 1);
+
+// sensor readings waiting to be published
+// disabled while offline,
+// so they don't pile up and block the sensors once the buffers run out
+ZBUS_MSG_SUBSCRIBER_DEFINE_WITH_ENABLE(mqtt_sub, false);
+ZBUS_CHAN_ADD_OBS(pir_chan, mqtt_sub, 3);
+ZBUS_CHAN_ADD_OBS(tof_chan, mqtt_sub, 3);
+
+// big enough for a message from either channel
+union sensor_msg {
+	struct pir_msg pir;
+	struct tof_msg tof;
+};
 
 void mqtt_node_net_ready(void)
 {
@@ -59,8 +75,47 @@ static int publish(const char *topic, const char *payload)
 		LOG_ERR("mqtt_publish to '%s' failed: %d", topic, rc);
 		return rc;
 	}
-	LOG_INF("Published \"%s\" to '%s'", payload, topic);
 	return 0;
+}
+
+// formats one sensor reading as JSON and publishes it
+static int publish_reading(const struct zbus_channel *chan, const union sensor_msg *msg)
+{
+	char payload[64];
+
+	if( chan == &pir_chan ) {
+		snprintf(payload, sizeof(payload), "{\"motion\":%d}", msg->pir.motion);
+		return publish(TOPIC_PIR, payload);
+	}
+	if( chan == &tof_chan ) {
+		snprintf(payload, sizeof(payload), "{\"mm\":%u,\"valid\":%d,\"period_ms\":%u}",
+			msg->tof.mm, msg->tof.valid, msg->tof.period_ms);
+		return publish(TOPIC_TOF, payload);
+	}
+	return 0;
+}
+
+// publishes everything the sensors sent since the last call
+static int publish_pending(void)
+{
+	const struct zbus_channel *chan;
+	union sensor_msg msg;
+
+	while( !zbus_sub_wait_msg(&mqtt_sub, &chan, &msg, K_NO_WAIT) ) {
+		int rc = publish_reading(chan, &msg);
+
+		if( rc ) return rc;
+	}
+	return 0;
+}
+
+// throws away whatever queued up
+static void drop_pending(void)
+{
+	const struct zbus_channel *chan;
+	union sensor_msg msg;
+
+	while( !zbus_sub_wait_msg(&mqtt_sub, &chan, &msg, K_NO_WAIT) );
 }
 
 // -------- MQTT EVENT HANDLER --------
@@ -114,6 +169,8 @@ static void client_init(void)
 	client.tx_buf = tx_buffer;
 	client.tx_buf_size = sizeof(tx_buffer);
 	client.transport.type = MQTT_TRANSPORT_NON_SECURE;
+	// no old session on the broker - stale queued commands are never replayed
+	client.clean_session = 1;
 }
 
 // TCP connect + CONNECT, then wait for the broker's CONNACK
@@ -154,8 +211,8 @@ static void session(void)
 	struct pollfd fds[1] = {
 		{ .fd = client.transport.tcp.sock, .events = POLLIN },
 	};
-	int64_t next_publish = k_uptime_get();
-	uint32_t counter = 0;
+
+	zbus_obs_set_enable(&mqtt_sub, true);
 
 	while( connected )
 	{
@@ -169,15 +226,11 @@ static void session(void)
 		// keep alive
 		mqtt_live(&client);
 
-		if( k_uptime_get() >= next_publish ) {
-			char payload[12];
-
-			snprintf(payload, sizeof(payload), "%u", ++counter);
-			if( publish(TEST_TOPIC, payload) != 0 ) break;
-
-			next_publish += CONFIG_APP_PUBLISH_INTERVAL_MS;
-		}
+		if( publish_pending() != 0 ) break;
 	}
+
+	zbus_obs_set_enable(&mqtt_sub, false);
+	drop_pending();
 
 	mqtt_abort(&client);
 	connected = false;
