@@ -1,0 +1,829 @@
+SPDXVersion: SPDX-2.3
+DataLicense: CC0-1.0
+SPDXID: SPDXRef-DOCUMENT
+DocumentName: modules-deps
+DocumentNamespace: http://spdx.org/spdxdocs/zephyr-0916ccb1-dfe5-49ba-bce6-64081bbe1ccf/modules-deps
+Creator: Tool: Zephyr SPDX builder
+Created: 2026-12-16T21:58:52Z
+
+Relationship: SPDXRef-DOCUMENT DESCRIBES SPDXRef-zephyr-deps
+Relationship: SPDXRef-acpica-deps DEPENDENCY_OF SPDXRef-zephyr-deps
+Relationship: SPDXRef-cmsis-deps DEPENDENCY_OF SPDXRef-zephyr-deps
+Relationship: SPDXRef-cmsis-dsp-deps DEPENDENCY_OF SPDXRef-zephyr-deps
+Relationship: SPDXRef-cmsis-nn-deps DEPENDENCY_OF SPDXRef-zephyr-deps
+Relationship: SPDXRef-cmsis-6-deps DEPENDENCY_OF SPDXRef-zephyr-deps
+Relationship: SPDXRef-dhara-deps DEPENDENCY_OF SPDXRef-zephyr-deps
+Relationship: SPDXRef-fatfs-deps DEPENDENCY_OF SPDXRef-zephyr-deps
+Relationship: SPDXRef-adi-deps DEPENDENCY_OF SPDXRef-zephyr-deps
+Relationship: SPDXRef-hal-afbr-deps DEPENDENCY_OF SPDXRef-zephyr-deps
+Relationship: SPDXRef-hal-ambiq-deps DEPENDENCY_OF SPDXRef-zephyr-deps
+Relationship: SPDXRef-atmel-deps DEPENDENCY_OF SPDXRef-zephyr-deps
+Relationship: SPDXRef-hal-bouffalolab-deps DEPENDENCY_OF SPDXRef-zephyr-deps
+Relationship: SPDXRef-hal-espressif-deps DEPENDENCY_OF SPDXRef-zephyr-deps
+Relationship: SPDXRef-hal-ethos-u-deps DEPENDENCY_OF SPDXRef-zephyr-deps
+Relationship: SPDXRef-hal-gigadevice-deps DEPENDENCY_OF SPDXRef-zephyr-deps
+Relationship: SPDXRef-hal-infineon-deps DEPENDENCY_OF SPDXRef-zephyr-deps
+Relationship: SPDXRef-hal-intel-deps DEPENDENCY_OF SPDXRef-zephyr-deps
+Relationship: SPDXRef-microchip-deps DEPENDENCY_OF SPDXRef-zephyr-deps
+Relationship: SPDXRef-hal-nordic-deps DEPENDENCY_OF SPDXRef-zephyr-deps
+Relationship: SPDXRef-nuvoton-deps DEPENDENCY_OF SPDXRef-zephyr-deps
+Relationship: SPDXRef-hal-nxp-deps DEPENDENCY_OF SPDXRef-zephyr-deps
+Relationship: SPDXRef-openisa-deps DEPENDENCY_OF SPDXRef-zephyr-deps
+Relationship: SPDXRef-quicklogic-deps DEPENDENCY_OF SPDXRef-zephyr-deps
+Relationship: SPDXRef-hal-realtek-deps DEPENDENCY_OF SPDXRef-zephyr-deps
+Relationship: SPDXRef-hal-renesas-deps DEPENDENCY_OF SPDXRef-zephyr-deps
+Relationship: SPDXRef-hal-rpi-pico-deps DEPENDENCY_OF SPDXRef-zephyr-deps
+Relationship: SPDXRef-hal-sifli-deps DEPENDENCY_OF SPDXRef-zephyr-deps
+Relationship: SPDXRef-hal-silabs-deps DEPENDENCY_OF SPDXRef-zephyr-deps
+Relationship: SPDXRef-hal-st-deps DEPENDENCY_OF SPDXRef-zephyr-deps
+Relationship: SPDXRef-hal-stm32-deps DEPENDENCY_OF SPDXRef-zephyr-deps
+Relationship: SPDXRef-hal-tdk-deps DEPENDENCY_OF SPDXRef-zephyr-deps
+Relationship: SPDXRef-hal-telink-deps DEPENDENCY_OF SPDXRef-zephyr-deps
+Relationship: SPDXRef-ti-deps DEPENDENCY_OF SPDXRef-zephyr-deps
+Relationship: SPDXRef-hal-wch-deps DEPENDENCY_OF SPDXRef-zephyr-deps
+Relationship: SPDXRef-hal-wurthelektronik-deps DEPENDENCY_OF SPDXRef-zephyr-deps
+Relationship: SPDXRef-xtensa-deps DEPENDENCY_OF SPDXRef-zephyr-deps
+Relationship: SPDXRef-hostap-deps DEPENDENCY_OF SPDXRef-zephyr-deps
+Relationship: SPDXRef-liblc3-deps DEPENDENCY_OF SPDXRef-zephyr-deps
+Relationship: SPDXRef-libmctp-deps DEPENDENCY_OF SPDXRef-zephyr-deps
+Relationship: SPDXRef-libmetal-deps DEPENDENCY_OF SPDXRef-zephyr-deps
+Relationship: SPDXRef-libsbc-deps DEPENDENCY_OF SPDXRef-zephyr-deps
+Relationship: SPDXRef-littlefs-deps DEPENDENCY_OF SPDXRef-zephyr-deps
+Relationship: SPDXRef-lora-basics-modem-deps DEPENDENCY_OF SPDXRef-zephyr-deps
+Relationship: SPDXRef-loramac-node-deps DEPENDENCY_OF SPDXRef-zephyr-deps
+Relationship: SPDXRef-lvgl-deps DEPENDENCY_OF SPDXRef-zephyr-deps
+Relationship: SPDXRef-mbedtls-deps DEPENDENCY_OF SPDXRef-zephyr-deps
+Relationship: SPDXRef-mbedtls-3.6-deps DEPENDENCY_OF SPDXRef-zephyr-deps
+Relationship: SPDXRef-mcuboot-deps DEPENDENCY_OF SPDXRef-zephyr-deps
+Relationship: SPDXRef-mipi-sys-t-deps DEPENDENCY_OF SPDXRef-zephyr-deps
+Relationship: SPDXRef-mldsa-native-deps DEPENDENCY_OF SPDXRef-zephyr-deps
+Relationship: SPDXRef-nanopb-deps DEPENDENCY_OF SPDXRef-zephyr-deps
+Relationship: SPDXRef-nrf-wifi-deps DEPENDENCY_OF SPDXRef-zephyr-deps
+Relationship: SPDXRef-open-amp-deps DEPENDENCY_OF SPDXRef-zephyr-deps
+Relationship: SPDXRef-openthread-deps DEPENDENCY_OF SPDXRef-zephyr-deps
+Relationship: SPDXRef-percepio-deps DEPENDENCY_OF SPDXRef-zephyr-deps
+Relationship: SPDXRef-picolibc-deps DEPENDENCY_OF SPDXRef-zephyr-deps
+Relationship: SPDXRef-psa-arch-tests-deps DEPENDENCY_OF SPDXRef-zephyr-deps
+Relationship: SPDXRef-segger-deps DEPENDENCY_OF SPDXRef-zephyr-deps
+Relationship: SPDXRef-tf-m-tests-deps DEPENDENCY_OF SPDXRef-zephyr-deps
+Relationship: SPDXRef-tf-psa-crypto-deps DEPENDENCY_OF SPDXRef-zephyr-deps
+Relationship: SPDXRef-trusted-firmware-a-deps DEPENDENCY_OF SPDXRef-zephyr-deps
+Relationship: SPDXRef-trusted-firmware-m-deps DEPENDENCY_OF SPDXRef-zephyr-deps
+Relationship: SPDXRef-uoscore-uedhoc-deps DEPENDENCY_OF SPDXRef-zephyr-deps
+Relationship: SPDXRef-zcbor-deps DEPENDENCY_OF SPDXRef-zephyr-deps
+Relationship: SPDXRef-nrf-hw-models-deps DEPENDENCY_OF SPDXRef-zephyr-deps
+
+##### Package: zephyr
+
+PackageName: zephyr
+SPDXID: SPDXRef-zephyr-deps
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: git+https://github.com/zephyrproject-rtos/zephyr@dccb09599635bdff17633fa7e9dab014b91dce90
+PackageVersion: 4.4.2
+PackageSupplier: Organization: zephyrproject
+ExternalRef: PACKAGE-MANAGER purl pkg:github/zephyrproject-rtos/zephyr@v4.4.2
+ExternalRef: SECURITY cpe23Type cpe:2.3:o:zephyrproject:zephyr:4.4.2:-:*:*:*:*:*:*
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+##### Package: acpica-deps
+
+PackageName: acpica-deps
+SPDXID: SPDXRef-acpica-deps
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+##### Package: cmsis-deps
+
+PackageName: cmsis-deps
+SPDXID: SPDXRef-cmsis-deps
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+##### Package: cmsis-dsp-deps
+
+PackageName: cmsis-dsp-deps
+SPDXID: SPDXRef-cmsis-dsp-deps
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+##### Package: cmsis-nn-deps
+
+PackageName: cmsis-nn-deps
+SPDXID: SPDXRef-cmsis-nn-deps
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+##### Package: cmsis-6-deps
+
+PackageName: cmsis_6-deps
+SPDXID: SPDXRef-cmsis-6-deps
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+##### Package: dhara-deps
+
+PackageName: dhara-deps
+SPDXID: SPDXRef-dhara-deps
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+##### Package: fatfs-deps
+
+PackageName: fatfs-deps
+SPDXID: SPDXRef-fatfs-deps
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+##### Package: adi-deps
+
+PackageName: adi-deps
+SPDXID: SPDXRef-adi-deps
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+##### Package: hal-afbr-deps
+
+PackageName: hal_afbr-deps
+SPDXID: SPDXRef-hal-afbr-deps
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+##### Package: hal-ambiq-deps
+
+PackageName: hal_ambiq-deps
+SPDXID: SPDXRef-hal-ambiq-deps
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+##### Package: atmel-deps
+
+PackageName: atmel-deps
+SPDXID: SPDXRef-atmel-deps
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+##### Package: hal-bouffalolab-deps
+
+PackageName: hal_bouffalolab-deps
+SPDXID: SPDXRef-hal-bouffalolab-deps
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+##### Package: hal-espressif-deps
+
+PackageName: hal_espressif-deps
+SPDXID: SPDXRef-hal-espressif-deps
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+##### Package: hal-ethos-u-deps
+
+PackageName: hal_ethos_u-deps
+SPDXID: SPDXRef-hal-ethos-u-deps
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+##### Package: hal-gigadevice-deps
+
+PackageName: hal_gigadevice-deps
+SPDXID: SPDXRef-hal-gigadevice-deps
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+##### Package: hal-infineon-deps
+
+PackageName: hal_infineon-deps
+SPDXID: SPDXRef-hal-infineon-deps
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+##### Package: hal-intel-deps
+
+PackageName: hal_intel-deps
+SPDXID: SPDXRef-hal-intel-deps
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+##### Package: microchip-deps
+
+PackageName: microchip-deps
+SPDXID: SPDXRef-microchip-deps
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+##### Package: hal-nordic-deps
+
+PackageName: hal_nordic-deps
+SPDXID: SPDXRef-hal-nordic-deps
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+##### Package: nuvoton-deps
+
+PackageName: nuvoton-deps
+SPDXID: SPDXRef-nuvoton-deps
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+##### Package: hal-nxp-deps
+
+PackageName: hal_nxp-deps
+SPDXID: SPDXRef-hal-nxp-deps
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+##### Package: openisa-deps
+
+PackageName: openisa-deps
+SPDXID: SPDXRef-openisa-deps
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+##### Package: quicklogic-deps
+
+PackageName: quicklogic-deps
+SPDXID: SPDXRef-quicklogic-deps
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+##### Package: hal-realtek-deps
+
+PackageName: hal_realtek-deps
+SPDXID: SPDXRef-hal-realtek-deps
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+##### Package: hal-renesas-deps
+
+PackageName: hal_renesas-deps
+SPDXID: SPDXRef-hal-renesas-deps
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+##### Package: hal-rpi-pico-deps
+
+PackageName: hal_rpi_pico-deps
+SPDXID: SPDXRef-hal-rpi-pico-deps
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+##### Package: hal-sifli-deps
+
+PackageName: hal_sifli-deps
+SPDXID: SPDXRef-hal-sifli-deps
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+##### Package: hal-silabs-deps
+
+PackageName: hal_silabs-deps
+SPDXID: SPDXRef-hal-silabs-deps
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+##### Package: hal-st-deps
+
+PackageName: hal_st-deps
+SPDXID: SPDXRef-hal-st-deps
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+##### Package: hal-stm32-deps
+
+PackageName: hal_stm32-deps
+SPDXID: SPDXRef-hal-stm32-deps
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+##### Package: hal-tdk-deps
+
+PackageName: hal_tdk-deps
+SPDXID: SPDXRef-hal-tdk-deps
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+##### Package: hal-telink-deps
+
+PackageName: hal_telink-deps
+SPDXID: SPDXRef-hal-telink-deps
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+##### Package: ti-deps
+
+PackageName: ti-deps
+SPDXID: SPDXRef-ti-deps
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+##### Package: hal-wch-deps
+
+PackageName: hal_wch-deps
+SPDXID: SPDXRef-hal-wch-deps
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+##### Package: hal-wurthelektronik-deps
+
+PackageName: hal_wurthelektronik-deps
+SPDXID: SPDXRef-hal-wurthelektronik-deps
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+##### Package: xtensa-deps
+
+PackageName: xtensa-deps
+SPDXID: SPDXRef-xtensa-deps
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+##### Package: hostapd
+
+PackageName: hostapd
+SPDXID: SPDXRef-hostap-deps
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+PackageVersion: 2.11
+PackageSupplier: Organization: w1.fi
+ExternalRef: SECURITY cpe23Type cpe:2.3:a:w1.fi:hostapd:2.11:*:*:*:*:*:*:*
+ExternalRef: PACKAGE-MANAGER purl pkg:generic/hostap@hostap_2_11?vcs_url=git://w1.fi/hostap.git
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+##### Package: liblc3-deps
+
+PackageName: liblc3-deps
+SPDXID: SPDXRef-liblc3-deps
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+##### Package: libmctp-deps
+
+PackageName: libmctp-deps
+SPDXID: SPDXRef-libmctp-deps
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+##### Package: libmetal-deps
+
+PackageName: libmetal-deps
+SPDXID: SPDXRef-libmetal-deps
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+##### Package: libsbc-deps
+
+PackageName: libsbc-deps
+SPDXID: SPDXRef-libsbc-deps
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+##### Package: littlefs-deps
+
+PackageName: littlefs-deps
+SPDXID: SPDXRef-littlefs-deps
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+##### Package: lora-basics-modem-deps
+
+PackageName: lora-basics-modem-deps
+SPDXID: SPDXRef-lora-basics-modem-deps
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+##### Package: loramac-node-deps
+
+PackageName: loramac-node-deps
+SPDXID: SPDXRef-loramac-node-deps
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+##### Package: lvgl-deps
+
+PackageName: lvgl-deps
+SPDXID: SPDXRef-lvgl-deps
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+##### Package: mbed-tls
+
+PackageName: mbed_tls
+SPDXID: SPDXRef-mbedtls-deps
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+PackageVersion: 4.1.0
+PackageSupplier: Organization: arm
+ExternalRef: SECURITY cpe23Type cpe:2.3:a:arm:mbed_tls:4.1.0:*:*:*:*:*:*:*
+ExternalRef: PACKAGE-MANAGER purl pkg:github/Mbed-TLS/mbedtls@v4.1.0
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+##### Package: mbed-tls
+
+PackageName: mbed_tls
+SPDXID: SPDXRef-mbedtls-3.6-deps
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+PackageVersion: 3.6.6
+PackageSupplier: Organization: arm
+ExternalRef: SECURITY cpe23Type cpe:2.3:a:arm:mbed_tls:3.6.6:*:*:*:*:*:*:*
+ExternalRef: PACKAGE-MANAGER purl pkg:github/Mbed-TLS/mbedtls@v3.6.6
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+##### Package: mcuboot-deps
+
+PackageName: mcuboot-deps
+SPDXID: SPDXRef-mcuboot-deps
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+##### Package: mipi-sys-t-deps
+
+PackageName: mipi-sys-t-deps
+SPDXID: SPDXRef-mipi-sys-t-deps
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+##### Package: mldsa-native-deps
+
+PackageName: mldsa-native-deps
+SPDXID: SPDXRef-mldsa-native-deps
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+##### Package: nanopb
+
+PackageName: nanopb
+SPDXID: SPDXRef-nanopb-deps
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+PackageVersion: 1.0.0
+PackageSupplier: Organization: nanopb_project
+ExternalRef: SECURITY cpe23Type cpe:2.3:a:nanopb_project:nanopb:1.0.0:*:*:*:*:*:*:*
+ExternalRef: PACKAGE-MANAGER purl pkg:github/nanopb/nanopb@1.0.0
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+##### Package: nrf-wifi-deps
+
+PackageName: nrf_wifi-deps
+SPDXID: SPDXRef-nrf-wifi-deps
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+##### Package: open-amp-deps
+
+PackageName: open-amp-deps
+SPDXID: SPDXRef-open-amp-deps
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+##### Package: openthread-deps
+
+PackageName: openthread-deps
+SPDXID: SPDXRef-openthread-deps
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+##### Package: percepio-deps
+
+PackageName: percepio-deps
+SPDXID: SPDXRef-percepio-deps
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+##### Package: picolibc-deps
+
+PackageName: picolibc-deps
+SPDXID: SPDXRef-picolibc-deps
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+##### Package: psa-arch-tests-deps
+
+PackageName: psa-arch-tests-deps
+SPDXID: SPDXRef-psa-arch-tests-deps
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+##### Package: segger-deps
+
+PackageName: segger-deps
+SPDXID: SPDXRef-segger-deps
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+##### Package: tf-m-tests-deps
+
+PackageName: tf-m-tests-deps
+SPDXID: SPDXRef-tf-m-tests-deps
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+##### Package: tf-psa-crypto
+
+PackageName: tf-psa-crypto
+SPDXID: SPDXRef-tf-psa-crypto-deps
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+PackageVersion: 1.1.0
+PackageSupplier: Organization: arm
+ExternalRef: SECURITY cpe23Type cpe:2.3:a:arm:tf-psa-crypto:1.1.0:*:*:*:*:*:*:*
+ExternalRef: PACKAGE-MANAGER purl pkg:github/Mbed-TLS/TF-PSA-Crypto@v1.1.0
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+##### Package: trusted-firmware-a-deps
+
+PackageName: trusted-firmware-a-deps
+SPDXID: SPDXRef-trusted-firmware-a-deps
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+##### Package: trusted-firmware-m
+
+PackageName: trusted_firmware-m
+SPDXID: SPDXRef-trusted-firmware-m-deps
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+PackageVersion: 2.2.2
+PackageSupplier: Organization: arm
+ExternalRef: SECURITY cpe23Type cpe:2.3:o:arm:trusted_firmware-m:2.2.2:-:*:*:*:*:*:*
+ExternalRef: PACKAGE-MANAGER purl pkg:generic/trusted-firmware-m@TF-Mv2.2.2?vcs_url=git%2Bhttps://review.trustedfirmware.org/TF-M/trusted-firmware-m
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+##### Package: uoscore-uedhoc-deps
+
+PackageName: uoscore-uedhoc-deps
+SPDXID: SPDXRef-uoscore-uedhoc-deps
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+##### Package: zcbor-deps
+
+PackageName: zcbor-deps
+SPDXID: SPDXRef-zcbor-deps
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+##### Package: nrf-hw-models-deps
+
+PackageName: nrf_hw_models-deps
+SPDXID: SPDXRef-nrf-hw-models-deps
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+

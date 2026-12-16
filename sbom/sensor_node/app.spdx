@@ -1,0 +1,63 @@
+SPDXVersion: SPDX-2.3
+DataLicense: CC0-1.0
+SPDXID: SPDXRef-DOCUMENT
+DocumentName: app-sources
+DocumentNamespace: http://spdx.org/spdxdocs/zephyr-0916ccb1-dfe5-49ba-bce6-64081bbe1ccf/app
+Creator: Tool: Zephyr SPDX builder
+Created: 2026-12-16T21:58:52Z
+
+Relationship: SPDXRef-DOCUMENT DESCRIBES SPDXRef-app-sources
+
+##### Package: app-sources
+
+PackageName: app-sources
+SPDXID: SPDXRef-app-sources
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PrimaryPackagePurpose: SOURCE
+PackageDownloadLocation: NOASSERTION
+PackageLicenseInfoFromFiles: NOASSERTION
+FilesAnalyzed: true
+PackageVerificationCode: ea9b74df20cb065aec0a00b1a284f7a6f6f2fc2a
+
+FileName: ./src/main.c
+SPDXID: SPDXRef-File-main.c
+FileChecksum: SHA1: 7062b8beba1aad9b9fdd73416d939fff3f68566b
+FileChecksum: SHA256: 3c98df5e3c708366ba89d73e8496a482815d12c916c3e3e9c2bb0ffb797e381a
+LicenseConcluded: NOASSERTION
+LicenseInfoInFile: NONE
+FileCopyrightText: NOASSERTION
+
+FileName: ./src/mqtt_node.c
+SPDXID: SPDXRef-File-mqtt-node.c
+FileChecksum: SHA1: abd2849742731eeaebd93b89d369e26794bcd8ae
+FileChecksum: SHA256: c2082a6af0068c084718c34266803a349256a0ad4ce1bccd9d7164144e89d53b
+LicenseConcluded: NOASSERTION
+LicenseInfoInFile: NONE
+FileCopyrightText: NOASSERTION
+
+FileName: ./src/pir.c
+SPDXID: SPDXRef-File-pir.c
+FileChecksum: SHA1: 7e23427a529460884c6e0ae9b721cbdd00aed505
+FileChecksum: SHA256: a946b67d0d012b4c2655370cc2df021c254e3cf8fdf5434d013ac9a401558323
+LicenseConcluded: NOASSERTION
+LicenseInfoInFile: NONE
+FileCopyrightText: NOASSERTION
+
+FileName: ./src/rate_sm.c
+SPDXID: SPDXRef-File-rate-sm.c
+FileChecksum: SHA1: 155f56a4151f454c47a12d8929e77a0911f258e1
+FileChecksum: SHA256: a1bb1da631686929609c1f12a21025381bbecd7b70453e8adfbef9db78836a59
+LicenseConcluded: NOASSERTION
+LicenseInfoInFile: NONE
+FileCopyrightText: NOASSERTION
+
+FileName: ./src/tof.c
+SPDXID: SPDXRef-File-tof.c
+FileChecksum: SHA1: 272832deb0e42ad8ec45fad02a9c5ef5af939cec
+FileChecksum: SHA256: e9a14afac6159c351a7766d08ac5f508921ec9fe4d04b246430c06b833b570eb
+LicenseConcluded: NOASSERTION
+LicenseInfoInFile: NONE
+FileCopyrightText: NOASSERTION
+

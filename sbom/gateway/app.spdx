@@ -1,0 +1,167 @@
+SPDXVersion: SPDX-2.3
+DataLicense: CC0-1.0
+SPDXID: SPDXRef-DOCUMENT
+DocumentName: app-sources
+DocumentNamespace: http://spdx.org/spdxdocs/zephyr-04422ebf-b203-4529-9bb9-a05901a31290/app
+Creator: Tool: Zephyr SPDX builder
+Created: 2026-12-16T21:57:40Z
+
+Relationship: SPDXRef-DOCUMENT DESCRIBES SPDXRef-app-sources
+
+##### Package: app-sources
+
+PackageName: app-sources
+SPDXID: SPDXRef-app-sources
+PackageLicenseConcluded: GPL-3.0-or-later
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PrimaryPackagePurpose: SOURCE
+PackageDownloadLocation: NOASSERTION
+PackageLicenseInfoFromFiles: GPL-3.0-or-later
+FilesAnalyzed: true
+PackageVerificationCode: 42c112e360a412acd2b06f4e760fe5b461caf9c2
+
+FileName: ./deps/wolfmqtt/src/mqtt_broker.c
+SPDXID: SPDXRef-File-mqtt-broker.c
+FileChecksum: SHA1: 6454aa9528886b6f1ddcee0aa22a5e1e39b2c3e0
+FileChecksum: SHA256: fc4de98429e5018b85c69042f2b137528097eab3367bcb0fcedda3b2fc5e743b
+LicenseConcluded: NOASSERTION
+LicenseInfoInFile: NONE
+FileCopyrightText: <text>
+ * Copyright (C) 2006-2026 wolfSSL Inc.
+</text>
+
+FileName: ./deps/wolfmqtt/src/mqtt_broker_persist.c
+SPDXID: SPDXRef-File-mqtt-broker-persist.c
+FileChecksum: SHA1: c5da20ab12c083a626f704bc6ee8acd695bf4bee
+FileChecksum: SHA256: 63a3a776041e209143c3d9a3fff092c3b4d1c18917054466e2dd84524d2e2619
+LicenseConcluded: NOASSERTION
+LicenseInfoInFile: NONE
+FileCopyrightText: <text>
+ * Copyright (C) 2006-2026 wolfSSL Inc.
+</text>
+
+FileName: ./deps/wolfmqtt/src/mqtt_broker_persist_posix.c
+SPDXID: SPDXRef-File-mqtt-broker-persist-posix.c
+FileChecksum: SHA1: 288120f880301a7b6b1b61fbde3352a8fc5d80ac
+FileChecksum: SHA256: 2a1adff284f45ee37945a5324a0daad4d507f46463cb8fae87118c8b9c73b323
+LicenseConcluded: NOASSERTION
+LicenseInfoInFile: NONE
+FileCopyrightText: <text>
+ * Copyright (C) 2006-2026 wolfSSL Inc.
+</text>
+
+FileName: ./deps/wolfmqtt/src/mqtt_client.c
+SPDXID: SPDXRef-File-mqtt-client.c
+FileChecksum: SHA1: 40c7619958f29799090250e97ed97f68da184793
+FileChecksum: SHA256: 5d44f98898bedfaf4f2fb972686c42a818897d9c77df64806a0c9fe5721c2827
+LicenseConcluded: NOASSERTION
+LicenseInfoInFile: NONE
+FileCopyrightText: <text>
+ * Copyright (C) 2006-2026 wolfSSL Inc.
+</text>
+
+FileName: ./deps/wolfmqtt/src/mqtt_packet.c
+SPDXID: SPDXRef-File-mqtt-packet.c
+FileChecksum: SHA1: 761654bc4f4f8997502d7d2c4e9387fb342b9e7c
+FileChecksum: SHA256: 5ebf76b71fa702ac5fd9681edd4f48d87993de7123ef917414b44832376fb220
+LicenseConcluded: NOASSERTION
+LicenseInfoInFile: NONE
+FileCopyrightText: <text>
+ * Copyright (C) 2006-2026 wolfSSL Inc.
+</text>
+
+FileName: ./deps/wolfmqtt/src/mqtt_sn_client.c
+SPDXID: SPDXRef-File-mqtt-sn-client.c
+FileChecksum: SHA1: 227cef272eeb02416d670d8224ec88b7af5262b9
+FileChecksum: SHA256: c207f5c2a3e36f02f63a427d238602f2423a3499d4d279af9d87d1501849bccd
+LicenseConcluded: NOASSERTION
+LicenseInfoInFile: NONE
+FileCopyrightText: <text>
+ * Copyright (C) 2006-2026 wolfSSL Inc.
+</text>
+
+FileName: ./deps/wolfmqtt/src/mqtt_sn_packet.c
+SPDXID: SPDXRef-File-mqtt-sn-packet.c
+FileChecksum: SHA1: af82fb8562ff5756afde540d29de4842e06c170a
+FileChecksum: SHA256: a1a819eb8514f7cfc82c77f08ce24d9f74bd177fc11765e4d4a102d9e184bf0b
+LicenseConcluded: NOASSERTION
+LicenseInfoInFile: NONE
+FileCopyrightText: <text>
+ * Copyright (C) 2006-2026 wolfSSL Inc.
+</text>
+
+FileName: ./deps/wolfmqtt/src/mqtt_socket.c
+SPDXID: SPDXRef-File-mqtt-socket.c
+FileChecksum: SHA1: 095f678319755efbacd188d0342066bbc14ef4b6
+FileChecksum: SHA256: 5664379d5e687ef1f99c0b05afc79a808ef011d5998ec59c7153e01f5f2df7e5
+LicenseConcluded: NOASSERTION
+LicenseInfoInFile: NONE
+FileCopyrightText: <text>
+ * Copyright (C) 2006-2026 wolfSSL Inc.
+</text>
+
+FileName: ./src/broker_net.c
+SPDXID: SPDXRef-File-broker-net.c
+FileChecksum: SHA1: 963e98548e8e040d7c29e1359e9df32a5d529959
+FileChecksum: SHA256: fd88c3f65fc5d0683910c6d7ee639c49f35c0f9e7e4ebe3c83ec493ba997fa1a
+LicenseConcluded: GPL-3.0-or-later
+LicenseInfoInFile: GPL-3.0-or-later
+FileCopyrightText: NOASSERTION
+
+FileName: ./src/client_net.c
+SPDXID: SPDXRef-File-client-net.c
+FileChecksum: SHA1: 8b5aca1c1bf74b47b90f7c5d3b2a44eb66b1bc6b
+FileChecksum: SHA256: c9b44b6b62f458cba3940f622cf598557c9028cb2a731807e5a78c2d9bea7a53
+LicenseConcluded: GPL-3.0-or-later
+LicenseInfoInFile: GPL-3.0-or-later
+FileCopyrightText: NOASSERTION
+
+FileName: ./src/control.c
+SPDXID: SPDXRef-File-control.c
+FileChecksum: SHA1: cf7bdd8b9c3044f29edfc596f957f0a7fa77258b
+FileChecksum: SHA256: 318d2d8101bca4a1f33d39d151251ebfd7fcdd0634c19e3db9f8c7e55eb7fc30
+LicenseConcluded: GPL-3.0-or-later
+LicenseInfoInFile: GPL-3.0-or-later
+FileCopyrightText: NOASSERTION
+
+FileName: ./src/led.c
+SPDXID: SPDXRef-File-led.c
+FileChecksum: SHA1: 859ce9f2e05283e868fd2b666a1134a9802342fd
+FileChecksum: SHA256: c01fc6cb3f7445f2f575137ae1e7c6d1248e290e5de5158a178ce0041dd2a895
+LicenseConcluded: GPL-3.0-or-later
+LicenseInfoInFile: GPL-3.0-or-later
+FileCopyrightText: NOASSERTION
+
+FileName: ./src/local_client.c
+SPDXID: SPDXRef-File-local-client.c
+FileChecksum: SHA1: 94c16715fa1cd9cfbfa0d99242bca51fb723c848
+FileChecksum: SHA256: 3fd5c98f6477454b21bf2dd92dc859c4923ee1b807b226a230f28b4763e0c640
+LicenseConcluded: GPL-3.0-or-later
+LicenseInfoInFile: GPL-3.0-or-later
+FileCopyrightText: NOASSERTION
+
+FileName: ./src/main.c
+SPDXID: SPDXRef-File-main.c
+FileChecksum: SHA1: 54d9d15405c34768d49ce62779c7138711cb0574
+FileChecksum: SHA256: 77d4ea7d55fa07c460795d8ca6a2f77a267607097e20524e17bd0133c82866d3
+LicenseConcluded: GPL-3.0-or-later
+LicenseInfoInFile: GPL-3.0-or-later
+FileCopyrightText: NOASSERTION
+
+FileName: ./src/uplink.c
+SPDXID: SPDXRef-File-uplink.c
+FileChecksum: SHA1: 2d33d97e29c21bf604611f7fa4837996f879399a
+FileChecksum: SHA256: 0ef6f9fd2f7623c1f9ebed6e35d150e95fdbc288a2cc6862087c9a7cf05f70e5
+LicenseConcluded: GPL-3.0-or-later
+LicenseInfoInFile: GPL-3.0-or-later
+FileCopyrightText: NOASSERTION
+
+FileName: ./src/wifi.c
+SPDXID: SPDXRef-File-wifi.c
+FileChecksum: SHA1: eb748c0e7dad1596275ade66d3afbf74b6ad261f
+FileChecksum: SHA256: 48cedb0d3699a2f37e1a8875f8dbbd281e3df380e685c6b45bb019cb4a815e22
+LicenseConcluded: GPL-3.0-or-later
+LicenseInfoInFile: GPL-3.0-or-later
+FileCopyrightText: NOASSERTION
+
