@@ -1,0 +1,11 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+/*
+ * Second Wi-Fi node so the ESP32-S3 driver exposes an AP interface next
+ * to the STA one (the board already enables &wifi) - needed for AP+STA.
+ */
+/ {
+	wifi_ap: wifi_ap {
+		compatible = "espressif,esp32-wifi";
+		status = "okay";
+	};
+};

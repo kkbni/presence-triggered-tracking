@@ -1,0 +1,23 @@
+menu "Sensor node"
+
+config APP_NODE_ID
+	string "Node ID (MQTT client ID and topic segment)"
+	default "fire1"
+
+config APP_BROKER_HOST
+	string "Gateway broker IPv4 address"
+	default "192.168.4.1"
+
+config APP_BROKER_PORT
+	int "Gateway broker port"
+	default 1883
+	range 1 65535
+
+config APP_PUBLISH_INTERVAL_MS
+	int "Test counter publish interval (ms)"
+	default 1000
+	range 100 60000
+
+endmenu
+
+source "Kconfig.zephyr"

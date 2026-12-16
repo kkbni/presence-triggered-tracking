@@ -13,7 +13,8 @@ if(NOT EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/deps/wolfmqtt)
 endif()
 list(APPEND ZEPHYR_EXTRA_MODULES ${CMAKE_CURRENT_SOURCE_DIR}/deps/wolfmqtt)
 
-set(DTC_OVERLAY_FILE ${CMAKE_CURRENT_SOURCE_DIR}/boards/m5stack_fire_esp32_procpu.overlay)
+# boards/<board>.overlay is picked up automatically for whichever board
+# is built (XIAO ESP32S3 = the real gateway, FIRE = fallback)
 
 find_package(Zephyr REQUIRED HINTS $ENV{ZEPHYR_BASE})
 project(gateway)

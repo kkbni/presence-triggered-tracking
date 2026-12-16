@@ -9,6 +9,7 @@
 #include <zephyr/net/net_mgmt.h>
 #include <zephyr/net/net_event.h>
 #include <zephyr/net/wifi_mgmt.h>
+#include <zephyr/drivers/hwinfo.h>
 #include <zephyr/logging/log.h>
 
 #include "broker_net.h"
@@ -22,6 +23,30 @@ static MqttBrokerNet net;
 
 static struct net_mgmt_event_callback wifi_cb;
 static struct net_mgmt_event_callback ipv4_cb;
+
+// printed a few seconds after boot - on the XIAO the USB console only
+// comes back once the host has re-attached after a reset
+static void reset_cause_work_handler(struct k_work *work)
+{
+	ARG_UNUSED(work);
+
+	uint32_t cause;
+
+	if( hwinfo_get_reset_cause(&cause) != 0 ) {
+		LOG_WRN("Reset cause unknown");
+		return;
+	}
+
+	if( cause & RESET_BROWNOUT ) LOG_WRN("Last reset: brownout (supply voltage dipped)");
+	else if( cause & RESET_WATCHDOG ) LOG_WRN("Last reset: watchdog");
+	else if( cause & RESET_CPU_LOCKUP ) LOG_WRN("Last reset: CPU lockup");
+	else if( cause & RESET_SOFTWARE ) LOG_WRN("Last reset: software (crash or reboot)");
+	else if( cause & RESET_PIN ) LOG_INF("Last reset: reset button / USB");
+	else if( cause & RESET_POR ) LOG_INF("Last reset: power on");
+	// e.g. a reset over USB by the flasher - not a crash, watchdog or brownout
+	else LOG_INF("Last reset: normal (cause 0x%x)", cause);
+}
+static K_WORK_DELAYABLE_DEFINE(reset_cause_work, reset_cause_work_handler);
 
 static void event_handler(struct net_mgmt_event_callback *cb, uint64_t mgmt_event,
 			   struct net_if *iface)
@@ -61,6 +86,8 @@ int main(void)
 	 * unconditional: the sensor-facing network and the broker on it
 	 * must come up with no dependency on the uplink even existing.
 	 */
+	k_work_schedule(&reset_cause_work, K_SECONDS(3));
+
 	rc = wifi_ap_enable();
 	if( rc != 0 ) {
 		LOG_ERR("Wi-Fi AP enable failed: %d", rc);
