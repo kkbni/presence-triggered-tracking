@@ -33,8 +33,7 @@ static void publish(bool motion)
 	if( rc ) LOG_ERR("pir_chan publish failed: %d", rc);
 }
 
-// re-reads the pin - an edge without a real level change
-// (GPIO36 glitches while Wi-Fi is on) is ignored
+// re-reads the pin to ignore glitch edges (GPIO36 with Wi-Fi on)
 static void edge_work_handler(struct k_work *work)
 {
 	ARG_UNUSED(work);
@@ -60,7 +59,7 @@ static void heartbeat_work_handler(struct k_work *work)
 }
 static K_WORK_DELAYABLE_DEFINE(heartbeat_work, heartbeat_work_handler);
 
-// ISR - can't block or publish, just hand off to the workqueue
+// ISR, so it only hands off to the workqueue
 static void pir_isr(
 	const struct device *port,
 	struct gpio_callback *cb,
@@ -103,7 +102,7 @@ int pir_init(void)
 
 	last_motion = (gpio_pin_get_dt(&pir) == 1);
 
-	// first heartbeat right away = the initial state
+	// the first heartbeat sends the initial state
 	k_work_schedule(&heartbeat_work, K_NO_WAIT);
 
 	LOG_INF("PIR ready on GPIO36");

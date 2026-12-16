@@ -36,15 +36,12 @@ static struct mqtt_client client;
 static struct sockaddr_storage broker;
 static uint16_t msg_id;
 
-// set and cleared by the event handler, which runs inside mqtt_input()
-// on this same thread - no locking needed
+// only touched in this thread (the event handler runs inside mqtt_input)
 static bool connected;
 
 static K_SEM_DEFINE(net_ready, 0, 1);
 
-// sensor readings waiting to be published
-// disabled while offline,
-// so they don't pile up and block the sensors once the buffers run out
+// readings waiting to be published, disabled while offline so they don't pile up
 ZBUS_MSG_SUBSCRIBER_DEFINE_WITH_ENABLE(mqtt_sub, false);
 ZBUS_CHAN_ADD_OBS(pir_chan, mqtt_sub, 3);
 ZBUS_CHAN_ADD_OBS(tof_chan, mqtt_sub, 3);
@@ -175,7 +172,7 @@ static const struct json_obj_descr cmd_descr[] = {
 	JSON_OBJ_DESCR_PRIM(struct cmd_json, period_ms, JSON_TOK_NUMBER),
 };
 
-// reads the whole payload - left unread, it would garble the next packet
+// reads the whole payload, a partly read one garbles the next packet
 static int read_payload(struct mqtt_client *c, size_t len, char *buf, size_t size)
 {
 	if( len >= size ) {
@@ -200,7 +197,7 @@ static void handle_command(char *payload, size_t len)
 {
 	struct cmd_json cmd = {0};
 
-	// returns a bitmask of the fields found - both are required
+	// returns a bitmask of the fields found, both are needed
 	int64_t found = json_obj_parse(payload, len, cmd_descr, ARRAY_SIZE(cmd_descr), &cmd);
 
 	if( found != BIT_MASK(ARRAY_SIZE(cmd_descr)) ) {
@@ -306,7 +303,7 @@ static void client_init(void)
 	client.tx_buf = tx_buffer;
 	client.tx_buf_size = sizeof(tx_buffer);
 	client.transport.type = MQTT_TRANSPORT_NON_SECURE;
-	// no old session on the broker - stale queued commands are never replayed
+	// no stored session, so old commands aren't replayed after a reconnect
 	client.clean_session = 1;
 }
 

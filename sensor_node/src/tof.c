@@ -25,7 +25,7 @@ static const struct device *const tof = DEVICE_DT_GET(DT_NODELABEL(tof));
 static K_SEM_DEFINE(tof_sem, 0, 1);
 static atomic_t period_ms = ATOMIC_INIT(CONFIG_APP_TOF_PERIOD_IDLE_MS);
 
-// ISR context - only wakes the thread, the I2C read blocks
+// ISR, so it only wakes the thread that does the I2C read
 static void tof_timer_handler(struct k_timer *timer)
 {
 	ARG_UNUSED(timer);

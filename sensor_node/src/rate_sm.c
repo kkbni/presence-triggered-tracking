@@ -24,7 +24,7 @@ ZBUS_CHAN_DEFINE(rate_ack_chan,
 	ZBUS_MSG_INIT(0)
 );
 
-// every command, in order - a plain subscriber could skip one
+// gets every command in order, a plain subscriber could skip one
 ZBUS_MSG_SUBSCRIBER_DEFINE(rate_sub);
 ZBUS_CHAN_ADD_OBS(rate_cmd_chan, rate_sub, 3);
 
@@ -83,7 +83,7 @@ static enum smf_state_result modified_run(void *obj)
 
 	if( s->cmd.period_ms == CONFIG_APP_TOF_PERIOD_IDLE_MS )
 		smf_set_state(SMF_CTX(s), &rate_states[NORMAL_RATE]);
-	// a different fast period - re-enter, so the entry action applies it
+	// another fast period, re-enter so the entry action applies it
 	else if( s->cmd.period_ms != s->period_ms )
 		smf_set_state(SMF_CTX(s), &rate_states[MODIFIED_RATE]);
 
@@ -129,10 +129,10 @@ static void rate_thread(void *p1, void *p2, void *p3)
 	{
 		LOG_INF("Command %u: period %u ms", sm.cmd.id, sm.cmd.period_ms);
 
-		// the current state's run action decides - it may switch state
+		// the current state's run action decides, it may switch state
 		smf_run_state(SMF_CTX(&sm));
 
-		// every command is confirmed, also one that changed nothing (a retry)
+		// every command is confirmed, even a retry that changed nothing
 		send_ack();
 	}
 }

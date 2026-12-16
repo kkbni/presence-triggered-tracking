@@ -57,7 +57,7 @@ static void event_handler(
 
 int main(void)
 {
-	// sensors first - they work with or without Wi-Fi
+	// sensors first, they work with or without Wi-Fi
 	if( pir_init() ) LOG_ERR("PIR init failed");
 	if( tof_init() ) LOG_ERR("ToF init failed - PIR keeps running");
 
