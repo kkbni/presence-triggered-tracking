@@ -17,4 +17,4 @@ build_sbom() {
 }
 
 build_sbom gateway xiao_esp32s3/esp32s3/procpu build/gateway-sbom
-build_sbom sensor_node m5stack_fire/esp32/procpu build/node-sbom
+build_sbom sensor-node m5stack_fire/esp32/procpu build/node-sbom
