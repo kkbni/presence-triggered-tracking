@@ -18,6 +18,16 @@ config APP_PUBLISH_INTERVAL_MS
 	default 1000
 	range 100 60000
 
+config APP_TOF_PERIOD_IDLE_MS
+	int "ToF sampling period with nobody around (ms)"
+	default 5000
+	range 50 60000
+
+config APP_PIR_HEARTBEAT_S
+	int "PIR state re-sent every N seconds even without a change"
+	default 5
+	range 1 3600
+
 endmenu
 
 source "Kconfig.zephyr"

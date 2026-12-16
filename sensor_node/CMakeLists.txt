@@ -6,4 +6,6 @@ project(sensor_node)
 target_sources(app PRIVATE
 	src/main.c
 	src/mqtt_node.c
+	src/pir.c
+	src/tof.c
 )

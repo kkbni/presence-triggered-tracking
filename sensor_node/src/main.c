@@ -5,8 +5,10 @@
 #include <zephyr/net/wifi_mgmt.h>
 #include <zephyr/net/wifi_credentials.h>
 #include <zephyr/logging/log.h>
+#include <zephyr/zbus/zbus.h>
 
 #include "mqtt_node.h"
+#include "sensors.h"
 
 LOG_MODULE_REGISTER(main);
 
@@ -52,10 +54,57 @@ static void event_handler(
 	}
 }
 
+// -------- SENSOR LOG --------
+
+ZBUS_MSG_SUBSCRIBER_DEFINE(sensor_log_sub);
+ZBUS_CHAN_ADD_OBS(pir_chan, sensor_log_sub, 3);
+ZBUS_CHAN_ADD_OBS(tof_chan, sensor_log_sub, 3);
+
+static void sensor_log_thread(void *p1, void *p2, void *p3)
+{
+	ARG_UNUSED(p1);
+	ARG_UNUSED(p2);
+	ARG_UNUSED(p3);
+
+	const struct zbus_channel *chan;
+	// big enough for a message from either channel
+	union {
+		struct pir_msg pir;
+		struct tof_msg tof;
+	} msg;
+
+	while( !zbus_sub_wait_msg(&sensor_log_sub, &chan, &msg, K_FOREVER) )
+	{
+		if( chan == &pir_chan ) {
+			LOG_INF("pir: %s", msg.pir.motion ? "MOTION" : "clear");
+		} else if( chan == &tof_chan ) {
+			if( msg.tof.valid )
+				LOG_INF("tof: %4u mm (period %u ms)", msg.tof.mm, msg.tof.period_ms);
+			else
+				LOG_INF("tof: out of range (period %u ms)", msg.tof.period_ms);
+		}
+	}
+}
+
+#define SENSOR_LOG_STACK_SIZE 1024
+#define SENSOR_LOG_PRIORITY 7
+
+K_THREAD_DEFINE(
+	sensor_log_tid,
+	SENSOR_LOG_STACK_SIZE,
+	sensor_log_thread,
+	NULL, NULL, NULL,
+	SENSOR_LOG_PRIORITY, 0, 0
+);
+
 // -------- -------- -------- -------- --------
 
 int main(void)
 {
+	// sensors first - they work with or without Wi-Fi
+	if( pir_init() ) LOG_ERR("PIR init failed");
+	if( tof_init() ) LOG_ERR("ToF init failed - PIR keeps running");
+
 	struct net_if *iface = net_if_get_wifi_sta();
 
 	if( iface == NULL ) {
