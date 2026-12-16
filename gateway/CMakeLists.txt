@@ -25,7 +25,8 @@ target_sources(app PRIVATE
 	src/main.c
 	src/wifi.c
 	src/broker_net.c
-	src/uplink.c
+	src/local_client.c
+	src/control.c
 	src/client_net.c
 )
 target_include_directories(app PRIVATE src)

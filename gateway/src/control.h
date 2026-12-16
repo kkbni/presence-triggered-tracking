@@ -1,0 +1,32 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+#ifndef CONTROL_H
+#define CONTROL_H
+
+#include <stdbool.h>
+#include <stdint.h>
+#include <zephyr/zbus/zbus.h>
+
+// node -> gateway, parsed from tracking/<node>/pir
+struct pir_msg {
+	bool motion;
+};
+
+ZBUS_CHAN_DECLARE(pir_chan);
+
+// node -> gateway, parsed from tracking/<node>/ack/tof_period
+struct rate_ack {
+	uint32_t id;
+	uint32_t period_ms;
+};
+
+ZBUS_CHAN_DECLARE(ack_chan);
+
+// gateway -> node, sent on tracking/<node>/cmd/tof_period
+struct rate_cmd {
+	uint32_t id;
+	uint32_t period_ms;
+};
+
+ZBUS_CHAN_DECLARE(cmd_chan);
+
+#endif

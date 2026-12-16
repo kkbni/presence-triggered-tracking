@@ -2,7 +2,7 @@
 /*
  * Gateway: hosts the sensor node's Wi-Fi network (AP), joins an
  * internet-connected one (STA), and is both an MQTT broker (for the
- * sensor) and an MQTT client (its own uplink thread, src/uplink.c).
+ * sensor) and an MQTT client (its own local client thread, src/local_client.c).
  */
 #include <zephyr/kernel.h>
 #include <zephyr/net/net_if.h>
@@ -14,7 +14,7 @@
 
 #include "broker_net.h"
 #include "wifi.h"
-#include "uplink.h"
+#include "local_client.h"
 
 LOG_MODULE_REGISTER(main);
 
@@ -100,8 +100,8 @@ int main(void)
 	 */
 	wifi_sta_connect();
 
-	/* uplink_thread (src/uplink.c) is already running by now via its
-	 * own K_THREAD_DEFINE, independently of everything here.
+	/* the local client (src/local_client.c) is already running by now via
+	 * its own K_THREAD_DEFINE, independently of everything here.
 	 */
 
 	broker_net_init(&net);

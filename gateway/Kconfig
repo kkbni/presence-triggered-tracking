@@ -15,7 +15,40 @@ config APP_AP_IP_ADDRESS
 	default "192.168.4.1"
 	depends on WIFI
 
-config APP_UPLINK_TOPIC_FILTER
-	string "Topic filter the gateway's internal client subscribes to, on its own broker"
+config APP_LOCAL_TOPIC_FILTER
+	string "Topic filter the gateway's local client subscribes to, on its own broker"
 	default "tracking/#"
 	depends on WOLFMQTT
+
+menu "Control logic (PIR -> ToF period)"
+
+config APP_NODE_ID
+	string "ID of the sensor node to control (topic segment)"
+	default "fire1"
+
+config APP_TOF_PERIOD_IDLE_MS
+	int "ToF period with nobody around (ms) - must match the node's"
+	default 5000
+	range 50 60000
+
+config APP_TOF_PERIOD_ACTIVE_MS
+	int "ToF period while there is motion (ms)"
+	default 100
+	range 50 60000
+
+config APP_HOLD_TIME_S
+	int "Seconds without motion before switching back to the idle period"
+	default 5
+	range 0 3600
+
+config APP_CMD_ACK_TIMEOUT_MS
+	int "Resend a command if the node hasn't confirmed it within this time (ms)"
+	default 3000
+	range 100 60000
+
+config APP_CMD_MAX_RETRIES
+	int "Resends per command before giving up"
+	default 3
+	range 0 10
+
+endmenu
