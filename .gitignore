@@ -4,3 +4,8 @@ build-*/
 docs/
 
 *.md
+
+# monitoring stack
+infra/.env
+infra/data/
+influxdb_token*

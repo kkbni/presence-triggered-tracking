@@ -1,0 +1,80 @@
+# Grafana + InfluxDB 3 Core + Explorer
+# Grafana :3000, InfluxDB :8181, Explorer :8888. Data in ./data, secrets in ./.env
+
+name: monitoring
+
+services:
+  # One-shot helper: creates the persistent folders and sets their owners,
+  # so the stack starts on any fresh host without manual chown.
+  init:
+    image: busybox:stable
+    container_name: monitoring-init
+    user: root
+    restart: "no"
+    command:
+      - sh
+      - -c
+      - |
+        mkdir -p /data/grafana /data/influxdb /data/explorer
+        chown -R 472:0 /data/grafana
+        chown -R 1500:1500 /data/influxdb /data/explorer
+    volumes:
+      - ./data:/data
+
+  grafana:
+    image: grafana/grafana-oss:latest
+    container_name: grafana
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD}
+    networks:
+      - monitor
+    volumes:
+      - ./data/grafana:/var/lib/grafana
+    depends_on:
+      init:
+        condition: service_completed_successfully
+      influxdb:
+        condition: service_started
+
+  influxdb:
+    image: influxdb:3-core
+    container_name: influxdb
+    restart: unless-stopped
+    ports:
+      - "8181:8181"
+    command:
+      - influxdb3
+      - serve
+      - --node-id=node0
+      - --object-store=file
+      - --data-dir=/var/lib/influxdb3/data
+    networks:
+      - monitor
+    volumes:
+      - ./data/influxdb:/var/lib/influxdb3/data
+    depends_on:
+      init:
+        condition: service_completed_successfully
+
+  explorer:
+    image: influxdata/influxdb3-ui:latest
+    container_name: influxdb3-explorer
+    restart: unless-stopped
+    command: ["--mode=admin"]
+    ports:
+      - "8888:8080"
+    networks:
+      - monitor
+    volumes:
+      - ./data/explorer:/db
+    depends_on:
+      init:
+        condition: service_completed_successfully
+      influxdb:
+        condition: service_started
+
+networks:
+  monitor:
