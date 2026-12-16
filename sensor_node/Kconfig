@@ -18,6 +18,16 @@ config APP_TOF_PERIOD_IDLE_MS
 	default 5000
 	range 50 60000
 
+config APP_WIFI_RETRY_S
+	int "Seconds between attempts to rejoin the gateway's Wi-Fi"
+	default 5
+	range 1 300
+
+config APP_MQTT_RETRY_S
+	int "Seconds between attempts to reconnect to the gateway's broker"
+	default 2
+	range 1 300
+
 config APP_PIR_HEARTBEAT_S
 	int "PIR state re-sent every N seconds even without a change"
 	default 5

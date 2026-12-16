@@ -13,7 +13,7 @@ LOG_MODULE_REGISTER(main);
 
 // -------- WIFI CONNECTION MGMT --------
 
-#define WIFI_RETRY_DELAY K_SECONDS(5)
+#define WIFI_RETRY_DELAY K_SECONDS(CONFIG_APP_WIFI_RETRY_S)
 
 static struct net_mgmt_event_callback wifi_cb;
 static struct net_mgmt_event_callback ipv4_cb;
@@ -59,7 +59,7 @@ static void event_handler(
 		}
 	}
 	if( mgmt_event == NET_EVENT_WIFI_DISCONNECT_RESULT ) {
-		LOG_WRN("Wi-Fi disconnected, rejoining every 5 s");
+		LOG_WRN("Wi-Fi disconnected, rejoining every %d s", CONFIG_APP_WIFI_RETRY_S);
 		k_work_schedule(&wifi_retry_work, WIFI_RETRY_DELAY);
 	}
 	if( mgmt_event == NET_EVENT_IPV4_ADDR_ADD )

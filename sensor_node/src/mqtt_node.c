@@ -30,7 +30,7 @@ LOG_MODULE_REGISTER(mqtt_node);
 #define BUF_SIZE 256
 #define POLL_TIMEOUT_MS 20
 #define CONNACK_TIMEOUT_MS 5000
-#define RECONNECT_DELAY K_SECONDS(2)
+#define RECONNECT_DELAY K_SECONDS(CONFIG_APP_MQTT_RETRY_S)
 
 static uint8_t rx_buffer[BUF_SIZE];
 static uint8_t tx_buffer[BUF_SIZE];
@@ -430,7 +430,7 @@ static void mqtt_thread(void *p1, void *p2, void *p3)
 
 		if( connect_once() == 0 ) session();
 
-		LOG_WRN("Reconnecting in 2 s");
+		LOG_WRN("Reconnecting in %d s", CONFIG_APP_MQTT_RETRY_S);
 		k_sleep(RECONNECT_DELAY);
 	}
 }
