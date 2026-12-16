@@ -2,11 +2,11 @@
 /*
  * Uplink: writes every node message to InfluxDB on the laptop over HTTP.
  * About a second of data goes into one request, each line with its own
- * SNTP timestamp. Only the CONNECTED state forwards anything.
+ * timestamp. The clock comes from the date header of InfluxDB's answers,
+ * so the laptop doesn't need internet. Only CONNECTED forwards anything.
  */
 #include <zephyr/kernel.h>
 #include <zephyr/net/socket.h>
-#include <zephyr/net/sntp.h>
 #include <zephyr/net/http/client.h>
 #include <zephyr/settings/settings.h>
 #include <zephyr/shell/shell.h>
@@ -17,6 +17,7 @@
 
 #include <stdio.h>
 #include <string.h>
+#include <strings.h>
 
 #include "control.h"
 #include "uplink.h"
@@ -30,7 +31,6 @@ LOG_MODULE_REGISTER(uplink);
 #define TOKEN_KEY "uplink/token"
 #define TOKEN_MAX 128
 #define HTTP_TIMEOUT_MS 3000
-#define SNTP_TIMEOUT_MS 3000
 #define RETRY_DELAY K_SECONDS(CONFIG_APP_UPLINK_RETRY_S)
 #define STA_RETRY_DELAY K_SECONDS(CONFIG_APP_STA_RETRY_S)
 #define BODY_SIZE 1024
@@ -93,26 +93,67 @@ static int token_load_cb(
 // -------- CLOCK --------
 
 static int64_t clock_offset_ms; // epoch ms = uptime ms + offset
-static atomic_t clock_synced;
 
-static int sync_clock(void)
+// the date header of the last response, e.g. "Wed, 16 Dec 2026 22:56:44 GMT"
+static char date[32];
+static size_t date_len;
+static bool in_date;
+
+static int on_header_field(struct http_parser *parser, const char *at, size_t length)
 {
-	struct sntp_time t;
-	int rc = sntp_simple(CONFIG_APP_SNTP_SERVER, SNTP_TIMEOUT_MS, &t);
+	ARG_UNUSED(parser);
 
-	if( rc ) {
-		LOG_WRN("SNTP via %s failed: %d", CONFIG_APP_SNTP_SERVER, rc);
-		return rc;
-	}
-
-	// fraction is 1/2^32 s
-	int64_t epoch_ms = (int64_t)t.seconds * 1000 + (((uint64_t)t.fraction * 1000) >> 32);
-
-	clock_offset_ms = epoch_ms - k_uptime_get();
-	atomic_set(&clock_synced, 1);
-
-	LOG_INF("Clock synced over SNTP");
+	in_date = (length == 4 && strncasecmp(at, "date", 4) == 0);
 	return 0;
+}
+
+// the value can arrive in more than one piece
+static int on_header_value(struct http_parser *parser, const char *at, size_t length)
+{
+	ARG_UNUSED(parser);
+
+	if( in_date ) {
+		size_t n = MIN(length, sizeof(date) - 1 - date_len);
+
+		memcpy(date + date_len, at, n);
+		date_len += n;
+		date[date_len] = '\0';
+	}
+	return 0;
+}
+
+static const struct http_parser_settings header_cb = {
+	.on_header_field = on_header_field,
+	.on_header_value = on_header_value,
+};
+
+// days since 1970-01-01 (days_from_civil by Howard Hinnant)
+static int64_t days_from_civil(int y, int m, int d)
+{
+	y -= m <= 2;
+
+	int era = y / 400;
+	int yoe = y - era * 400;
+	int doy = (153 * (m > 2 ? m - 3 : m + 9) + 2) / 5 + d - 1;
+	int doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;
+
+	return (int64_t)era * 146097 + doe - 719468;
+}
+
+// date header -> epoch seconds, -1 if it doesn't parse
+static int64_t parse_date(const char *s)
+{
+	static const char months[] = "JanFebMarAprMayJunJulAugSepOctNovDec";
+	char mon[4];
+	int d, y, h, mi, sec;
+
+	if( sscanf(s, "%*3s, %d %3s %d %d:%d:%d", &d, mon, &y, &h, &mi, &sec) != 6 ) return -1;
+
+	const char *p = strstr(months, mon);
+
+	if( !p || (p - months) % 3 ) return -1;
+
+	return days_from_civil(y, (p - months) / 3 + 1, d) * 86400 + h * 3600 + mi * 60 + sec;
 }
 
 // -------- FORWARDING QUEUE --------
@@ -265,6 +306,10 @@ static int influx_request(
 	}
 
 	int status = 0;
+
+	date_len = 0;
+	date[0] = '\0';
+
 	struct http_request req = {
 		.method = method,
 		.url = url,
@@ -275,6 +320,7 @@ static int influx_request(
 		.payload = body,
 		.payload_len = len,
 		.response = response_cb,
+		.http_cb = &header_cb,
 		.recv_buf = recv_buf,
 		.recv_buf_len = sizeof(recv_buf),
 	};
@@ -297,16 +343,28 @@ static void log_status(const char *what, int status)
 		status == 404 ? " - does database '" CONFIG_APP_INFLUX_DB "' exist?" : "");
 }
 
-// 200 when InfluxDB is reachable and accepts the token
+// 200 when InfluxDB is reachable and accepts the token, also sets the clock
 static int influx_health(void)
 {
 	int status = influx_request(HTTP_GET, "/health", NULL, 0);
+	int64_t now = k_uptime_get();
 
 	if( status < 0 ) return status;
 	if( status != 200 ) {
 		log_status("Health check", status);
 		return -EIO;
 	}
+
+	int64_t epoch_s = parse_date(date);
+
+	if( epoch_s < 0 ) {
+		LOG_ERR("No valid date header from InfluxDB: '%s'", date);
+		return -EIO;
+	}
+
+	// the header has whole seconds, take the middle of that second
+	clock_offset_ms = epoch_s * 1000 + 500 - now;
+	LOG_INF("Clock set from InfluxDB: %s", date);
 	return 0;
 }
 
@@ -425,7 +483,6 @@ static enum smf_state_result connecting_run(void *obj)
 		LOG_WRN("No InfluxDB token - set it with: uplink token <token>");
 		return SMF_EVENT_HANDLED;
 	}
-	if( !atomic_get(&clock_synced) && sync_clock() != 0 ) return SMF_EVENT_HANDLED;
 	if( influx_health() != 0 ) return SMF_EVENT_HANDLED;
 
 	smf_set_state(SMF_CTX(s), &uplink_states[CONNECTED]);
@@ -554,7 +611,6 @@ static int cmd_show(const struct shell *sh, size_t argc, char **argv)
 	shell_print(sh, "InfluxDB: http://%s:%d, database '%s'", CONFIG_APP_INFLUX_HOST,
 		    CONFIG_APP_INFLUX_PORT, CONFIG_APP_INFLUX_DB);
 	shell_print(sh, "Token:    %s", token[0] ? "set" : "NOT SET (uplink token <token>)");
-	shell_print(sh, "Clock:    %s", atomic_get(&clock_synced) ? "synced" : "not synced yet");
 	shell_print(sh, "Lines:    %ld written, %ld dropped", (long)atomic_get(&written),
 		    (long)atomic_get(&dropped));
 	return 0;

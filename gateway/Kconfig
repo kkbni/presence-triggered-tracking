@@ -81,10 +81,6 @@ config APP_INFLUX_DB
 	string "InfluxDB database"
 	default "tracking"
 
-config APP_SNTP_SERVER
-	string "SNTP server for the timestamps"
-	default "pool.ntp.org"
-
 config APP_UPLINK_RETRY_S
 	int "CONNECTING: seconds between attempts to reach InfluxDB"
 	default 5
