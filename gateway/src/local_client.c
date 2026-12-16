@@ -201,8 +201,9 @@ static void on_message(const char *topic, word16 topic_len, const byte *payload,
 		       word32 payload_len)
 {
 	// printk because LOG prints later, when rx_buf may hold the next message
-	printk("local: received on '%.*s': %.*s\n", (int)topic_len, topic, (int)payload_len,
-	       payload);
+	if( IS_ENABLED(CONFIG_APP_PRINT_MESSAGES) )
+		printk("local: received on '%.*s': %.*s\n", (int)topic_len, topic,
+		       (int)payload_len, payload);
 
 	// the JSON parser needs its own writable, null-terminated copy
 	char buf[64];

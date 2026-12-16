@@ -89,30 +89,6 @@ static int token_load_cb(
 	return 0;
 }
 
-static int cmd_token(const struct shell *sh, size_t argc, char **argv)
-{
-	ARG_UNUSED(argc);
-
-	size_t len = strlen(argv[1]);
-
-	if( len >= TOKEN_MAX ) {
-		shell_error(sh, "Token too long (max %d characters)", TOKEN_MAX - 1);
-		return -EINVAL;
-	}
-
-	k_mutex_lock(&token_lock, K_FOREVER);
-	strcpy(token, argv[1]);
-	k_mutex_unlock(&token_lock);
-
-	int rc = settings_save_one(TOKEN_KEY, argv[1], len);
-
-	if( rc ) {
-		shell_error(sh, "Saving the token failed: %d", rc);
-		return rc;
-	}
-	shell_print(sh, "Token saved");
-	return 0;
-}
 
 // -------- CLOCK --------
 
@@ -496,15 +472,6 @@ static const struct smf_state uplink_states[] = {
 	[CONNECTED] = SMF_CREATE_STATE(connected_entry, connected_run, connected_exit, NULL, NULL),
 };
 
-static const char *state_name(void)
-{
-	const struct smf_state *cur = SMF_CTX(&sm)->current;
-
-	if( cur == &uplink_states[CONNECTED] ) return "CONNECTED";
-	if( cur == &uplink_states[CONNECTING] ) return "CONNECTING";
-	return "DISCONNECTED";
-}
-
 // -------- -------- UPLINK THREAD -------- --------
 
 #define UPLINK_STACK_SIZE 4096
@@ -540,7 +507,43 @@ K_THREAD_DEFINE(
 	UPLINK_PRIORITY, 0, 0
 );
 
-// -------- SHELL --------
+// -------- SHELL (development build only) --------
+
+#if defined(CONFIG_SHELL)
+
+static const char *state_name(void)
+{
+	const struct smf_state *cur = SMF_CTX(&sm)->current;
+
+	if( cur == &uplink_states[CONNECTED] ) return "CONNECTED";
+	if( cur == &uplink_states[CONNECTING] ) return "CONNECTING";
+	return "DISCONNECTED";
+}
+
+static int cmd_token(const struct shell *sh, size_t argc, char **argv)
+{
+	ARG_UNUSED(argc);
+
+	size_t len = strlen(argv[1]);
+
+	if( len >= TOKEN_MAX ) {
+		shell_error(sh, "Token too long (max %d characters)", TOKEN_MAX - 1);
+		return -EINVAL;
+	}
+
+	k_mutex_lock(&token_lock, K_FOREVER);
+	strcpy(token, argv[1]);
+	k_mutex_unlock(&token_lock);
+
+	int rc = settings_save_one(TOKEN_KEY, argv[1], len);
+
+	if( rc ) {
+		shell_error(sh, "Saving the token failed: %d", rc);
+		return rc;
+	}
+	shell_print(sh, "Token saved");
+	return 0;
+}
 
 static int cmd_show(const struct shell *sh, size_t argc, char **argv)
 {
@@ -566,3 +569,5 @@ SHELL_STATIC_SUBCMD_SET_CREATE(uplink_cmds,
 );
 
 SHELL_CMD_REGISTER(uplink, &uplink_cmds, "Uplink to InfluxDB", NULL);
+
+#endif

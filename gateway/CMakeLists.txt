@@ -13,6 +13,9 @@ if(NOT EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/deps/wolfmqtt)
 endif()
 list(APPEND ZEPHYR_EXTRA_MODULES ${CMAKE_CURRENT_SOURCE_DIR}/deps/wolfmqtt)
 
+# merged into both builds - FILE_SUFFIX only swaps prj.conf for prj_release.conf
+set(EXTRA_CONF_FILE common.conf)
+
 # boards/<board>.overlay is picked up automatically for whichever board
 # is built (XIAO ESP32S3 = the real gateway, FIRE = fallback)
 

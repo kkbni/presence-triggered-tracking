@@ -10,10 +10,23 @@ config APP_AP_PSK
 	string "AP password (empty = open network - fine for a classroom demo)"
 	depends on WIFI
 
+config APP_AP_CHANNEL
+	int "AP Wi-Fi channel (0 = any)"
+	default 0
+	range 0 13
+	depends on WIFI
+	help
+	  Set it to the laptop hotspot's channel, so the AP doesn't have to
+	  switch channel (and drop the node) when the STA joins the hotspot.
+
 config APP_AP_IP_ADDRESS
 	string "AP interface IP address"
 	default "192.168.4.1"
 	depends on WIFI
+
+config APP_PRINT_MESSAGES
+	bool "Print every MQTT message the local client receives"
+	default y
 
 config APP_LOCAL_TOPIC_FILTER
 	string "Topic filter the gateway's local client subscribes to, on its own broker"

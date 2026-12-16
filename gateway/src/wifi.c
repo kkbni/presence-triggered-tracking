@@ -31,7 +31,7 @@ int wifi_ap_enable(void)
 	ap_config.psk_length = strlen(CONFIG_APP_AP_PSK);
 	ap_config.security = strlen(CONFIG_APP_AP_PSK) > 0 ? 
 		WIFI_SECURITY_TYPE_PSK : WIFI_SECURITY_TYPE_NONE;
-	ap_config.channel = WIFI_CHANNEL_ANY;
+	ap_config.channel = CONFIG_APP_AP_CHANNEL ? CONFIG_APP_AP_CHANNEL : WIFI_CHANNEL_ANY;
 	ap_config.band = WIFI_FREQ_BAND_2_4_GHZ;
 
 	/* Static IP + DHCP pool for the sensor node joining the AP, same
