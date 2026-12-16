@@ -13,8 +13,21 @@ LOG_MODULE_REGISTER(main);
 
 // -------- WIFI CONNECTION MGMT --------
 
+#define WIFI_RETRY_DELAY K_SECONDS(5)
+
 static struct net_mgmt_event_callback wifi_cb;
 static struct net_mgmt_event_callback ipv4_cb;
+
+// asks for a connect until one succeeds, e.g. while the gateway reboots
+static void wifi_retry_work_handler(struct k_work *work)
+{
+	int rc = net_mgmt(NET_REQUEST_WIFI_CONNECT_STORED, net_if_get_wifi_sta(), NULL, 0);
+
+	if( rc ) LOG_WRN("Wi-Fi connect request failed: %d", rc);
+
+	k_work_schedule(k_work_delayable_from_work(work), WIFI_RETRY_DELAY);
+}
+static K_WORK_DELAYABLE_DEFINE(wifi_retry_work, wifi_retry_work_handler);
 
 static void count_ssid(
 	void *cb_arg,
@@ -42,7 +55,12 @@ static void event_handler(
 			LOG_ERR("Wi-Fi connection failed: %d", status->status);
 		} else {
 			LOG_INF("Wi-Fi connected");
+			k_work_cancel_delayable(&wifi_retry_work);
 		}
+	}
+	if( mgmt_event == NET_EVENT_WIFI_DISCONNECT_RESULT ) {
+		LOG_WRN("Wi-Fi disconnected, rejoining every 5 s");
+		k_work_schedule(&wifi_retry_work, WIFI_RETRY_DELAY);
 	}
 	if( mgmt_event == NET_EVENT_IPV4_ADDR_ADD )
 	{
@@ -68,7 +86,11 @@ int main(void)
 		return 0;
 	}
 
-	net_mgmt_init_event_callback(&wifi_cb, event_handler, NET_EVENT_WIFI_CONNECT_RESULT);
+	net_mgmt_init_event_callback(
+		&wifi_cb, 
+		event_handler,
+		NET_EVENT_WIFI_CONNECT_RESULT | NET_EVENT_WIFI_DISCONNECT_RESULT
+	);
 	net_mgmt_add_event_callback(&wifi_cb);
 
 	net_mgmt_init_event_callback(&ipv4_cb, event_handler, NET_EVENT_IPV4_ADDR_ADD);
@@ -83,11 +105,8 @@ int main(void)
 		return 0;
 	}
 
-	int rc = net_mgmt(NET_REQUEST_WIFI_CONNECT_STORED, iface, NULL, 0);
-
-	if( rc ) {
-		LOG_ERR("Wi-Fi connect request failed: %d", rc);
-	}
+	// first attempt now, repeated until it works (cancelled once connected)
+	k_work_schedule(&wifi_retry_work, K_NO_WAIT);
 
 	return 0;
 }

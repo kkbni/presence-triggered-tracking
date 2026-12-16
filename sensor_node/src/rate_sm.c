@@ -24,13 +24,22 @@ ZBUS_CHAN_DEFINE(rate_ack_chan,
 	ZBUS_MSG_INIT(0)
 );
 
+// holds the latest state, nobody needs to be notified
+ZBUS_CHAN_DEFINE(rate_state_chan,
+	struct rate_state,
+	NULL,
+	NULL,
+	ZBUS_OBSERVERS_EMPTY,
+	ZBUS_MSG_INIT(.period_ms = CONFIG_APP_TOF_PERIOD_IDLE_MS, .modified = false)
+);
+
 // gets every command in order, a plain subscriber could skip one
 ZBUS_MSG_SUBSCRIBER_DEFINE(rate_sub);
 ZBUS_CHAN_ADD_OBS(rate_cmd_chan, rate_sub, 3);
 
 // -------- STATE MACHINE --------
 
-enum rate_state { NORMAL_RATE, MODIFIED_RATE };
+enum rate_sm_state { NORMAL_RATE, MODIFIED_RATE };
 
 struct rate_sm {
 	struct smf_ctx ctx;
@@ -42,20 +51,28 @@ struct rate_sm {
 static const struct smf_state rate_states[];
 static struct rate_sm sm;
 
-static void apply_period(struct rate_sm *s, uint32_t period_ms)
+static void apply_period(struct rate_sm *s, uint32_t period_ms, bool modified)
 {
 	s->period_ms = period_ms;
 
 	int rc = tof_set_period(period_ms);
 
 	if( rc ) LOG_ERR("Couldn't set ToF period %u ms: %d", period_ms, rc);
+
+	struct rate_state state = {
+		.period_ms = period_ms,
+		.modified = modified,
+	};
+
+	rc = zbus_chan_pub(&rate_state_chan, &state, K_MSEC(100));
+	if( rc ) LOG_ERR("rate_state_chan publish failed: %d", rc);
 }
 
 static void normal_entry(void *obj)
 {
 	struct rate_sm *s = obj;
 
-	apply_period(s, CONFIG_APP_TOF_PERIOD_IDLE_MS);
+	apply_period(s, CONFIG_APP_TOF_PERIOD_IDLE_MS, false);
 	LOG_INF("-> NORMAL_RATE (%u ms)", s->period_ms);
 }
 
@@ -73,7 +90,7 @@ static void modified_entry(void *obj)
 {
 	struct rate_sm *s = obj;
 
-	apply_period(s, s->cmd.period_ms);
+	apply_period(s, s->cmd.period_ms, true);
 	LOG_INF("-> MODIFIED_RATE (%u ms)", s->period_ms);
 }
 

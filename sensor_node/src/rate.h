@@ -25,4 +25,12 @@ struct rate_ack {
 
 ZBUS_CHAN_DECLARE(rate_ack_chan);
 
+// the state right now, read by the MQTT thread for the status message
+struct rate_state {
+	uint32_t period_ms;
+	bool modified;
+};
+
+ZBUS_CHAN_DECLARE(rate_state_chan);
+
 #endif

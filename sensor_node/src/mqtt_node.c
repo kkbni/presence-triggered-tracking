@@ -24,6 +24,8 @@ LOG_MODULE_REGISTER(mqtt_node);
 #define TOPIC_TOF "tracking/" CONFIG_APP_NODE_ID "/tof"
 #define TOPIC_CMD "tracking/" CONFIG_APP_NODE_ID "/cmd/tof_period"
 #define TOPIC_ACK "tracking/" CONFIG_APP_NODE_ID "/ack/tof_period"
+#define TOPIC_STATUS "tracking/" CONFIG_APP_NODE_ID "/status"
+#define OFFLINE_MSG "{\"online\":0}"
 
 #define BUF_SIZE 256
 #define POLL_TIMEOUT_MS 20
@@ -104,6 +106,19 @@ static int subscribe(void)
 
 	if( rc ) LOG_ERR("mqtt_subscribe to '%s' failed: %d", TOPIC_CMD, rc);
 	return rc;
+}
+
+// tells the gateway the node's current rate, so it can resync after a reconnect
+static int publish_status(void)
+{
+	struct rate_state state;
+	char payload[64];
+
+	zbus_chan_read(&rate_state_chan, &state, K_MSEC(100));
+
+	snprintf(payload, sizeof(payload), "{\"online\":1,\"state\":\"%s\",\"period_ms\":%u}",
+		state.modified ? "MODIFIED" : "NORMAL", state.period_ms);
+	return publish(TOPIC_STATUS, payload, MQTT_QOS_1_AT_LEAST_ONCE);
 }
 
 // formats one outgoing message as JSON and publishes it
@@ -305,6 +320,20 @@ static void client_init(void)
 	client.transport.type = MQTT_TRANSPORT_NON_SECURE;
 	// no stored session, so old commands aren't replayed after a reconnect
 	client.clean_session = 1;
+
+	// last will: the broker publishes it if the node disappears without
+	// disconnecting (Wi-Fi gone, reset, crash)
+	static struct mqtt_topic will_topic = {
+		.topic = { .utf8 = TOPIC_STATUS, .size = sizeof(TOPIC_STATUS) - 1 },
+		.qos = MQTT_QOS_1_AT_LEAST_ONCE,
+	};
+	static struct mqtt_utf8 will_message = {
+		.utf8 = OFFLINE_MSG,
+		.size = sizeof(OFFLINE_MSG) - 1,
+	};
+
+	client.will_topic = &will_topic;
+	client.will_message = &will_message;
 }
 
 // TCP connect + CONNECT, then wait for the broker's CONNACK
@@ -346,7 +375,7 @@ static void session(void)
 		{ .fd = client.transport.tcp.sock, .events = POLLIN },
 	};
 
-	if( subscribe() ) {
+	if( subscribe() || publish_status() ) {
 		mqtt_abort(&client);
 		connected = false;
 		return;
