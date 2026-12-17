@@ -48,7 +48,10 @@ static int tof_read_mm(void)
 	if( status.val1 != 0 ) return -ENODATA;
 
 	// meters: val1 = m, val2 = um
-	return dist.val1 * 1000 + dist.val2 / 1000;
+	int mm = dist.val1 * 1000 + dist.val2 / 1000;
+
+	// now and then a reading with status 0 is far out of range
+	return mm > TOF_RANGE_MAX_MM ? -ENODATA : mm;
 }
 
 int tof_set_period(uint32_t new_period_ms)
