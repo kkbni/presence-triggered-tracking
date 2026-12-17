@@ -2,9 +2,9 @@ SPDXVersion: SPDX-2.3
 DataLicense: CC0-1.0
 SPDXID: SPDXRef-DOCUMENT
 DocumentName: app-sources
-DocumentNamespace: http://spdx.org/spdxdocs/zephyr-04422ebf-b203-4529-9bb9-a05901a31290/app
+DocumentNamespace: http://spdx.org/spdxdocs/zephyr-1b7452f9-e574-4564-b10a-2f5ef0fa27bb/app
 Creator: Tool: Zephyr SPDX builder
-Created: 2026-12-16T21:57:40Z
+Created: 2026-12-17T13:30:19Z
 
 Relationship: SPDXRef-DOCUMENT DESCRIBES SPDXRef-app-sources
 
@@ -19,7 +19,7 @@ PrimaryPackagePurpose: SOURCE
 PackageDownloadLocation: NOASSERTION
 PackageLicenseInfoFromFiles: GPL-3.0-or-later
 FilesAnalyzed: true
-PackageVerificationCode: 42c112e360a412acd2b06f4e760fe5b461caf9c2
+PackageVerificationCode: 82b29081e460c6810ce4383e709af4dd725e813c
 
 FileName: ./deps/wolfmqtt/src/mqtt_broker.c
 SPDXID: SPDXRef-File-mqtt-broker.c
@@ -135,32 +135,32 @@ FileCopyrightText: NOASSERTION
 
 FileName: ./src/local_client.c
 SPDXID: SPDXRef-File-local-client.c
-FileChecksum: SHA1: 94c16715fa1cd9cfbfa0d99242bca51fb723c848
-FileChecksum: SHA256: 3fd5c98f6477454b21bf2dd92dc859c4923ee1b807b226a230f28b4763e0c640
+FileChecksum: SHA1: e864df8e6ccb23e49aa11d88a6dc57c479398b8f
+FileChecksum: SHA256: 3d149067095a3f713b5e5c6ca7eda50ef4c66be9bd4a2a8c046c85ba2de63f62
 LicenseConcluded: GPL-3.0-or-later
 LicenseInfoInFile: GPL-3.0-or-later
 FileCopyrightText: NOASSERTION
 
 FileName: ./src/main.c
 SPDXID: SPDXRef-File-main.c
-FileChecksum: SHA1: 54d9d15405c34768d49ce62779c7138711cb0574
-FileChecksum: SHA256: 77d4ea7d55fa07c460795d8ca6a2f77a267607097e20524e17bd0133c82866d3
+FileChecksum: SHA1: 014e12d835aa7762db4e861f3ae31f8fb8d669e9
+FileChecksum: SHA256: edd604578364ad3698fbe3caeb7f344cda1eb79f05c24d98f7af20efef69f7d9
 LicenseConcluded: GPL-3.0-or-later
 LicenseInfoInFile: GPL-3.0-or-later
 FileCopyrightText: NOASSERTION
 
 FileName: ./src/uplink.c
 SPDXID: SPDXRef-File-uplink.c
-FileChecksum: SHA1: 2d33d97e29c21bf604611f7fa4837996f879399a
-FileChecksum: SHA256: 0ef6f9fd2f7623c1f9ebed6e35d150e95fdbc288a2cc6862087c9a7cf05f70e5
+FileChecksum: SHA1: 19fe321d7fa36c0adce73703bf2511a17fc6621b
+FileChecksum: SHA256: c54035f15a6ac1cd6f66d6cff12ed89c8424e0226dba7a6d7f7eedc71bffb143
 LicenseConcluded: GPL-3.0-or-later
 LicenseInfoInFile: GPL-3.0-or-later
 FileCopyrightText: NOASSERTION
 
 FileName: ./src/wifi.c
 SPDXID: SPDXRef-File-wifi.c
-FileChecksum: SHA1: eb748c0e7dad1596275ade66d3afbf74b6ad261f
-FileChecksum: SHA256: 48cedb0d3699a2f37e1a8875f8dbbd281e3df380e685c6b45bb019cb4a815e22
+FileChecksum: SHA1: 490f800a42db55fa3097f135f19cb24fda2b225b
+FileChecksum: SHA256: ba31ea9c67dbfcdc0ad2ce33f934b4c36131957b40931df242280bb5164d2b59
 LicenseConcluded: GPL-3.0-or-later
 LicenseInfoInFile: GPL-3.0-or-later
 FileCopyrightText: NOASSERTION

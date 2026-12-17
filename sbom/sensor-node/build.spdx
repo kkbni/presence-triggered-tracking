@@ -2,12 +2,12 @@ SPDXVersion: SPDX-2.3
 DataLicense: CC0-1.0
 SPDXID: SPDXRef-DOCUMENT
 DocumentName: build
-DocumentNamespace: http://spdx.org/spdxdocs/zephyr-0916ccb1-dfe5-49ba-bce6-64081bbe1ccf/build
+DocumentNamespace: http://spdx.org/spdxdocs/zephyr-23d632ec-104f-4221-a5cf-ee4edb2633b5/build
 Creator: Tool: Zephyr SPDX builder
-Created: 2026-12-16T21:58:52Z
+Created: 2026-12-17T13:31:28Z
 
-ExternalDocumentRef: DocumentRef-app http://spdx.org/spdxdocs/zephyr-0916ccb1-dfe5-49ba-bce6-64081bbe1ccf/app SHA1: 67ac824568c220c9ca45f0bee49db495bc9c8395
-ExternalDocumentRef: DocumentRef-zephyr http://spdx.org/spdxdocs/zephyr-0916ccb1-dfe5-49ba-bce6-64081bbe1ccf/zephyr SHA1: ab937d0e9efbbc84fc0b743eb1cb8248ebf73f4c
+ExternalDocumentRef: DocumentRef-app http://spdx.org/spdxdocs/zephyr-23d632ec-104f-4221-a5cf-ee4edb2633b5/app SHA1: 90b4237e5f00af93751a89f53b293d13541a3dea
+ExternalDocumentRef: DocumentRef-zephyr http://spdx.org/spdxdocs/zephyr-23d632ec-104f-4221-a5cf-ee4edb2633b5/zephyr SHA1: 8e47cc2ae318b908726fa1254d8a16522a816f9c
 
 Relationship: SPDXRef-DOCUMENT DESCRIBES SPDXRef-zephyr-final
 
@@ -667,7 +667,7 @@ PrimaryPackagePurpose: LIBRARY
 PackageDownloadLocation: NOASSERTION
 PackageLicenseInfoFromFiles: NOASSERTION
 FilesAnalyzed: true
-PackageVerificationCode: 20485bb095cb6484f6873c23cd996f64cb97a30f
+PackageVerificationCode: 73828d9a844a8ea4e453456936e00dbdf6c23797
 
 Relationship: SPDXRef-app HAS_PREREQUISITE SPDXRef-version-h
 Relationship: SPDXRef-app HAS_PREREQUISITE SPDXRef-syscall-list-h-target
@@ -681,8 +681,8 @@ Relationship: SPDXRef-app HAS_PREREQUISITE SPDXRef-heap-constants-h
 
 FileName: ./app/libapp.a
 SPDXID: SPDXRef-File-libapp.a
-FileChecksum: SHA1: 380b6ebaba6109f767ee59fdb1adffd9e1e5c443
-FileChecksum: SHA256: e9ed02e9ab43889ca579c67690d4a45ea94302a933959e950d6132ff13b22b4b
+FileChecksum: SHA1: b0784a5af779d5f83372e48ae1129766f428ce2a
+FileChecksum: SHA256: d12c4186394bf270a623e39572c3079164cb15d51d4a1a16abf481c4a694fb95
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NONE
 FileCopyrightText: NOASSERTION
@@ -2087,7 +2087,7 @@ PrimaryPackagePurpose: LIBRARY
 PackageDownloadLocation: NOASSERTION
 PackageLicenseInfoFromFiles: NOASSERTION
 FilesAnalyzed: true
-PackageVerificationCode: ce862c13c038891c68e9ae1067d880f5fc1ce0e1
+PackageVerificationCode: 46ef8adabd6fba9853e2d537e7adef7ba6c0e088
 
 Relationship: SPDXRef-lib--posix--options HAS_PREREQUISITE SPDXRef-version-h
 Relationship: SPDXRef-lib--posix--options HAS_PREREQUISITE SPDXRef-syscall-list-h-target
@@ -2101,8 +2101,8 @@ Relationship: SPDXRef-lib--posix--options HAS_PREREQUISITE SPDXRef-heap-constant
 
 FileName: ./zephyr/lib/posix/options/liblib__posix__options.a
 SPDXID: SPDXRef-File-liblib--posix--options.a
-FileChecksum: SHA1: fbe6d134ff55af224333289050402ec9dab23e66
-FileChecksum: SHA256: 0045d2671790edb6fe61b5931bbb461ad7c48a62d12acf515fcde6d73321e9f2
+FileChecksum: SHA1: 156d35192e45978cadf80c3039bb50e377a29ec7
+FileChecksum: SHA256: 11ed08ede51ebb15409786de2c842b46d0c0b4194d36d209d765bc4ac5ffff97
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NONE
 FileCopyrightText: NOASSERTION
@@ -3325,7 +3325,7 @@ PrimaryPackagePurpose: LIBRARY
 PackageDownloadLocation: NOASSERTION
 PackageLicenseInfoFromFiles: NOASSERTION
 FilesAnalyzed: true
-PackageVerificationCode: 7f9453e349cff007618e268a934bf7d43ab15ee8
+PackageVerificationCode: 4fc112e9d81c21000946352d17f38014b6892a17
 
 Relationship: SPDXRef-zephyr HAS_PREREQUISITE SPDXRef-version-h
 Relationship: SPDXRef-zephyr HAS_PREREQUISITE SPDXRef-syscall-list-h-target
@@ -3339,8 +3339,8 @@ Relationship: SPDXRef-zephyr HAS_PREREQUISITE SPDXRef-heap-constants-h
 
 FileName: ./zephyr/libzephyr.a
 SPDXID: SPDXRef-File-libzephyr.a
-FileChecksum: SHA1: 65c73191d90ab051073ac9b33957a8238ecead17
-FileChecksum: SHA256: c4928fa5b62b42ab94fe0e0f96bfd0a37334f6b674f600ebab6604f74f3ada14
+FileChecksum: SHA1: 2e60dfa98be197686a4d02194d7ac040abe1251a
+FileChecksum: SHA256: 079f3fd29bc4812956b13d5cef1dd37a80871e00af8b7dd9268f642fe0ba58e5
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NONE
 FileCopyrightText: NOASSERTION
@@ -3621,7 +3621,7 @@ PrimaryPackagePurpose: APPLICATION
 PackageDownloadLocation: NOASSERTION
 PackageLicenseInfoFromFiles: NOASSERTION
 FilesAnalyzed: true
-PackageVerificationCode: 3203b6f391f971c306694cfbc1efa40339c7175c
+PackageVerificationCode: 47da4b5bc00a0a76c417649c39aaec377d312c03
 
 Relationship: SPDXRef-zephyr-final HAS_PREREQUISITE SPDXRef-app
 Relationship: SPDXRef-zephyr-final HAS_PREREQUISITE SPDXRef-zephyr
@@ -3681,8 +3681,8 @@ Relationship: SPDXRef-zephyr-final HAS_PREREQUISITE SPDXRef-kernel
 
 FileName: ./zephyr/zephyr.elf
 SPDXID: SPDXRef-File-zephyr.elf
-FileChecksum: SHA1: 3fa1b13a1cf30ddebe796f096f69656d3d4de71c
-FileChecksum: SHA256: 1fc34cc5ce56314d6f284925bac5e76d4f480dfa023a02f61ae245c3f22488bd
+FileChecksum: SHA1: a5a25887e792d6f868b7a8dc3f5396486086dad7
+FileChecksum: SHA256: 66770eda4c46c50fa353d154e0e881a9d5f96ffe340e34e5d1247cb586dfaf6c
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NONE
 FileCopyrightText: NOASSERTION
@@ -3749,7 +3749,7 @@ PrimaryPackagePurpose: LIBRARY
 PackageDownloadLocation: NOASSERTION
 PackageLicenseInfoFromFiles: NOASSERTION
 FilesAnalyzed: true
-PackageVerificationCode: 0e8024afa86f47c2b4b7685529df51f7fac2dd79
+PackageVerificationCode: ece39d64b5aaaf1b27146bf008e4804230824211
 
 Relationship: SPDXRef-zephyr-pre0 HAS_PREREQUISITE SPDXRef-app
 Relationship: SPDXRef-zephyr-pre0 HAS_PREREQUISITE SPDXRef-zephyr
@@ -3808,8 +3808,8 @@ Relationship: SPDXRef-zephyr-pre0 HAS_PREREQUISITE SPDXRef-kernel
 
 FileName: ./zephyr/zephyr_pre0.elf
 SPDXID: SPDXRef-File-zephyr-pre0.elf
-FileChecksum: SHA1: b336800227c1897c8f669198dff97fdca3a59a44
-FileChecksum: SHA256: 1a5a875415a966b2221c8b8dea8472cc763f3c70d03af7c58e35ad6df9bae43a
+FileChecksum: SHA1: 0dbfc034531652bff914b42ead42ff15c27a388c
+FileChecksum: SHA256: 8ffe119f8b60e42946c8e7b5e6750e842ed4dafac4ebb29ed3c3503e4661e5a4
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NONE
 FileCopyrightText: NOASSERTION

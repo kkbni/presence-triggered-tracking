@@ -2,12 +2,12 @@ SPDXVersion: SPDX-2.3
 DataLicense: CC0-1.0
 SPDXID: SPDXRef-DOCUMENT
 DocumentName: build
-DocumentNamespace: http://spdx.org/spdxdocs/zephyr-04422ebf-b203-4529-9bb9-a05901a31290/build
+DocumentNamespace: http://spdx.org/spdxdocs/zephyr-1b7452f9-e574-4564-b10a-2f5ef0fa27bb/build
 Creator: Tool: Zephyr SPDX builder
-Created: 2026-12-16T21:57:40Z
+Created: 2026-12-17T13:30:19Z
 
-ExternalDocumentRef: DocumentRef-app http://spdx.org/spdxdocs/zephyr-04422ebf-b203-4529-9bb9-a05901a31290/app SHA1: 02380f57fbbcf4f9d58093bcc478525c5fe45d45
-ExternalDocumentRef: DocumentRef-zephyr http://spdx.org/spdxdocs/zephyr-04422ebf-b203-4529-9bb9-a05901a31290/zephyr SHA1: 56cc4707319008b01b34bed66050fc9aee79c25b
+ExternalDocumentRef: DocumentRef-app http://spdx.org/spdxdocs/zephyr-1b7452f9-e574-4564-b10a-2f5ef0fa27bb/app SHA1: ff48dfe95817639c2ed27e73d3646f82748c68fb
+ExternalDocumentRef: DocumentRef-zephyr http://spdx.org/spdxdocs/zephyr-1b7452f9-e574-4564-b10a-2f5ef0fa27bb/zephyr SHA1: b71a5448e58c2d310dd7811ab1c85a82617aeecd
 
 Relationship: SPDXRef-DOCUMENT DESCRIBES SPDXRef-zephyr-final
 
@@ -22,7 +22,7 @@ PrimaryPackagePurpose: LIBRARY
 PackageDownloadLocation: NOASSERTION
 PackageLicenseInfoFromFiles: NOASSERTION
 FilesAnalyzed: true
-PackageVerificationCode: 4e22db7f8d6146339fa4b3cb47278e904db33535
+PackageVerificationCode: 439eb14d39641fcdd5c8f738389f44432826dd82
 
 Relationship: SPDXRef-app HAS_PREREQUISITE SPDXRef-version-h
 Relationship: SPDXRef-app HAS_PREREQUISITE SPDXRef-syscall-list-h-target
@@ -36,8 +36,8 @@ Relationship: SPDXRef-app HAS_PREREQUISITE SPDXRef-heap-constants-h
 
 FileName: ./app/libapp.a
 SPDXID: SPDXRef-File-libapp.a
-FileChecksum: SHA1: c52541c2aff9b57652f3518e52f80bce7076252f
-FileChecksum: SHA256: fdacac05a1073dd33f157dd90c1c0568bb1dac3913fade5fc277f5888a9bb9f3
+FileChecksum: SHA1: ac07377f6271cd6d02b2a43368239116bff8099c
+FileChecksum: SHA256: 93f9b52c898002ad22889de8f362bc8aeb571f72b2d005df72e991f30388808f
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NONE
 FileCopyrightText: NOASSERTION
@@ -661,8 +661,8 @@ FileCopyrightText: NOASSERTION
 
 FileName: ./zephyr/misc/generated/configs.c
 SPDXID: SPDXRef-File-configs.c
-FileChecksum: SHA1: 086d8bb84d9c4e1273a7a4008e9838f3b21dd480
-FileChecksum: SHA256: d8a796aa3feff1835dfaf0b3ed92aac468f3283b3d536a9154af109281ca4543
+FileChecksum: SHA1: 0fadc97d90954cf0c54cb855ebf161ff183341a1
+FileChecksum: SHA256: c30847747d3b97f0b8a1752c5046125906de22801808ae692f36106d824b2346
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NONE
 FileCopyrightText: NOASSERTION
@@ -1354,7 +1354,7 @@ PrimaryPackagePurpose: LIBRARY
 PackageDownloadLocation: NOASSERTION
 PackageLicenseInfoFromFiles: NOASSERTION
 FilesAnalyzed: true
-PackageVerificationCode: 97980d321421b836c21e8282f40f502075851e4c
+PackageVerificationCode: b7df7f47ffb66e277068a85ed68f00c3baa75005
 
 Relationship: SPDXRef-drivers--wifi HAS_PREREQUISITE SPDXRef-version-h
 Relationship: SPDXRef-drivers--wifi HAS_PREREQUISITE SPDXRef-syscall-list-h-target
@@ -1368,8 +1368,8 @@ Relationship: SPDXRef-drivers--wifi HAS_PREREQUISITE SPDXRef-heap-constants-h
 
 FileName: ./zephyr/drivers/wifi/libdrivers__wifi.a
 SPDXID: SPDXRef-File-libdrivers--wifi.a
-FileChecksum: SHA1: caf9d8c02b3cfcd3ec2d08fb961674029028dc88
-FileChecksum: SHA256: 3db87d7337602d0b6027304c8ebe35bf2e4e03c51df87276ad1e1a3037ca0723
+FileChecksum: SHA1: b410296bf4c5a15a9a1a8d998d7e0a9e357b339d
+FileChecksum: SHA256: 25905eaae8719de8448bfa6b3d4ca440e58f9b6fe286e1435670de0c527354ea
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NONE
 FileCopyrightText: NOASSERTION
@@ -1599,7 +1599,7 @@ PrimaryPackagePurpose: LIBRARY
 PackageDownloadLocation: NOASSERTION
 PackageLicenseInfoFromFiles: NOASSERTION
 FilesAnalyzed: true
-PackageVerificationCode: d9ccf28657709cab8af295d00b652c6a0131a5d1
+PackageVerificationCode: 2750da335b698fa8a3e24271165d4808955f91d1
 
 Relationship: SPDXRef-kernel HAS_PREREQUISITE SPDXRef-version-h
 Relationship: SPDXRef-kernel HAS_PREREQUISITE SPDXRef-syscall-list-h-target
@@ -1613,8 +1613,8 @@ Relationship: SPDXRef-kernel HAS_PREREQUISITE SPDXRef-heap-constants-h
 
 FileName: ./zephyr/kernel/libkernel.a
 SPDXID: SPDXRef-File-libkernel.a
-FileChecksum: SHA1: 6b9ef5eb9aead97a13a8e401b7095ad39c36d57a
-FileChecksum: SHA256: 2b85240f2bd448cd40c9eb40e290d316de4627402b15d5c052b6aadf255ab266
+FileChecksum: SHA1: 972b081f8319e1d5083a516e8c1b67b9766d4278
+FileChecksum: SHA256: 41a732480fdcc8de4af09ccc1dc1386641322aeb1ce62f6a94902fd90c0e404c
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NONE
 FileCopyrightText: NOASSERTION
@@ -1907,7 +1907,7 @@ PrimaryPackagePurpose: LIBRARY
 PackageDownloadLocation: NOASSERTION
 PackageLicenseInfoFromFiles: NOASSERTION
 FilesAnalyzed: true
-PackageVerificationCode: c174ecb56a3954694978f5db5b6edaef001dd0a6
+PackageVerificationCode: 513c477fd1da0ffa65b52d9aa1d8fb4ae87751b8
 
 Relationship: SPDXRef-lib--posix--options HAS_PREREQUISITE SPDXRef-version-h
 Relationship: SPDXRef-lib--posix--options HAS_PREREQUISITE SPDXRef-syscall-list-h-target
@@ -1921,8 +1921,8 @@ Relationship: SPDXRef-lib--posix--options HAS_PREREQUISITE SPDXRef-heap-constant
 
 FileName: ./zephyr/lib/posix/options/liblib__posix__options.a
 SPDXID: SPDXRef-File-liblib--posix--options.a
-FileChecksum: SHA1: 4432eebd2dbace2e0ee0ff3ff5318f9f930aeb44
-FileChecksum: SHA256: 8ce69e869d4af74a23dbc62f5a77d7ac5744cea897d6c4c9634b7654e062aeff
+FileChecksum: SHA1: 7b2071fef48a4b991fd105d01ed0d65403ba2f20
+FileChecksum: SHA256: 79bc2fe5d935fdb2c4aa63e97ed9058cdd9f9e727c7c34ff1fd3489e3ad22261
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NONE
 FileCopyrightText: NOASSERTION
@@ -2550,7 +2550,7 @@ PrimaryPackagePurpose: LIBRARY
 PackageDownloadLocation: NOASSERTION
 PackageLicenseInfoFromFiles: NOASSERTION
 FilesAnalyzed: true
-PackageVerificationCode: b4fce11ca02559aa9d86a37692dffc1018149bea
+PackageVerificationCode: 57b558151e1fa972a32ca32f2e8c498f6cc69d2e
 
 Relationship: SPDXRef-subsys--net HAS_PREREQUISITE SPDXRef-version-h
 Relationship: SPDXRef-subsys--net HAS_PREREQUISITE SPDXRef-syscall-list-h-target
@@ -2564,8 +2564,8 @@ Relationship: SPDXRef-subsys--net HAS_PREREQUISITE SPDXRef-heap-constants-h
 
 FileName: ./zephyr/subsys/net/libsubsys__net.a
 SPDXID: SPDXRef-File-libsubsys--net.a
-FileChecksum: SHA1: 0b14de88e2c35709e153b2e92957f544677fbc3f
-FileChecksum: SHA256: b4d908d7e88b4805c1520d7b33c04ab3cfced925a80b9d2add93c804c2e43149
+FileChecksum: SHA1: 5c97f056d343e678124ba64ebd5100ada8f61aee
+FileChecksum: SHA256: 3cc9d706e1bdb4c64e0bd9be73999947e549a1fa463cf1c35b0c75313e99ef12
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NONE
 FileCopyrightText: NOASSERTION
@@ -2590,7 +2590,7 @@ PrimaryPackagePurpose: LIBRARY
 PackageDownloadLocation: NOASSERTION
 PackageLicenseInfoFromFiles: NOASSERTION
 FilesAnalyzed: true
-PackageVerificationCode: b13820ed64bfa07c001a22d6681a9323c8f50bc2
+PackageVerificationCode: 34bb0c32bba347bdb3285cf16fe91ce905356d99
 
 Relationship: SPDXRef-subsys--net--ip HAS_PREREQUISITE SPDXRef-version-h
 Relationship: SPDXRef-subsys--net--ip HAS_PREREQUISITE SPDXRef-syscall-list-h-target
@@ -2604,8 +2604,8 @@ Relationship: SPDXRef-subsys--net--ip HAS_PREREQUISITE SPDXRef-heap-constants-h
 
 FileName: ./zephyr/subsys/net/ip/libsubsys__net__ip.a
 SPDXID: SPDXRef-File-libsubsys--net--ip.a
-FileChecksum: SHA1: 030fc0799efed12c6fb2367766f592135d4de68c
-FileChecksum: SHA256: 3f43f5ae006340762eefb46f65ad9de673233df02e3d99a7d8c29948e7669e48
+FileChecksum: SHA1: 23aeeac2a6b5e6a3faedf1988b857c0849c5da6e
+FileChecksum: SHA256: 2bd5e55e66f7d8353265c767befe95dd9d00e100c07071f0bbaa9ae24cc8d291
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NONE
 FileCopyrightText: NOASSERTION
@@ -2636,7 +2636,7 @@ PrimaryPackagePurpose: LIBRARY
 PackageDownloadLocation: NOASSERTION
 PackageLicenseInfoFromFiles: NOASSERTION
 FilesAnalyzed: true
-PackageVerificationCode: dd88f5ed477dd93854502916cb98164157d26b35
+PackageVerificationCode: d812e24c7f60538d05d9133c75f00eca9d2a2687
 
 Relationship: SPDXRef-subsys--net--l2--ethernet HAS_PREREQUISITE SPDXRef-version-h
 Relationship: SPDXRef-subsys--net--l2--ethernet HAS_PREREQUISITE SPDXRef-syscall-list-h-target
@@ -2650,8 +2650,8 @@ Relationship: SPDXRef-subsys--net--l2--ethernet HAS_PREREQUISITE SPDXRef-heap-co
 
 FileName: ./zephyr/subsys/net/l2/ethernet/libsubsys__net__l2__ethernet.a
 SPDXID: SPDXRef-File-libsubsys--net--l2--ethernet.a
-FileChecksum: SHA1: 32635126293e9d4e5d0bd33b3d0b988dc49b2676
-FileChecksum: SHA256: 23bb8f98ad17e98ad8dcfbf7be9505cc663ed932bc43ef90ee304e4821c1394e
+FileChecksum: SHA1: fa3f2f2dc3daa0984210530ddd53899a76b7b58a
+FileChecksum: SHA256: f8355a3e59539286bf174b58e21e0db86502bd2c9d269e3cf7202a380d0d5568
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NONE
 FileCopyrightText: NOASSERTION
@@ -2671,7 +2671,7 @@ PrimaryPackagePurpose: LIBRARY
 PackageDownloadLocation: NOASSERTION
 PackageLicenseInfoFromFiles: NOASSERTION
 FilesAnalyzed: true
-PackageVerificationCode: ffd33b011db2ee7acc466e2bbf1f94d773d06817
+PackageVerificationCode: 8e6fd5781c36e633fc26bd4667c77e89a42e40d1
 
 Relationship: SPDXRef-subsys--net--l2--wifi HAS_PREREQUISITE SPDXRef-version-h
 Relationship: SPDXRef-subsys--net--l2--wifi HAS_PREREQUISITE SPDXRef-syscall-list-h-target
@@ -2685,8 +2685,8 @@ Relationship: SPDXRef-subsys--net--l2--wifi HAS_PREREQUISITE SPDXRef-heap-consta
 
 FileName: ./zephyr/subsys/net/l2/wifi/libsubsys__net__l2__wifi.a
 SPDXID: SPDXRef-File-libsubsys--net--l2--wifi.a
-FileChecksum: SHA1: eb4e957b5232cfbf7f971cc225959494275bc10f
-FileChecksum: SHA256: 53e396ad9e82c198fa6587ed6191ab180cd55babccc6ad05c4d3cc1566ede84d
+FileChecksum: SHA1: 6dab07718d69cf5756d90ebcd33046233b1decf3
+FileChecksum: SHA256: 7786467d757707875099e8bce72c4d870b2611f582dd220e2060bbb3e24babd2
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NONE
 FileCopyrightText: NOASSERTION
@@ -2706,7 +2706,7 @@ PrimaryPackagePurpose: LIBRARY
 PackageDownloadLocation: NOASSERTION
 PackageLicenseInfoFromFiles: NOASSERTION
 FilesAnalyzed: true
-PackageVerificationCode: 2df80905fff549e959794921f264acdc5e05788b
+PackageVerificationCode: ffc865d55cb720e4a0ddc74b13e0e6de89fef4ff
 
 Relationship: SPDXRef-subsys--net--lib--dhcpv4 HAS_PREREQUISITE SPDXRef-version-h
 Relationship: SPDXRef-subsys--net--lib--dhcpv4 HAS_PREREQUISITE SPDXRef-syscall-list-h-target
@@ -2720,49 +2720,14 @@ Relationship: SPDXRef-subsys--net--lib--dhcpv4 HAS_PREREQUISITE SPDXRef-heap-con
 
 FileName: ./zephyr/subsys/net/lib/dhcpv4/libsubsys__net__lib__dhcpv4.a
 SPDXID: SPDXRef-File-libsubsys--net--lib--dhcpv4.a
-FileChecksum: SHA1: f1983276feabf1768a1bc129cca6bf0206ad7005
-FileChecksum: SHA256: f99c563e1307f82e0807b57a2e676e44b7e853d07eaf64f2e586602a07998f38
+FileChecksum: SHA1: 7eec270f68f9f6d3a45d9b93bbab5034f3f06a9c
+FileChecksum: SHA256: 0f7018bee0100fdaf724642ed261510ed47e92a4690a00184ffd2d241c8e6109
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NONE
 FileCopyrightText: NOASSERTION
 
 Relationship: SPDXRef-File-libsubsys--net--lib--dhcpv4.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-dhcpv4.c
 Relationship: SPDXRef-File-libsubsys--net--lib--dhcpv4.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-dhcpv4-server.c
-
-##### Package: subsys--net--lib--dns
-
-PackageName: subsys__net__lib__dns
-SPDXID: SPDXRef-subsys--net--lib--dns
-PackageLicenseConcluded: NOASSERTION
-PackageLicenseDeclared: NOASSERTION
-PackageCopyrightText: NOASSERTION
-PrimaryPackagePurpose: LIBRARY
-PackageDownloadLocation: NOASSERTION
-PackageLicenseInfoFromFiles: NOASSERTION
-FilesAnalyzed: true
-PackageVerificationCode: 8a3d7680482c9080a41cd8bca2965c685d16eac8
-
-Relationship: SPDXRef-subsys--net--lib--dns HAS_PREREQUISITE SPDXRef-version-h
-Relationship: SPDXRef-subsys--net--lib--dns HAS_PREREQUISITE SPDXRef-syscall-list-h-target
-Relationship: SPDXRef-subsys--net--lib--dns HAS_PREREQUISITE SPDXRef-driver-validation-h-target
-Relationship: SPDXRef-subsys--net--lib--dns HAS_PREREQUISITE SPDXRef-kobj-types-h-target
-Relationship: SPDXRef-subsys--net--lib--dns HAS_PREREQUISITE SPDXRef-device-api-ld-target
-Relationship: SPDXRef-subsys--net--lib--dns HAS_PREREQUISITE SPDXRef-offsets-h
-Relationship: SPDXRef-subsys--net--lib--dns HAS_PREREQUISITE SPDXRef-zsr-h
-Relationship: SPDXRef-subsys--net--lib--dns HAS_PREREQUISITE SPDXRef-xtensa-vectors-ld
-Relationship: SPDXRef-subsys--net--lib--dns HAS_PREREQUISITE SPDXRef-heap-constants-h
-
-FileName: ./zephyr/subsys/net/lib/dns/libsubsys__net__lib__dns.a
-SPDXID: SPDXRef-File-libsubsys--net--lib--dns.a
-FileChecksum: SHA1: 137b5e43621b7bff717a114fa1c01c62798b0f71
-FileChecksum: SHA256: 8cd621ba955d2e36289ec77aaa8a64d6f5488b9f9a9ec9c204b6819478d7551a
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
-
-Relationship: SPDXRef-File-libsubsys--net--lib--dns.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-dns-pack.c
-Relationship: SPDXRef-File-libsubsys--net--lib--dns.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-dispatcher.c
-Relationship: SPDXRef-File-libsubsys--net--lib--dns.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-resolve.c
 
 ##### Package: subsys--net--lib--http
 
@@ -2775,7 +2740,7 @@ PrimaryPackagePurpose: LIBRARY
 PackageDownloadLocation: NOASSERTION
 PackageLicenseInfoFromFiles: NOASSERTION
 FilesAnalyzed: true
-PackageVerificationCode: 0ce98e90ee1881935bc4fac13e17312de9cb4cc3
+PackageVerificationCode: 4d5dfb68ad6a23ea636a6af79ea421ec5ce5e83b
 
 Relationship: SPDXRef-subsys--net--lib--http HAS_PREREQUISITE SPDXRef-version-h
 Relationship: SPDXRef-subsys--net--lib--http HAS_PREREQUISITE SPDXRef-syscall-list-h-target
@@ -2789,8 +2754,8 @@ Relationship: SPDXRef-subsys--net--lib--http HAS_PREREQUISITE SPDXRef-heap-const
 
 FileName: ./zephyr/subsys/net/lib/http/libsubsys__net__lib__http.a
 SPDXID: SPDXRef-File-libsubsys--net--lib--http.a
-FileChecksum: SHA1: ed71cf2d0eff4230da50f1c2ceb884088c5d3a6a
-FileChecksum: SHA256: 6f10ab5c8d3d3e9bb60abf322503d568beb97b981d585422d79ecbfd2fa17ddf
+FileChecksum: SHA1: 36cc73faa836e25105873fe3d945dfe704e4c769
+FileChecksum: SHA256: 37a8c6f966b5e069a4f7fa9dce5d6bfd5d6407a7fc9260227b1d5afdf3db20dd
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NONE
 FileCopyrightText: NOASSERTION
@@ -3145,7 +3110,7 @@ PrimaryPackagePurpose: LIBRARY
 PackageDownloadLocation: NOASSERTION
 PackageLicenseInfoFromFiles: NOASSERTION
 FilesAnalyzed: true
-PackageVerificationCode: 2dd805de4f9e418956643ba33ec6f67d0cf16d0e
+PackageVerificationCode: f8ad4e1c448f60266ad3159006b93c7af524c732
 
 Relationship: SPDXRef-zephyr HAS_PREREQUISITE SPDXRef-version-h
 Relationship: SPDXRef-zephyr HAS_PREREQUISITE SPDXRef-syscall-list-h-target
@@ -3159,8 +3124,8 @@ Relationship: SPDXRef-zephyr HAS_PREREQUISITE SPDXRef-heap-constants-h
 
 FileName: ./zephyr/libzephyr.a
 SPDXID: SPDXRef-File-libzephyr.a
-FileChecksum: SHA1: 05cc44aa958044ab3ad6abe69dacfebcf5c56f38
-FileChecksum: SHA256: db2f6bcba7f46b0934874224c3f85abab36dae4eb6bdae4af1bc5b7e8b63ab62
+FileChecksum: SHA1: 1080af30956e615d13684f7cf101a7614bf921fb
+FileChecksum: SHA256: 5c53a0f5173819e9dfec240cbe7e42fa3e82755bdb5d7759e24db804df89c989
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NONE
 FileCopyrightText: NOASSERTION
@@ -3205,8 +3170,6 @@ Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef
 Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-flash-map-layout.c
 Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-tracing-none.c
 Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-addr-utils.c
-Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sntp.c
-Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sntp-simple.c
 Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-settings-store.c
 Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-settings.c
 Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-settings-init.c
@@ -3455,7 +3418,7 @@ PrimaryPackagePurpose: APPLICATION
 PackageDownloadLocation: NOASSERTION
 PackageLicenseInfoFromFiles: NOASSERTION
 FilesAnalyzed: true
-PackageVerificationCode: 0ea6191e948b567f9731ba313bd916115890d02f
+PackageVerificationCode: 10795ec26b4f31fbb279ac79eadfc8be1438250d
 
 Relationship: SPDXRef-zephyr-final HAS_PREREQUISITE SPDXRef-app
 Relationship: SPDXRef-zephyr-final HAS_PREREQUISITE SPDXRef-zephyr
@@ -3488,7 +3451,6 @@ Relationship: SPDXRef-zephyr-final HAS_PREREQUISITE SPDXRef-subsys--net--l2--wif
 Relationship: SPDXRef-zephyr-final HAS_PREREQUISITE SPDXRef-subsys--net--ip
 Relationship: SPDXRef-zephyr-final HAS_PREREQUISITE SPDXRef-wifi-credentials
 Relationship: SPDXRef-zephyr-final HAS_PREREQUISITE SPDXRef-subsys--net--lib--dhcpv4
-Relationship: SPDXRef-zephyr-final HAS_PREREQUISITE SPDXRef-subsys--net--lib--dns
 Relationship: SPDXRef-zephyr-final HAS_PREREQUISITE SPDXRef-subsys--net--lib--http
 Relationship: SPDXRef-zephyr-final HAS_PREREQUISITE SPDXRef-subsys--zbus
 Relationship: SPDXRef-zephyr-final HAS_PREREQUISITE SPDXRef-drivers--interrupt-controller
@@ -3510,8 +3472,8 @@ Relationship: SPDXRef-zephyr-final HAS_PREREQUISITE SPDXRef-kernel
 
 FileName: ./zephyr/zephyr.elf
 SPDXID: SPDXRef-File-zephyr.elf
-FileChecksum: SHA1: c8626766b3214e2faf2b4c0e9390b3b671bfb1e2
-FileChecksum: SHA256: 7513f70c671a15fdc4a6a890e8c393ec8ad1ced4b3c7eff4b4a06d0d57f1f24c
+FileChecksum: SHA1: b4c02ca6cbd598d8c941e71ee3f342e69e18ff2e
+FileChecksum: SHA256: e5acf894c28f3476b1fd706ae9e51ef5694e056ca1af8f20827649f0fc80e130
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NONE
 FileCopyrightText: NOASSERTION
@@ -3542,7 +3504,6 @@ Relationship: SPDXRef-File-zephyr.elf STATIC_LINK SPDXRef-File-libsubsys--net--l
 Relationship: SPDXRef-File-zephyr.elf STATIC_LINK SPDXRef-File-libsubsys--net--ip.a
 Relationship: SPDXRef-File-zephyr.elf STATIC_LINK SPDXRef-File-libwifi-credentials.a
 Relationship: SPDXRef-File-zephyr.elf STATIC_LINK SPDXRef-File-libsubsys--net--lib--dhcpv4.a
-Relationship: SPDXRef-File-zephyr.elf STATIC_LINK SPDXRef-File-libsubsys--net--lib--dns.a
 Relationship: SPDXRef-File-zephyr.elf STATIC_LINK SPDXRef-File-libsubsys--net--lib--http.a
 Relationship: SPDXRef-File-zephyr.elf STATIC_LINK SPDXRef-File-libsubsys--zbus.a
 Relationship: SPDXRef-File-zephyr.elf STATIC_LINK SPDXRef-File-libdrivers--interrupt-controller.a
@@ -3573,7 +3534,7 @@ PrimaryPackagePurpose: LIBRARY
 PackageDownloadLocation: NOASSERTION
 PackageLicenseInfoFromFiles: NOASSERTION
 FilesAnalyzed: true
-PackageVerificationCode: 36fa4aaa38bf1c21dde34adfcbf115159ef76142
+PackageVerificationCode: 03a2e88a943fc70269e2d3be16564a74fd7a6d99
 
 Relationship: SPDXRef-zephyr-pre0 HAS_PREREQUISITE SPDXRef-app
 Relationship: SPDXRef-zephyr-pre0 HAS_PREREQUISITE SPDXRef-zephyr
@@ -3605,7 +3566,6 @@ Relationship: SPDXRef-zephyr-pre0 HAS_PREREQUISITE SPDXRef-subsys--net--l2--wifi
 Relationship: SPDXRef-zephyr-pre0 HAS_PREREQUISITE SPDXRef-subsys--net--ip
 Relationship: SPDXRef-zephyr-pre0 HAS_PREREQUISITE SPDXRef-wifi-credentials
 Relationship: SPDXRef-zephyr-pre0 HAS_PREREQUISITE SPDXRef-subsys--net--lib--dhcpv4
-Relationship: SPDXRef-zephyr-pre0 HAS_PREREQUISITE SPDXRef-subsys--net--lib--dns
 Relationship: SPDXRef-zephyr-pre0 HAS_PREREQUISITE SPDXRef-subsys--net--lib--http
 Relationship: SPDXRef-zephyr-pre0 HAS_PREREQUISITE SPDXRef-subsys--zbus
 Relationship: SPDXRef-zephyr-pre0 HAS_PREREQUISITE SPDXRef-drivers--interrupt-controller
@@ -3627,8 +3587,8 @@ Relationship: SPDXRef-zephyr-pre0 HAS_PREREQUISITE SPDXRef-kernel
 
 FileName: ./zephyr/zephyr_pre0.elf
 SPDXID: SPDXRef-File-zephyr-pre0.elf
-FileChecksum: SHA1: 0e96d65f750516a3904ddb2b1f26035496ca0011
-FileChecksum: SHA256: b1fb141111c458c1ee1291f881c7238e8eb8c0c813caf58ffaec64c08b159f47
+FileChecksum: SHA1: f4d9f1cc647e145e5b9751a6c914cb443f41513c
+FileChecksum: SHA256: 2f479f74dab967d3279b0157e84d4bf148fb15257888752e63943e0a228e7e08
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NONE
 FileCopyrightText: NOASSERTION
@@ -3657,7 +3617,6 @@ Relationship: SPDXRef-File-zephyr-pre0.elf STATIC_LINK SPDXRef-File-libsubsys--n
 Relationship: SPDXRef-File-zephyr-pre0.elf STATIC_LINK SPDXRef-File-libsubsys--net--ip.a
 Relationship: SPDXRef-File-zephyr-pre0.elf STATIC_LINK SPDXRef-File-libwifi-credentials.a
 Relationship: SPDXRef-File-zephyr-pre0.elf STATIC_LINK SPDXRef-File-libsubsys--net--lib--dhcpv4.a
-Relationship: SPDXRef-File-zephyr-pre0.elf STATIC_LINK SPDXRef-File-libsubsys--net--lib--dns.a
 Relationship: SPDXRef-File-zephyr-pre0.elf STATIC_LINK SPDXRef-File-libsubsys--net--lib--http.a
 Relationship: SPDXRef-File-zephyr-pre0.elf STATIC_LINK SPDXRef-File-libsubsys--zbus.a
 Relationship: SPDXRef-File-zephyr-pre0.elf STATIC_LINK SPDXRef-File-libdrivers--interrupt-controller.a

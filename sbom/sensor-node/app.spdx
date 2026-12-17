@@ -2,9 +2,9 @@ SPDXVersion: SPDX-2.3
 DataLicense: CC0-1.0
 SPDXID: SPDXRef-DOCUMENT
 DocumentName: app-sources
-DocumentNamespace: http://spdx.org/spdxdocs/zephyr-0916ccb1-dfe5-49ba-bce6-64081bbe1ccf/app
+DocumentNamespace: http://spdx.org/spdxdocs/zephyr-23d632ec-104f-4221-a5cf-ee4edb2633b5/app
 Creator: Tool: Zephyr SPDX builder
-Created: 2026-12-16T21:58:52Z
+Created: 2026-12-17T13:31:28Z
 
 Relationship: SPDXRef-DOCUMENT DESCRIBES SPDXRef-app-sources
 
@@ -19,12 +19,12 @@ PrimaryPackagePurpose: SOURCE
 PackageDownloadLocation: NOASSERTION
 PackageLicenseInfoFromFiles: NOASSERTION
 FilesAnalyzed: true
-PackageVerificationCode: ea9b74df20cb065aec0a00b1a284f7a6f6f2fc2a
+PackageVerificationCode: 36daf68aada775ef4b671ef596d6d25475cb5ae9
 
 FileName: ./src/main.c
 SPDXID: SPDXRef-File-main.c
-FileChecksum: SHA1: 7062b8beba1aad9b9fdd73416d939fff3f68566b
-FileChecksum: SHA256: 3c98df5e3c708366ba89d73e8496a482815d12c916c3e3e9c2bb0ffb797e381a
+FileChecksum: SHA1: 4e7ae2dd724ba313536b54d1a95a2dcc5244da1e
+FileChecksum: SHA256: f22027e5c47d5fe4202a259214e2ec7239e4186eaa77669349ddfb1d38638318
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NONE
 FileCopyrightText: NOASSERTION
@@ -47,8 +47,8 @@ FileCopyrightText: NOASSERTION
 
 FileName: ./src/rate_sm.c
 SPDXID: SPDXRef-File-rate-sm.c
-FileChecksum: SHA1: 155f56a4151f454c47a12d8929e77a0911f258e1
-FileChecksum: SHA256: a1bb1da631686929609c1f12a21025381bbecd7b70453e8adfbef9db78836a59
+FileChecksum: SHA1: e7eaea469996853853e71ca57b66e8ee7583a0c3
+FileChecksum: SHA256: a3620ec66e5da2ab15bdc2dd942c1f69c9ec8e2df8e7f901e10adfc3e026598b
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NONE
 FileCopyrightText: NOASSERTION

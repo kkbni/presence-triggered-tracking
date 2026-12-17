@@ -2,9 +2,9 @@ SPDXVersion: SPDX-2.3
 DataLicense: CC0-1.0
 SPDXID: SPDXRef-DOCUMENT
 DocumentName: modules-deps
-DocumentNamespace: http://spdx.org/spdxdocs/zephyr-0916ccb1-dfe5-49ba-bce6-64081bbe1ccf/modules-deps
+DocumentNamespace: http://spdx.org/spdxdocs/zephyr-23d632ec-104f-4221-a5cf-ee4edb2633b5/modules-deps
 Creator: Tool: Zephyr SPDX builder
-Created: 2026-12-16T21:58:52Z
+Created: 2026-12-17T13:31:28Z
 
 Relationship: SPDXRef-DOCUMENT DESCRIBES SPDXRef-zephyr-deps
 Relationship: SPDXRef-acpica-deps DEPENDENCY_OF SPDXRef-zephyr-deps
