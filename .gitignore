@@ -4,6 +4,7 @@ build-*/
 docs/
 
 *.md
+!/README.md
 
 # monitoring stack
 infra/.env
