@@ -449,7 +449,7 @@ static enum smf_state_result disconnected_run(void *obj)
 		smf_set_state(SMF_CTX(s), &uplink_states[CONNECTING]);
 	} else if( s->evt == EVT_NONE ) {
 		// try to rejoin the hotspot
-		wifi_sta_reconnect();
+		wifi_sta_connect();
 	}
 	return SMF_EVENT_HANDLED;
 }

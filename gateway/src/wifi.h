@@ -7,14 +7,10 @@
  */
 int wifi_ap_enable(void);
 
-/* Starts the STA (uplink) connect using whatever credential was
- * provisioned over the shell with `wifi cred add`.
- * Non-blocking: the result arrives later via
- * net_mgmt events.
+/* Starts the STA (uplink) connect with the credential stored by
+ * `wifi cred add`. Non-blocking, the result arrives as a net_mgmt event.
+ * -ENOENT when no credential is stored.
  */
 int wifi_sta_connect(void);
-
-/* Same, but quiet for retrying while the uplink is down. */
-int wifi_sta_reconnect(void);
 
 #endif

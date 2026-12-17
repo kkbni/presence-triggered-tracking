@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
 /*
- * Gateway: hosts the sensor node's Wi-Fi network (AP), joins an
- * internet-connected one (STA), and is both an MQTT broker (for the
+ * Gateway: hosts the sensor node's Wi-Fi network (AP), joins the
+ * laptop's hotspot (STA) for the uplink, and is both an MQTT broker (for the
  * sensor) and an MQTT client (its own local client thread, src/local_client.c).
  */
 #include <zephyr/kernel.h>
@@ -103,11 +103,14 @@ int main(void)
 		return rc;
 	}
 
-	/* Best-effort and non-blocking - connects in the background if a
-	 * credential is stored, logs and moves on if not. Either way,
-	 * nothing below this point depends on it.
-	 */
-	wifi_sta_connect();
+	// best effort, the uplink retries it - nothing below depends on it
+	rc = wifi_sta_connect();
+	if( rc == -ENOENT ) {
+		LOG_WRN("No stored uplink Wi-Fi credential - the AP/broker side works without it:");
+		LOG_INF("  wifi cred add -s \"<SSID>\" -k 1 -p \"<password>\"");
+	} else if( rc ) {
+		LOG_ERR("Uplink connect failed: %d", rc);
+	}
 
 	/* the local client (src/local_client.c) is already running by now via
 	 * its own K_THREAD_DEFINE, independently of everything here.

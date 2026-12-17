@@ -28,6 +28,7 @@ LOG_MODULE_REGISTER(local_client);
 #define BROKER_PORT    1883
 #define CLIENT_ID      "gateway-local"
 #define CMD_TIMEOUT_MS 5000
+// MqttClient_WaitMessage sends the pings itself
 #define KEEP_ALIVE_SEC 60
 // short, so commands go out right after the control logic queues them
 #define WAIT_MS        50
@@ -355,8 +356,6 @@ static int connect_once(void)
 
 static void local_client_thread(void *p1, void *p2, void *p3)
 {
-	int64_t next_ping;
-
 	ARG_UNUSED(p1);
 	ARG_UNUSED(p2);
 	ARG_UNUSED(p3);
@@ -370,8 +369,6 @@ static void local_client_thread(void *p1, void *p2, void *p3)
 		k_sleep(K_SECONDS(2));
 	}
 
-	next_ping = k_uptime_get() + (KEEP_ALIVE_SEC / 2) * MSEC_PER_SEC;
-
 	while(true) {
 		int rc = MqttClient_WaitMessage(&client, WAIT_MS);
 
@@ -383,20 +380,10 @@ static void local_client_thread(void *p1, void *p2, void *p3)
 			while( connect_once() != MQTT_CODE_SUCCESS ) {
 				k_sleep(K_SECONDS(2));
 			}
-			next_ping = k_uptime_get() + (KEEP_ALIVE_SEC / 2) * MSEC_PER_SEC;
 			continue;
 		}
 
 		publish_pending_cmds();
-
-		if( k_uptime_get() >= next_ping ) {
-			rc = MqttClient_Ping(&client);
-			if( rc != MQTT_CODE_SUCCESS ) {
-				// the next WaitMessage fails too and triggers the reconnect
-				LOG_WRN("Ping failed: %s (%d)", MqttClient_ReturnCodeToString(rc), rc);
-			}
-			next_ping = k_uptime_get() + (KEEP_ALIVE_SEC / 2) * MSEC_PER_SEC;
-		}
 	}
 }
 

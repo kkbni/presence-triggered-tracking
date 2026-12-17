@@ -65,38 +65,15 @@ int wifi_ap_enable(void)
 
 static void count_ssid(void *cb_arg, const char *ssid, size_t ssid_len)
 {
+	ARG_UNUSED(ssid);
+	ARG_UNUSED(ssid_len);
+
 	size_t *count = cb_arg;
 
 	(*count)++;
 }
 
 int wifi_sta_connect(void)
-{
-	struct net_if *sta_iface = net_if_get_wifi_sta();
-	size_t cred_count = 0;
-
-	if( sta_iface == NULL ) {
-		LOG_ERR("No Wi-Fi STA interface found");
-		return -ENODEV;
-	}
-
-	wifi_credentials_for_each_ssid(count_ssid, &cred_count);
-	if( cred_count == 0 ) {
-		LOG_WRN("No stored uplink Wi-Fi credential - the AP/broker side still "
-			"works without it. Provision one over the shell when you want "
-			"the uplink too:");
-		LOG_INF("  wifi cred add -s \"<SSID>\" -k 1 -p \"<password>\"");
-		return 0;
-	}
-
-	int rc = net_mgmt(NET_REQUEST_WIFI_CONNECT_STORED, sta_iface, NULL, 0);
-	if( rc != 0 ) {
-		LOG_ERR("Uplink connect failed: %d", rc);
-	}
-	return rc;
-}
-
-int wifi_sta_reconnect(void)
 {
 	struct net_if *sta_iface = net_if_get_wifi_sta();
 	size_t cred_count = 0;
