@@ -11,8 +11,13 @@
   ],
   "title": "Tracking",
   "uid": "tracking",
-  "tags": ["iot"],
-  "time": { "from": "now-5m", "to": "now" },
+  "tags": [
+    "iot"
+  ],
+  "time": {
+    "from": "now-5m",
+    "to": "now"
+  },
   "refresh": "5s",
   "schemaVersion": 42,
   "editable": true,
@@ -21,12 +26,23 @@
       "id": 1,
       "type": "state-timeline",
       "title": "PIR motion (sensor A)",
-      "gridPos": { "x": 0, "y": 0, "w": 24, "h": 4 },
-      "datasource": { "type": "influxdb", "uid": "${DS_INFLUXDB}" },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 4
+      },
+      "datasource": {
+        "type": "influxdb",
+        "uid": "${DS_INFLUXDB}"
+      },
       "targets": [
         {
           "refId": "A",
-          "datasource": { "type": "influxdb", "uid": "${DS_INFLUXDB}" },
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_INFLUXDB}"
+          },
           "dataset": "iox",
           "editorMode": "code",
           "format": "table",
@@ -36,64 +52,113 @@
       ],
       "fieldConfig": {
         "defaults": {
-          "color": { "mode": "thresholds" },
+          "color": {
+            "mode": "thresholds"
+          },
           "thresholds": {
             "mode": "absolute",
             "steps": [
-              { "color": "text", "value": null },
-              { "color": "red", "value": 1 }
+              {
+                "color": "text",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 1
+              }
             ]
           },
           "mappings": [
             {
               "type": "value",
               "options": {
-                "0": { "text": "no motion" },
-                "1": { "text": "motion" }
+                "0": {
+                  "text": "no motion"
+                },
+                "1": {
+                  "text": "motion"
+                }
               }
             }
           ]
         },
         "overrides": []
       },
-      "options": { "showValue": "never", "mergeValues": true, "legend": { "showLegend": false } }
+      "options": {
+        "showValue": "never",
+        "mergeValues": true,
+        "legend": {
+          "showLegend": false
+        }
+      }
     },
     {
       "id": 2,
       "type": "timeseries",
       "title": "ToF distance (sensor B)",
-      "gridPos": { "x": 0, "y": 4, "w": 24, "h": 9 },
-      "datasource": { "type": "influxdb", "uid": "${DS_INFLUXDB}" },
+      "gridPos": {
+        "x": 0,
+        "y": 4,
+        "w": 24,
+        "h": 9
+      },
+      "datasource": {
+        "type": "influxdb",
+        "uid": "${DS_INFLUXDB}"
+      },
       "targets": [
         {
           "refId": "A",
-          "datasource": { "type": "influxdb", "uid": "${DS_INFLUXDB}" },
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_INFLUXDB}"
+          },
           "dataset": "iox",
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
-          "rawSql": "SELECT time, mm AS distance FROM tof WHERE valid = 1 AND $__timeFilter(time) ORDER BY time"
+          "rawSql": "SELECT time, mm AS distance FROM tof WHERE valid = 1 AND mm <= 2000 AND $__timeFilter(time) ORDER BY time"
         }
       ],
       "fieldConfig": {
         "defaults": {
           "unit": "lengthmm",
-          "custom": { "drawStyle": "points", "pointSize": 5 }
+          "custom": {
+            "drawStyle": "points",
+            "pointSize": 5
+          },
+          "min": 0,
+          "max": 2000
         },
         "overrides": []
       },
-      "options": { "legend": { "showLegend": false } }
+      "options": {
+        "legend": {
+          "showLegend": false
+        }
+      }
     },
     {
       "id": 3,
       "type": "timeseries",
       "title": "ToF sampling period: requested / confirmed / measured",
-      "gridPos": { "x": 0, "y": 13, "w": 24, "h": 8 },
-      "datasource": { "type": "influxdb", "uid": "${DS_INFLUXDB}" },
+      "gridPos": {
+        "x": 0,
+        "y": 13,
+        "w": 24,
+        "h": 8
+      },
+      "datasource": {
+        "type": "influxdb",
+        "uid": "${DS_INFLUXDB}"
+      },
       "targets": [
         {
           "refId": "A",
-          "datasource": { "type": "influxdb", "uid": "${DS_INFLUXDB}" },
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_INFLUXDB}"
+          },
           "dataset": "iox",
           "editorMode": "code",
           "format": "table",
@@ -102,7 +167,10 @@
         },
         {
           "refId": "B",
-          "datasource": { "type": "influxdb", "uid": "${DS_INFLUXDB}" },
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_INFLUXDB}"
+          },
           "dataset": "iox",
           "editorMode": "code",
           "format": "table",
@@ -111,7 +179,10 @@
         },
         {
           "refId": "C",
-          "datasource": { "type": "influxdb", "uid": "${DS_INFLUXDB}" },
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_INFLUXDB}"
+          },
           "dataset": "iox",
           "editorMode": "code",
           "format": "table",
@@ -127,38 +198,76 @@
             "lineInterpolation": "stepAfter",
             "showPoints": "always",
             "pointSize": 6,
-            "scaleDistribution": { "type": "log", "log": 10 }
+            "scaleDistribution": {
+              "type": "log",
+              "log": 10
+            }
           }
         },
         "overrides": [
           {
-            "matcher": { "id": "byName", "options": "requested" },
+            "matcher": {
+              "id": "byName",
+              "options": "requested"
+            },
             "properties": [
-              { "id": "custom.drawStyle", "value": "points" },
-              { "id": "custom.pointSize", "value": 12 }
+              {
+                "id": "custom.drawStyle",
+                "value": "points"
+              },
+              {
+                "id": "custom.pointSize",
+                "value": 12
+              }
             ]
           },
           {
-            "matcher": { "id": "byName", "options": "confirmed" },
+            "matcher": {
+              "id": "byName",
+              "options": "confirmed"
+            },
             "properties": [
-              { "id": "custom.drawStyle", "value": "points" },
-              { "id": "custom.pointSize", "value": 8 }
+              {
+                "id": "custom.drawStyle",
+                "value": "points"
+              },
+              {
+                "id": "custom.pointSize",
+                "value": 8
+              }
             ]
           }
         ]
       },
-      "options": { "legend": { "showLegend": true, "displayMode": "list", "placement": "bottom" } }
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      }
     },
     {
       "id": 4,
       "type": "state-timeline",
       "title": "Sensor node online",
-      "gridPos": { "x": 0, "y": 21, "w": 24, "h": 3 },
-      "datasource": { "type": "influxdb", "uid": "${DS_INFLUXDB}" },
+      "gridPos": {
+        "x": 0,
+        "y": 21,
+        "w": 24,
+        "h": 3
+      },
+      "datasource": {
+        "type": "influxdb",
+        "uid": "${DS_INFLUXDB}"
+      },
       "targets": [
         {
           "refId": "A",
-          "datasource": { "type": "influxdb", "uid": "${DS_INFLUXDB}" },
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_INFLUXDB}"
+          },
           "dataset": "iox",
           "editorMode": "code",
           "format": "table",
@@ -168,27 +277,45 @@
       ],
       "fieldConfig": {
         "defaults": {
-          "color": { "mode": "thresholds" },
+          "color": {
+            "mode": "thresholds"
+          },
           "thresholds": {
             "mode": "absolute",
             "steps": [
-              { "color": "red", "value": null },
-              { "color": "green", "value": 1 }
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "green",
+                "value": 1
+              }
             ]
           },
           "mappings": [
             {
               "type": "value",
               "options": {
-                "0": { "text": "offline" },
-                "1": { "text": "online" }
+                "0": {
+                  "text": "offline"
+                },
+                "1": {
+                  "text": "online"
+                }
               }
             }
           ]
         },
         "overrides": []
       },
-      "options": { "showValue": "never", "mergeValues": true, "legend": { "showLegend": false } }
+      "options": {
+        "showValue": "never",
+        "mergeValues": true,
+        "legend": {
+          "showLegend": false
+        }
+      }
     }
   ]
 }
