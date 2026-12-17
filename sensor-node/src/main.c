@@ -101,7 +101,7 @@ int main(void)
 
 	if( cred_count == 0 ) {
 		LOG_ERR("No stored Wi-Fi credential - add the gateway's AP over the shell:");
-		LOG_INF("  wifi cred add -s fit-iot-gateway -k 0");
+		LOG_INF("  wifi cred add -s fit-iot-gateway -k 0   and then reset");
 		return 0;
 	}
 

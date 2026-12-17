@@ -51,13 +51,16 @@ struct rate_sm {
 static const struct smf_state rate_states[];
 static struct rate_sm sm;
 
+// keeps the old period if the ToF refuses, so the ack tells the truth
 static void apply_period(struct rate_sm *s, uint32_t period_ms, bool modified)
 {
-	s->period_ms = period_ms;
-
 	int rc = tof_set_period(period_ms);
 
-	if( rc ) LOG_ERR("Couldn't set ToF period %u ms: %d", period_ms, rc);
+	if( rc ) {
+		LOG_ERR("Couldn't set ToF period %u ms: %d", period_ms, rc);
+		return;
+	}
+	s->period_ms = period_ms;
 
 	struct rate_state state = {
 		.period_ms = period_ms,
