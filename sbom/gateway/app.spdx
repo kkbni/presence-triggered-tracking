@@ -2,9 +2,9 @@ SPDXVersion: SPDX-2.3
 DataLicense: CC0-1.0
 SPDXID: SPDXRef-DOCUMENT
 DocumentName: app-sources
-DocumentNamespace: http://spdx.org/spdxdocs/zephyr-1b7452f9-e574-4564-b10a-2f5ef0fa27bb/app
+DocumentNamespace: http://spdx.org/spdxdocs/zephyr-0795b556-390e-454e-bf50-acb05d4b8916/app
 Creator: Tool: Zephyr SPDX builder
-Created: 2026-12-17T13:30:19Z
+Created: 2026-12-25T16:19:45Z
 
 Relationship: SPDXRef-DOCUMENT DESCRIBES SPDXRef-app-sources
 

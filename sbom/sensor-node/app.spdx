@@ -2,9 +2,9 @@ SPDXVersion: SPDX-2.3
 DataLicense: CC0-1.0
 SPDXID: SPDXRef-DOCUMENT
 DocumentName: app-sources
-DocumentNamespace: http://spdx.org/spdxdocs/zephyr-23d632ec-104f-4221-a5cf-ee4edb2633b5/app
+DocumentNamespace: http://spdx.org/spdxdocs/zephyr-811c6e6e-e3e2-407f-b9f6-3a626fcb438a/app
 Creator: Tool: Zephyr SPDX builder
-Created: 2026-12-17T13:31:28Z
+Created: 2026-12-25T16:20:51Z
 
 Relationship: SPDXRef-DOCUMENT DESCRIBES SPDXRef-app-sources
 
@@ -19,7 +19,7 @@ PrimaryPackagePurpose: SOURCE
 PackageDownloadLocation: NOASSERTION
 PackageLicenseInfoFromFiles: NOASSERTION
 FilesAnalyzed: true
-PackageVerificationCode: 36daf68aada775ef4b671ef596d6d25475cb5ae9
+PackageVerificationCode: 48df94126ce9e2ee42d70688394920ed6a17aa82
 
 FileName: ./src/main.c
 SPDXID: SPDXRef-File-main.c
@@ -55,8 +55,8 @@ FileCopyrightText: NOASSERTION
 
 FileName: ./src/tof.c
 SPDXID: SPDXRef-File-tof.c
-FileChecksum: SHA1: 272832deb0e42ad8ec45fad02a9c5ef5af939cec
-FileChecksum: SHA256: e9a14afac6159c351a7766d08ac5f508921ec9fe4d04b246430c06b833b570eb
+FileChecksum: SHA1: 75311ddaa1e50d9f0e367edb85a4ef7000e9441a
+FileChecksum: SHA256: 21432966f78c146174b8c0a9a20cfe5f11b6bd4418e68bdcd27437c279e1efc0
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NONE
 FileCopyrightText: NOASSERTION

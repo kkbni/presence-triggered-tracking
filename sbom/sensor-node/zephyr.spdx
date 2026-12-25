@@ -2,9 +2,9 @@ SPDXVersion: SPDX-2.3
 DataLicense: CC0-1.0
 SPDXID: SPDXRef-DOCUMENT
 DocumentName: zephyr-sources
-DocumentNamespace: http://spdx.org/spdxdocs/zephyr-23d632ec-104f-4221-a5cf-ee4edb2633b5/zephyr
+DocumentNamespace: http://spdx.org/spdxdocs/zephyr-811c6e6e-e3e2-407f-b9f6-3a626fcb438a/zephyr
 Creator: Tool: Zephyr SPDX builder
-Created: 2026-12-17T13:31:28Z
+Created: 2026-12-25T16:20:51Z
 
 Relationship: SPDXRef-DOCUMENT DESCRIBES SPDXRef-zephyr-sources
 Relationship: SPDXRef-DOCUMENT DESCRIBES SPDXRef-acpica-sources
@@ -248,8 +248,8 @@ FileChecksum: SHA256: 062b569394fa1a0b0b14f3534a4203c06a536513067c4215301536295e
 LicenseConcluded: Apache-2.0
 LicenseInfoInFile: Apache-2.0
 FileCopyrightText: <text>
- * Copyright (c) 2021-2025 Espressif Systems (Shanghai) Co., Ltd.
  * Copyright (c) 2020 Mohamed ElShahawi.
+ * Copyright (c) 2021-2025 Espressif Systems (Shanghai) Co., Ltd.
 </text>
 
 FileName: ./zephyr/drivers/console/uart_console.c
@@ -320,8 +320,8 @@ FileChecksum: SHA256: 9578e81bea6afc8014c974a7cbcba6dcbaa2a0501c670e1b4b64d5f8d9
 LicenseConcluded: Apache-2.0
 LicenseInfoInFile: Apache-2.0
 FileCopyrightText: <text>
- * Copyright (c) 2019 Leandro A. F. Pereira
  * Copyright (c) 2020 Nordic Semiconductor ASA
+ * Copyright (c) 2019 Leandro A. F. Pereira
 </text>
 
 FileName: ./zephyr/drivers/hwinfo/hwinfo_weak_impl.c
@@ -432,8 +432,8 @@ FileChecksum: SHA256: 2bbf44e1936d3631b65123b015d164965c4cb6be92f0861b37f27af609
 LicenseConcluded: Apache-2.0
 LicenseInfoInFile: Apache-2.0
 FileCopyrightText: <text>
- * Copyright (c) 2019 Mohamed ElShahawi (extremegtx@hotmail.com)
  * Copyright (c) 2023-2026 Espressif Systems (Shanghai) Co., Ltd.
+ * Copyright (c) 2019 Mohamed ElShahawi (extremegtx@hotmail.com)
 </text>
 
 FileName: ./zephyr/drivers/timer/sys_clock_init.c
@@ -453,8 +453,8 @@ FileChecksum: SHA256: cd7e8d4622da12ac8c13c292dde894dfaf225436146e9f2f4f47861f78
 LicenseConcluded: Apache-2.0
 LicenseInfoInFile: Apache-2.0
 FileCopyrightText: <text>
- * Copyright (c) 2018 Intel Corporation
  * Copyright (c) 2026 Espressif Systems (Shanghai) Co., Ltd.
+ * Copyright (c) 2018 Intel Corporation
 </text>
 
 FileName: ./zephyr/drivers/wifi/esp32/src/esp_wifi_drv.c
@@ -656,8 +656,8 @@ FileChecksum: SHA256: f19289c8e6bf4dbea10f75835c1c474194be4a3b7d6f12f4a07b1efa0a
 LicenseConcluded: Apache-2.0
 LicenseInfoInFile: Apache-2.0
 FileCopyrightText: <text>
- * Copyright (c) 2017 Wind River Systems, Inc.
  * Copyright (c) 2023 Arm Limited (or its affiliates). All rights reserved.
+ * Copyright (c) 2017 Wind River Systems, Inc.
 </text>
 
 FileName: ./zephyr/kernel/queue.c
@@ -919,8 +919,8 @@ FileChecksum: SHA256: c1692386e559f0d28aab4892d0245a3a38db3ce4d6b40624171c4c9d7a
 LicenseConcluded: Apache-2.0
 LicenseInfoInFile: Apache-2.0
 FileCopyrightText: <text>
- * Copyright (c) 2021 Golioth, Inc.
  * Copyright (c) 2025 Tenstorrent AI ULC
+ * Copyright (c) 2021 Golioth, Inc.
 </text>
 
 FileName: ./zephyr/lib/libc/picolibc/assert.c
@@ -1061,9 +1061,9 @@ FileChecksum: SHA256: 5088d2ab6df5fe3e03d321ed92cafa21454f8234eaa529810e5a1ea4dd
 LicenseConcluded: Apache-2.0
 LicenseInfoInFile: Apache-2.0
 FileCopyrightText: <text>
- * Copyright (c) 2018 Friedt Professional Engineering Services, Inc
- * Copyright (c) 2018 Intel Corporation
  * Copyright (c) 2025 Tenstorrent AI ULC
+ * Copyright (c) 2018 Intel Corporation
+ * Copyright (c) 2018 Friedt Professional Engineering Services, Inc
 </text>
 
 FileName: ./zephyr/lib/os/mpsc_pbuf.c
@@ -1114,8 +1114,8 @@ LicenseConcluded: Apache-2.0
 LicenseInfoInFile: Apache-2.0
 FileCopyrightText: <text>
  * Copyright (c) 2023, Meta
- * Copyright (c) 2020 Tobias Svehagen
  * Copyright (c) 2024, Tenstorrent AI ULC
+ * Copyright (c) 2020 Tobias Svehagen
 </text>
 
 FileName: ./zephyr/lib/os/zvfs/zvfs_fdtable.c
@@ -1125,9 +1125,9 @@ FileChecksum: SHA256: 7a010e1ddd96e983726d4ec21aa872cd54774a21e06f76dbd0b4ff9b03
 LicenseConcluded: Apache-2.0
 LicenseInfoInFile: Apache-2.0
 FileCopyrightText: <text>
- * Copyright (c) 2024 Tenstorrent AI ULC
  * Copyright (c) 2018 Linaro Limited
  * Copyright (c) 2025 Antmicro
+ * Copyright (c) 2024 Tenstorrent AI ULC
 </text>
 
 FileName: ./zephyr/lib/os/zvfs/zvfs_file_vmethods.c
@@ -1147,10 +1147,10 @@ FileChecksum: SHA256: 28c213c61d0cd6a610efbd0babb17b2a04f3511fc834712caeb08a4a94
 LicenseConcluded: Apache-2.0
 LicenseInfoInFile: Apache-2.0
 FileCopyrightText: <text>
- * Copyright (c) 2023 Arm Limited (or its affiliates). All rights reserved.
+ * Copyright (c) 2017-2018 Linaro Limited
  * Copyright (c) 2021 Nordic Semiconductor
  * Copyright (c) 2024 Tenstorrent AI ULC
- * Copyright (c) 2017-2018 Linaro Limited
+ * Copyright (c) 2023 Arm Limited (or its affiliates). All rights reserved.
 </text>
 
 FileName: ./zephyr/lib/os/zvfs/zvfs_select.c
@@ -1160,8 +1160,8 @@ FileChecksum: SHA256: e20665ea1dfa8ef4672b5222900955e20e41af2140f54d9768963499c9
 LicenseConcluded: Apache-2.0
 LicenseInfoInFile: Apache-2.0
 FileCopyrightText: <text>
- * Copyright (c) 2024 Tenstorrent AI ULC
  * Copyright (c) 2018 Linaro Limited
+ * Copyright (c) 2024 Tenstorrent AI ULC
 </text>
 
 FileName: ./zephyr/lib/posix/c_lib_ext/fnmatch.c
@@ -1171,8 +1171,8 @@ FileChecksum: SHA256: 2134c0d2f8f272eda53fee1ffa403b1b46f749bfc9fe28caa10f8602cc
 LicenseConcluded: BSD-3-Clause
 LicenseInfoInFile: BSD-3-Clause
 FileCopyrightText: <text>
- * Copyright (c) 2011 The FreeBSD Foundation
  * Copyright (c) 1989, 1993, 1994
+ * Copyright (c) 2011 The FreeBSD Foundation
 </text>
 
 FileName: ./zephyr/lib/posix/c_lib_ext/getentropy.c
@@ -1233,8 +1233,8 @@ FileChecksum: SHA256: 39709f6e86b4a7192c61558c72f6f6e47e3e09b66316ac91d43c2837d7
 LicenseConcluded: Apache-2.0
 LicenseInfoInFile: Apache-2.0
 FileCopyrightText: <text>
- * Copyright (c) 2018 Friedt Professional Engineering Services, Inc
  * Copyright (c) 2018 Intel Corporation
+ * Copyright (c) 2018 Friedt Professional Engineering Services, Inc
 </text>
 
 FileName: ./zephyr/lib/posix/options/clock_selection.c
@@ -1244,8 +1244,8 @@ FileChecksum: SHA256: 6f5c5029a3f6420b27bc82a6a2945a1f7feeb6cb39ec0f82b435a7e677
 LicenseConcluded: Apache-2.0
 LicenseInfoInFile: Apache-2.0
 FileCopyrightText: <text>
- * Copyright (c) 2023 Meta
  * Copyright (c) 2025 Tenstorrent AI ULC
+ * Copyright (c) 2023 Meta
 </text>
 
 FileName: ./zephyr/lib/posix/options/cond.c
@@ -1296,8 +1296,8 @@ FileChecksum: SHA256: 62f8d3249235b3038544ca853ac6bc162822661c943c70370c42901f91
 LicenseConcluded: Apache-2.0
 LicenseInfoInFile: Apache-2.0
 FileCopyrightText: <text>
- * Copyright (c) 2023, Meta
  * Copyright (c) 2025 Tenstorrent AI ULC
+ * Copyright (c) 2023, Meta
 </text>
 
 FileName: ./zephyr/lib/posix/options/fd_mgmt.c
@@ -1357,8 +1357,8 @@ FileChecksum: SHA256: b37c9f19fbe1bb662e44dd321a528d5c64dcfd2d732b797a04480aec77
 LicenseConcluded: Apache-2.0
 LicenseInfoInFile: Apache-2.0
 FileCopyrightText: <text>
- * Copyright (c) 2023 Meta
  * Copyright (c) 2018 Intel Corporation
+ * Copyright (c) 2023 Meta
 </text>
 
 FileName: ./zephyr/lib/posix/options/mlock.c
@@ -1450,8 +1450,8 @@ FileChecksum: SHA256: c1af42fa480b9498bcd8ea87f0a63b530f462c269da685773079a4d8d2
 LicenseConcluded: Apache-2.0
 LicenseInfoInFile: Apache-2.0
 FileCopyrightText: <text>
- * Copyright (c) 2023 Meta
  * Copyright (c) 2018 Intel Corporation
+ * Copyright (c) 2023 Meta
 </text>
 
 FileName: ./zephyr/lib/posix/options/pwd.c
@@ -1481,8 +1481,8 @@ FileChecksum: SHA256: 9aaff00cc95daa71c677945e2569ae24407be23ec185627f8695e83b90
 LicenseConcluded: Apache-2.0
 LicenseInfoInFile: Apache-2.0
 FileCopyrightText: <text>
- * Copyright (c) 2023 Meta
  * Copyright (c) 2018 Intel Corporation
+ * Copyright (c) 2023 Meta
 </text>
 
 FileName: ./zephyr/lib/posix/options/shm.c
@@ -1573,9 +1573,9 @@ FileChecksum: SHA256: 7c29e4dd5e227adcdfaa4a5015f8a7a4c5ae5af1324860054535ed24ef
 LicenseConcluded: Apache-2.0
 LicenseInfoInFile: Apache-2.0
 FileCopyrightText: <text>
- * Copyright (c) 2023 Meta
- * Copyright (c) 2018 Intel Corporation
  * Copyright (c) 2025 Tenstorrent AI ULC
+ * Copyright (c) 2018 Intel Corporation
+ * Copyright (c) 2023 Meta
 </text>
 
 FileName: ./zephyr/lib/smf/smf.c
@@ -1723,8 +1723,8 @@ FileChecksum: SHA256: 7d54f12e631b9bbcf51423c3904a782bc565c1377654aefb80f6b78d21
 LicenseConcluded: Apache-2.0
 LicenseInfoInFile: Apache-2.0
 FileCopyrightText: <text>
- * Copyright (c) 2024 Nordic Semiconductor ASA
  * Copyright (c) 2017 Intel Corporation
+ * Copyright (c) 2024 Nordic Semiconductor ASA
 </text>
 
 FileName: ./zephyr/soc/espressif/common/loader.c
@@ -1765,8 +1765,8 @@ FileChecksum: SHA256: 913bdf87cfcf9865776532739a54dffb0bcd516cb783693e78ff6c4e00
 LicenseConcluded: Apache-2.0
 LicenseInfoInFile: Apache-2.0
 FileCopyrightText: <text>
- * Copyright (c) 2017 Intel Corporation
  * Copyright (c) 2025 Espressif Systems (Shanghai) CO LTD.
+ * Copyright (c) 2017 Intel Corporation
 </text>
 
 FileName: ./zephyr/subsys/crc/crc16_sw.c
@@ -1786,10 +1786,10 @@ FileChecksum: SHA256: a73cff5ecbd9618664a3a18625e235a78773e61dd96240bb5f5c5fa9d6
 LicenseConcluded: Apache-2.0
 LicenseInfoInFile: Apache-2.0
 FileCopyrightText: <text>
- * Copyright (C) 2024 BayLibre.
- * Copyright (c) 2025 Croxel Inc.
  * Copyright (c) 2020 Brandon Owen.
  * Copyright (c) 2025 CogniPilot Foundation.
+ * Copyright (c) 2025 Croxel Inc.
+ * Copyright (C) 2024 BayLibre.
 </text>
 
 FileName: ./zephyr/subsys/crc/crc32_sw.c
@@ -1849,8 +1849,8 @@ FileChecksum: SHA256: c57ab7f803643710bb9699c84ffb01e79c858e4fda676d56c9214f2434
 LicenseConcluded: Apache-2.0
 LicenseInfoInFile: Apache-2.0
 FileCopyrightText: <text>
- * Copyright (c) 2015 Runtime Inc
  * Copyright (c) 2017 Nordic Semiconductor ASA
+ * Copyright (c) 2015 Runtime Inc
  * Copyright (c) 2020 Intel Corporation
 </text>
 
@@ -2035,10 +2035,10 @@ FileChecksum: SHA256: daaf43d969b1e78391594763df2bd09ec33de14d1c3d1fc4f73b735ed9
 LicenseConcluded: Apache-2.0
 LicenseInfoInFile: Apache-2.0
 FileCopyrightText: <text>
- * Copyright 2025 NXP
- * Copyright (c) 2021 Nordic Semiconductor
- * Copyright (c) 2016 Intel Corporation
  * Copyright (c) 2025 Aerlync Labs Inc.
+ * Copyright (c) 2016 Intel Corporation
+ * Copyright (c) 2021 Nordic Semiconductor
+ * Copyright 2025 NXP
 </text>
 
 FileName: ./zephyr/subsys/net/ip/net_core.c
@@ -2048,8 +2048,8 @@ FileChecksum: SHA256: 9cdc47b568a412f96380f3bf578933f53f67be20239078bc4949c41422
 LicenseConcluded: Apache-2.0
 LicenseInfoInFile: Apache-2.0
 FileCopyrightText: <text>
- * Copyright (c) 2016 Intel Corporation
  * Copyright (c) 2025 Aerlync Labs Inc.
+ * Copyright (c) 2016 Intel Corporation
 </text>
 
 FileName: ./zephyr/subsys/net/ip/net_if.c
@@ -2192,9 +2192,9 @@ FileChecksum: SHA256: cbbe63faaa8db8beac83c5b616af86f569c00ca64f4b31d7315761db87
 LicenseConcluded: Apache-2.0
 LicenseInfoInFile: Apache-2.0
 FileCopyrightText: <text>
+ * Copyright (c) 2017 ARM Ltd.
  * Copyright (c) 2018 Vincent van der Locht
  * Copyright (c) 2016 Intel Corporation
- * Copyright (c) 2017 ARM Ltd.
 </text>
 
 FileName: ./zephyr/subsys/net/lib/mqtt/mqtt.c
@@ -2264,8 +2264,8 @@ FileChecksum: SHA256: 4b673dccf36e6e1f6b9b936b8d5a86b205d44efe91a6185fb6b942ecb4
 LicenseConcluded: Apache-2.0
 LicenseInfoInFile: Apache-2.0
 FileCopyrightText: <text>
- * Copyright (c) 2017 Linaro Limited
  * Copyright (c) 2020 Nordic Semiconductor ASA
+ * Copyright (c) 2017 Linaro Limited
 </text>
 
 FileName: ./zephyr/subsys/net/lib/sockets/getnameinfo.c
@@ -2295,9 +2295,9 @@ FileChecksum: SHA256: f3a36f5032b8e00d5a558ef9144f63e41b48038fcc8f91f91569ddc386
 LicenseConcluded: Apache-2.0
 LicenseInfoInFile: Apache-2.0
 FileCopyrightText: <text>
- * Copyright (c) 2017 Linaro Limited
- * Copyright (c) 2021 Nordic Semiconductor
  * Copyright (c) 2023 Arm Limited (or its affiliates). All rights reserved.
+ * Copyright (c) 2021 Nordic Semiconductor
+ * Copyright (c) 2017 Linaro Limited
 </text>
 
 FileName: ./zephyr/subsys/net/lib/sockets/sockets_inet.c
@@ -2307,11 +2307,11 @@ FileChecksum: SHA256: 7fb909fc3e13a039c824c53da83cd3dd0a2ac4602d7092861d8701abcf
 LicenseConcluded: Apache-2.0
 LicenseInfoInFile: Apache-2.0
 FileCopyrightText: <text>
- * Copyright 2025 NXP
- * Copyright (c) 2023 Arm Limited (or its affiliates). All rights reserved.
- * Copyright (c) 2021 Nordic Semiconductor
- * Copyright (c) 2017 Linaro Limited
  * Copyright (c) 2025 Aerlync Labs Inc.
+ * Copyright (c) 2017 Linaro Limited
+ * Copyright (c) 2023 Arm Limited (or its affiliates). All rights reserved.
+ * Copyright 2025 NXP
+ * Copyright (c) 2021 Nordic Semiconductor
 </text>
 
 FileName: ./zephyr/subsys/net/lib/sockets/sockets_misc.c
@@ -2404,8 +2404,8 @@ FileChecksum: SHA256: e2d5bda44db64f0948c26da78b04a5b231fe59a1b3d45a1a67b2e865f8
 LicenseConcluded: Apache-2.0
 LicenseInfoInFile: Apache-2.0
 FileCopyrightText: <text>
- * Copyright (c) 2019 Nordic Semiconductor ASA
  * Copyright (c) 2019 Laczen
+ * Copyright (c) 2019 Nordic Semiconductor ASA
 </text>
 
 FileName: ./zephyr/subsys/settings/src/settings_store.c
@@ -2426,11 +2426,11 @@ FileChecksum: SHA256: 07358fe886e8e83052d79fa65d30fdd540e746fbe4ebd71107a5dddf6c
 LicenseConcluded: Apache-2.0
 LicenseInfoInFile: Apache-2.0
 FileCopyrightText: <text>
- * Copyright (c) 2017 Linaro Ltd
  * Copyright (c) 2020 Gerson Fernando Budke <nandojve@gmail.com>
- * Copyright (c) 2017-2021 Nordic Semiconductor ASA
- * Copyright (c) 2015 Runtime Inc
  * Copyright (c) 2023 Sensorfy B.V.
+ * Copyright (c) 2017 Linaro Ltd
+ * Copyright (c) 2015 Runtime Inc
+ * Copyright (c) 2017-2021 Nordic Semiconductor ASA
 </text>
 
 FileName: ./zephyr/subsys/storage/flash_map/flash_map_default.c
@@ -2440,8 +2440,8 @@ FileChecksum: SHA256: f0f09b12249d18a0fa15b393fb2298db7a4830064c6ee6e56bc57f1256
 LicenseConcluded: Apache-2.0
 LicenseInfoInFile: Apache-2.0
 FileCopyrightText: <text>
- * Copyright (c) 2015 Runtime Inc
  * Copyright (c) 2017-2024 Nordic Semiconductor ASA
+ * Copyright (c) 2015 Runtime Inc
  * Copyright (c) 2023 Sensorfy B.V.
 </text>
 
@@ -2452,10 +2452,10 @@ FileChecksum: SHA256: 9030a0860569cfadb89f94de982bbba261a590c089a4f6c51809584117
 LicenseConcluded: Apache-2.0
 LicenseInfoInFile: Apache-2.0
 FileCopyrightText: <text>
- * Copyright (c) 2015 Runtime Inc
  * Copyright (c) 2020 Gerson Fernando Budke <nandojve@gmail.com>
- * Copyright (c) 2017-2021 Nordic Semiconductor ASA
  * Copyright (c) 2017 Linaro Ltd
+ * Copyright (c) 2015 Runtime Inc
+ * Copyright (c) 2017-2021 Nordic Semiconductor ASA
 </text>
 
 FileName: ./zephyr/subsys/tracing/tracing_none.c
@@ -3849,8 +3849,8 @@ FileChecksum: SHA256: 91ad973beeb9ca614c3de97d5b482ba7cd8b54a61dda67e8b0e54403f7
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NONE
 FileCopyrightText: <text>
- * Copyright (c) 2012-2016, Jouni Malinen <j@w1.fi>
  * Copyright (c) 2019, The Linux Foundation
+ * Copyright (c) 2012-2016, Jouni Malinen <j@w1.fi>
 </text>
 
 FileName: ./components/wpa_supplicant/src/common/ieee802_11_common.c
