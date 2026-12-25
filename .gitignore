@@ -1,10 +1,12 @@
 build/
 build-*/
 
-docs/
+docs/photos_raw/
 
 *.md
 !/README.md
+!/docs/setup.md
+!/docs/run.md
 
 # monitoring stack
 infra/.env

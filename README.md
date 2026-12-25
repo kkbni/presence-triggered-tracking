@@ -7,6 +7,36 @@ switches it back. The sensor node confirms every change. All data ends up in
 InfluxDB and Grafana, where the PIR going high and the ToF points getting
 dense can be seen on one time axis.
 
+![The whole setup](docs/photos_ready/overview.jpg)
+
+## How it works
+
+The PIR covers a wide area and notices someone first. The ToF then measures
+the distance in a narrow beam. Distances in the picture are not to scale.
+
+<img src="docs/photos_ready/sensor-coverage.jpg" alt="Area covered by each sensor" width="450">
+
+## Results
+
+Motion makes the ToF points dense:
+
+![PIR and ToF in Grafana](docs/photos_ready/grafana-sensors.png)
+
+The sampling period switches between 5 s and 100 ms:
+
+![Sampling period in Grafana](docs/photos_ready/grafana-period.png)
+
+One switch in the gateway's log:
+
+```
+local: received on 'tracking/fire1/pir': {"motion":1}
+[00:07:56.356,000] <inf> control: Motion
+[00:07:56.356,000] <inf> control: Command 21: period 100 ms
+local: received on 'tracking/fire1/cmd/tof_period': {"id":21,"period_ms":100}
+local: received on 'tracking/fire1/ack/tof_period': {"id":21,"period_ms":100,"state":"MODIFIED"}
+[00:07:56.531,000] <inf> control: Node confirmed command 21: period 100 ms
+```
+
 ## Architecture
 
 ```mermaid
@@ -133,7 +163,7 @@ thick arrows are network links.
 - **Gateway** runs the Wi-Fi AP, the MQTT broker and the PIR → ToF logic, plus
   a second Wi-Fi interface (STA) that joins the laptop's hotspot and writes the
   data to InfluxDB over HTTP.
-- **M1:** everything the node needs (AP, broker, control logic) lives on the
+- **Works offline:** everything the node needs (AP, broker, control logic) lives on the
   gateway. When the hotspot or InfluxDB is down, only the forwarding stops.
 
 ### MQTT topics
@@ -175,6 +205,7 @@ sensor-node/        Zephyr app for the M5Stack FIRE (Apache-2.0)
 gateway/            Zephyr app for the XIAO ESP32S3 (GPL-3.0-or-later, links wolfMQTT)
 sensors-test/       minimal PIR + ToF test app used to check the sensors first
 infra/              docker-compose for InfluxDB + Grafana, Grafana dashboard
+docs/               setup and run guides, pictures
 sbom/               SPDX SBOMs of both release builds
 sbom.sh             regenerates sbom/
 ```
@@ -203,16 +234,11 @@ sbom.sh             regenerates sbom/
 | `led.c` | Shows the uplink state: off / blinking / on |
 | `user_settings.h` | wolfMQTT build options (broker, static memory) |
 
-### Requirements in the code
+### Configuration
 
-| | Where |
-|---|---|
-| C1 SBOM | `sbom.sh`, `sbom/` (`west spdx`) |
-| C2 builds | `common.conf` + `prj.conf` (development: shell, info logs, asserts) or `prj_release.conf` (release: no shell, warnings only), `-DFILE_SUFFIX=release` |
-| C3 threads | node: ToF thread (timer → semaphore), MQTT thread, rate SMF thread, PIR on the system work queue; gateway: broker (main), local client thread, uplink thread, control on work items |
-| C4 zbus | every module talks over channels, none calls another directly |
-| C5 SMF | `sensor-node/src/rate_sm.c`, `gateway/src/uplink.c` |
-| C6 config | Kconfig (`Kconfig` in each app: periods, hold time, node ID, addresses, retries), devicetree overlays (pins, sensor, AP interface), Settings (Wi-Fi credentials, InfluxDB token, set over the shell, never in the source) |
+- **Kconfig:** periods, hold time, retries, node ID, addresses
+- **Devicetree overlays:** pins, ToF sensor, the gateway's AP interface
+- **Settings in flash:** Wi-Fi credentials and the InfluxDB token, set over the shell
 
 ## Build and run
 
@@ -265,15 +291,15 @@ counters.
 Run on the development builds with both consoles open. The MQTT checks use a
 laptop joined to `fit-iot-gateway`.
 
-| # | Requirement | Steps | Expected result |
+| # | Checks | Steps | Expected result |
 |---|---|---|---|
-| 1 | sensors | Flash `sensors-test`, wave at the PIR, move a hand in front of the ToF | PIR prints 1 / 0, the ToF distance follows the hand (± a few cm up to ~1.2 m) |
-| 2 | F1, F2 | `mosquitto_sub -h 192.168.4.1 -t 'tracking/#' -v` | `tracking/fire1/pir {"motion":0}` every 5 s, `tracking/fire1/tof {...,"period_ms":5000}` every 5 s; distances match a ruler |
-| 3 | F4 | `mosquitto_pub -h 192.168.4.1 -q 1 -t tracking/fire1/cmd/tof_period -m '{"id":99,"period_ms":1000}'` | node logs `Command 99: period 1000 ms`, `-> MODIFIED_RATE`; `tracking/fire1/ack/tof_period {"id":99,"period_ms":1000,"state":"MODIFIED"}`; ToF messages every second |
-| 4 | F3, F4 | Wave at the PIR, then leave | gateway: `Motion`, `Command N: period 100 ms`, `Node confirmed command N`; the ToF runs at 10 Hz. About 7 s after the last motion (2 s PIR + 5 s hold): `No motion for 5 s`, back to 5000 ms, confirmed again |
-| 5 | F4 retries | Switch the node off, fake a motion: `mosquitto_pub -h 192.168.4.1 -t tracking/fire1/pir -m '{"motion":1}'` | gateway sends `Command N`, resends it 3 times (every 3 s, `(retry)`), then `No ack for command N after 3 retries` |
-| 6 | F5 | Open the *Tracking* dashboard, wave a few times | PIR goes to "motion", the ToF points get dense at the same time, requested / confirmed period steps 5000 → 100 → 5000 |
-| 7 | M1 | Turn the hotspot off, wave; turn it back on | `Uplink DISCONNECTED`, LED off, waving still switches the node's rate (scenario 4). Hotspot on: LED blinks, `Uplink CONNECTED`, data in Grafana again |
-| 8 | robustness | Reset the node | gateway logs `Node offline` (last will, within ~15 s), then `Node online, period 5000 ms` |
-| 9 | robustness | Wave, reset the gateway while the node is at 100 ms, then stay still | node reconnects and reports `period 100 ms`; gateway logs `Resync: node runs 100 ms, should run 5000 ms` and switches it back |
-| 10 | C2 | Flash the release builds | no shell, only warnings / errors in the log, scenarios 4 and 7 still work |
+| 1 | sensors alone | Flash `sensors-test`, wave at the PIR, move a hand in front of the ToF | PIR prints 1 / 0, the ToF distance follows the hand (± a few cm up to ~1.2 m) |
+| 2 | readings over MQTT | `mosquitto_sub -h 192.168.4.1 -t 'tracking/#' -v` | `tracking/fire1/pir {"motion":0}` every 5 s, `tracking/fire1/tof {...,"period_ms":5000}` every 5 s; distances match a ruler |
+| 3 | command and ack | `mosquitto_pub -h 192.168.4.1 -q 1 -t tracking/fire1/cmd/tof_period -m '{"id":99,"period_ms":1000}'` | node logs `Command 99: period 1000 ms`, `-> MODIFIED_RATE`; `tracking/fire1/ack/tof_period {"id":99,"period_ms":1000,"state":"MODIFIED"}`; ToF messages every second |
+| 4 | motion changes the rate | Wave at the PIR, then leave | gateway: `Motion`, `Command N: period 100 ms`, `Node confirmed command N`; the ToF runs at 10 Hz. About 7 s after the last motion (2 s PIR + 5 s hold): `No motion for 5 s`, back to 5000 ms, confirmed again |
+| 5 | command retries | Switch the node off, fake a motion: `mosquitto_pub -h 192.168.4.1 -t tracking/fire1/pir -m '{"motion":1}'` | gateway sends `Command N`, resends it 3 times (every 3 s, `(retry)`), then `No ack for command N after 3 retries` |
+| 6 | data in Grafana | Open the *Tracking* dashboard, wave a few times | PIR goes to "motion", the ToF points get dense at the same time, requested / confirmed period steps 5000 → 100 → 5000 |
+| 7 | uplink down | Turn the hotspot off, wave; turn it back on | `Uplink DISCONNECTED`, LED off, waving still switches the node's rate (scenario 4). Hotspot on: LED blinks, `Uplink CONNECTED`, data in Grafana again |
+| 8 | node restart | Reset the node | gateway logs `Node offline` (last will, within ~15 s), then `Node online, period 5000 ms` |
+| 9 | gateway restart | Wave, reset the gateway while the node is at 100 ms, then stay still | node reconnects and reports `period 100 ms`; gateway logs `Resync: node runs 100 ms, should run 5000 ms` and switches it back |
+| 10 | release build | Flash the release builds | no shell, only warnings / errors in the log, scenarios 4 and 7 still work |
