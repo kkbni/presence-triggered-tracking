@@ -303,3 +303,17 @@ laptop joined to `fit-iot-gateway`.
 | 8 | node restart | Reset the node | gateway logs `Node offline` (last will, within ~15 s), then `Node online, period 5000 ms` |
 | 9 | gateway restart | Wave, reset the gateway while the node is at 100 ms, then stay still | node reconnects and reports `period 100 ms`; gateway logs `Resync: node runs 100 ms, should run 5000 ms` and switches it back |
 | 10 | release build | Flash the release builds | no shell, only warnings / errors in the log, scenarios 4 and 7 still work |
+
+## License and credits
+
+- `gateway/` is licensed under [GPL-3.0-or-later](gateway/LICENSE), because it
+  links [wolfMQTT](https://github.com/wolfSSL/wolfMQTT).
+- `infra/docker-compose.yml` comes from the
+  [course guide](https://gitlab.fit.cvut.cz/bi-iot1/docker-file-for-grafana-and-influxdb)
+  and isn't covered by the licenses here.
+- Everything else is licensed under [Apache-2.0](LICENSE).
+
+The gateway started from the `17-gateway` example in
+[zephyr-m5-fit](https://github.com/lenkakt/zephyr-m5-fit) (Copyright 2026
+Lenka Koskova Triskova). The node's Wi-Fi and MQTT code is based on the
+`07-wifi` and `15-mqtt` examples there. Both were modified for this project.
